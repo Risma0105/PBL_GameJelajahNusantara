@@ -29458,7 +29458,7 @@ Tilemap:
       - {fileID: 700656231, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -1179581388, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -58631906, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
-      m_AnimationSpeed: 3.0000002
+      m_AnimationSpeed: 3
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: -5, z: 0}
@@ -29536,7 +29536,7 @@ Tilemap:
       - {fileID: 700656231, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -1179581388, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -58631906, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 17, y: -4, z: 0}
@@ -30043,7 +30043,7 @@ Tilemap:
       - {fileID: 700656231, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -1179581388, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -58631906, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 21, y: 1, z: 0}
@@ -30186,7 +30186,7 @@ Tilemap:
       - {fileID: 700656231, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -1179581388, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
       - {fileID: -58631906, guid: d6ff51e9b03edfe4cbc434528df45690, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: 3, z: 0}
@@ -40077,14 +40077,15 @@ MonoBehaviour:
   - apakahPlayerYangNgomong: 0
     isiPesan: "\u201DAda yang bisa adik bantu, Kak?\u201D"
   - apakahPlayerYangNgomong: 1
-    isiPesan: "\u201DApa alat musik khas Mamasa, Dik?\u201D\r\n"
+    isiPesan: "\u201DApa alat musik khas Toraja, Dik?\u201D\r\n"
   - apakahPlayerYangNgomong: 0
-    isiPesan: "\u201DGesok namanya, Kak! Itu adalah alat musik tradisional suku Mamasa\u201D\r\n"
+    isiPesan: "\u201DGesok atau Geso'-geso' namanya, Kak! Itu adalah alat musik tradisional
+      suku Toraja\u201D\r\n"
   - apakahPlayerYangNgomong: 1
     isiPesan: "\u201DBoleh Aku tahu, bagaimana cara membuat Gesok?\u201D\r\n"
   - apakahPlayerYangNgomong: 0
-    isiPesan: " \u201DKakak cari 4 bahan ini ya:\r\n* Kulit Kerbau\r\n* Serat\r\n*
-      Kayu\r\n* Tempurung Kelapa\r\nkalau sudah, temui Sang Ambe pengrajin di sana:\u201D\r\n"
+    isiPesan: " \u201DKakak cari 4 bahan ini ya:\r\n- Kulit Kerbau\r\n- Serat\r\n-
+      Kayu\r\n- Tempurung Kelapa\r\nkalau sudah, temui Sang Ambe pengrajin di sana:\u201D\r\n"
   panelCraftingAtauBadge: {fileID: 0}
   namaAlatMusikTerkait: Angklung
 --- !u!114 &1991438729
