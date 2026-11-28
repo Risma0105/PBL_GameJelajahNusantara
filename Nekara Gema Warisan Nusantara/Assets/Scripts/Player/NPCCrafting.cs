@@ -79,6 +79,8 @@ public class NPCCrafting : MonoBehaviour
     public NPCDialog.DialogData[] daftarPercakapanSelesai;
     [Tooltip("Objek ProximityPrompt/ikon 'E' milik NPC ini (misal PromptCanvas). Disembunyikan kalau 'Bisa Diajak Bicara Setelah Selesai' dimatikan.")]
     public GameObject promptNPC;
+    [Tooltip("Komponen ProximityPrompt milik NPC ini. Kalau kosong, dicari otomatis di objek ini & anaknya.")]
+    public ProximityPrompt promptInteraksi;
 
     [Header("Panel Badge / UI Tambahan")]
     public GameObject panelBadgeUnlock;
@@ -112,6 +114,12 @@ public class NPCCrafting : MonoBehaviour
 
     void Start()
     {
+        if (promptInteraksi == null)
+            promptInteraksi = GetComponentInChildren<ProximityPrompt>(true);
+
+        if (promptInteraksi == null)
+            Debug.LogWarning("NPCCrafting: slot 'Prompt Interaksi' belum diisi di " + gameObject.name, this);
+
         if (efekPoof != null)
             efekPoof.Stop();
 
@@ -188,6 +196,10 @@ public class NPCCrafting : MonoBehaviour
 
     void Update()
     {
+        // Sembunyikan prompt selama NPC tidak bisa diajak bicara
+        if (promptInteraksi != null)
+            promptInteraksi.SetTerkunci(!BisaDiinteraksi());
+
         if (!playerDekat || sedangCrafting || panelBadgeTerbuka)
             return;
 
@@ -235,6 +247,14 @@ public class NPCCrafting : MonoBehaviour
             else
                 MulaiDialog(daftarPercakapanBahanKurang, SelesaiDialogBahanKurang);
         }
+    }
+
+    // Samakan dengan kondisi di Update() yang mengabaikan tombol E
+    bool BisaDiinteraksi()
+    {
+        if (sedangCrafting || panelBadgeTerbuka) return false;
+        if (sudahDirakit) return bisaDiajakBicaraSetelahSelesai;
+        return !hasilSudahMuncul; // alat sudah muncul, tinggal diambil player
     }
 
     // =====================================

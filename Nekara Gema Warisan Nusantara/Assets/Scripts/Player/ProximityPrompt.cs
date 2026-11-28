@@ -43,6 +43,7 @@ public class ProximityPrompt : MonoBehaviour
     private static readonly List<ProximityPrompt> aktif = new List<ProximityPrompt>();
 
     private bool sedangTampil = false;
+    private bool terkunci = false;   // true = UI disembunyikan & input diabaikan
     private bool terdekatSebelumnya = false;
     private PopUpAnimasi popup;   // komponen animasi di Panel (opsional)
 
@@ -72,7 +73,7 @@ public class ProximityPrompt : MonoBehaviour
 
     void Update()
     {
-        if (Player == null) return;
+        if (Player == null || terkunci) return;
 
         bool terdekat = IsTerdekat();
 
@@ -95,12 +96,19 @@ public class ProximityPrompt : MonoBehaviour
         foreach (var p in aktif)
         {
             if (p == this || p.Player == null) continue;
-            if (p.panel == null) continue;
+            if (p.panel == null || p.terkunci) continue;
 
             float jarakLain = ((Vector2)p.Player.position - (Vector2)p.transform.position).sqrMagnitude;
             if (jarakLain < jarakSaya) return false;
         }
         return true;
+    }
+
+    // Dipanggil script lain saat objek ini sementara tidak bisa diinteraksi
+    public void SetTerkunci(bool nilai)
+    {
+        terkunci = nilai;
+        if (terkunci) SetVisible(false);
     }
 
     bool InputDitekan()

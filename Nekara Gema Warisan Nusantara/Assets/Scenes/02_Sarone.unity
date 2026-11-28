@@ -58891,6 +58891,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2066112697}
     - target: {fileID: 3147245458688682410, guid: 2ec3f0ab71305e14f87c3f22bb0f80ca, type: 3}
+      propertyPath: promptNPC
+      value: 
+      objectReference: {fileID: 1406197404}
+    - target: {fileID: 3147245458688682410, guid: 2ec3f0ab71305e14f87c3f22bb0f80ca, type: 3}
       propertyPath: spriteNPC
       value: 
       objectReference: {fileID: 982904752}
@@ -58938,6 +58942,10 @@ PrefabInstance:
       propertyPath: spriteBelakang
       value: 
       objectReference: {fileID: 5434488239640316499, guid: 0ad2bc6b8d16480409c683594cdef796, type: 3}
+    - target: {fileID: 3147245458688682410, guid: 2ec3f0ab71305e14f87c3f22bb0f80ca, type: 3}
+      propertyPath: promptInteraksi
+      value: 
+      objectReference: {fileID: 2066112698}
     - target: {fileID: 3147245458688682410, guid: 2ec3f0ab71305e14f87c3f22bb0f80ca, type: 3}
       propertyPath: panelBadgeUnlock
       value: 
@@ -60004,10 +60012,24 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.5818825, y: -0.84466887}
-  - {x: -0.042762756, y: -0.9051833}
-  - {x: 0.18416214, y: -0.9455452}
-  - {x: 0.6060505, y: -0.9334717}
+  - {x: -0.60025024, y: -0.81895494}
+  - {x: -0.5240326, y: -1.2607021}
+  - {x: -0.4058056, y: -1.3173838}
+  - {x: -0.3053913, y: -1.2531176}
+  - {x: -0.30579185, y: -1.0842304}
+  - {x: -0.16772461, y: -1.0844293}
+  - {x: -0.115177155, y: -1.1008911}
+  - {x: -0.09786606, y: -1.3790584}
+  - {x: 0.043266296, y: -1.4118505}
+  - {x: 0.14897156, y: -1.3568535}
+  - {x: 0.15844727, y: -1.1586051}
+  - {x: 0.26533127, y: -1.1540918}
+  - {x: 0.34894943, y: -1.077879}
+  - {x: 0.3535576, y: -1.2831626}
+  - {x: 0.45392036, y: -1.3233194}
+  - {x: 0.54211617, y: -1.3103719}
+  - {x: 0.59939575, y: -1.1422801}
+  - {x: 0.63176346, y: -0.9408183}
   - {x: 0.7769718, y: -0.50826836}
   - {x: 0.88095284, y: -0.25988626}
   - {x: 0.52391243, y: -0.15750718}
