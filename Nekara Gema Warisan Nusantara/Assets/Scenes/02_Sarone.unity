@@ -54907,7 +54907,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2602817839375932016, guid: 9bc53dff0c12aa94c99b5dc998f39641, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -68
+      value: -82
       objectReference: {fileID: 0}
     - target: {fileID: 2817139386903819451, guid: 9bc53dff0c12aa94c99b5dc998f39641, type: 3}
       propertyPath: m_Pivot.x
@@ -55043,7 +55043,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032358d7a6d39044685ce0740e53552f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BannerNamaMap
-  bannerMap: {fileID: -735295396821741945, guid: 48e288abd9f0ac54dbd59b0b2ffd9b28, type: 3}
   imageBanner: {fileID: 1838160719}
   layarHitam: {fileID: 1838160718}
 --- !u!4 &1838354588 stripped

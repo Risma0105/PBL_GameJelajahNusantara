@@ -10,6 +10,8 @@ using UnityEngine.UI;
 //   Pindah("X")  : fade ke hitam -> load scene -> (banner kalau scene tujuan punya) -> hitam fade out
 //
 // Pindah scene pakai:  MapFadeManager.Pindah("NamaScene");   (atau BannerNamaMap.Pindah, sama aja)
+//
+// Banner yang tampil = object banner milik scene itu sendiri (gambar, posisi, ukuran ikut Inspector).
 public class MapFadeManager : MonoBehaviour
 {
     // ---------- Pengaturan (ubah di sini) ----------
@@ -19,7 +21,6 @@ public class MapFadeManager : MonoBehaviour
     public static float durasiBannerTampil = 1.2f;        // banner terlihat penuh di atas hitam
     public static float durasiBannerSetelahHitam = 0.8f;  // banner nempel setelah hitam hilang
     public static float skalaAwalBanner = 0.92f;          // banner "pop" dari skala ini ke 1
-    public static float lebarBanner = 1500f;              // lebar banner di layar (referensi 1920x1080). Tinggi ngikutin aspek sprite
     public static bool bekukanWaktu = true;               // game berhenti selama layar hitam + banner
 
     // ---------- Singleton ----------
@@ -51,17 +52,16 @@ public class MapFadeManager : MonoBehaviour
     }
 
     // Dipanggil BannerNamaMap di scene tujuan
-    public static void TampilkanBanner(Sprite sprite)
+    public static void TampilkanBanner(Image bannerScene)
     {
-        Instance.TerimaBanner(sprite);
+        Instance.TerimaBanner(bannerScene);
     }
 
     // ---------- State ----------
     private Image hitam;
-    private Image banner;
     private bool sedangPindah;
     private bool adaBannerPending;
-    private Sprite bannerPending;
+    private Image bannerPending;
     private float timeScaleAwal = 1f;
     private bool membekukan;
 
@@ -87,12 +87,7 @@ public class MapFadeManager : MonoBehaviour
     {
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 32767; // di atas semua UI
-
-        var scaler = gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
+        canvas.sortingOrder = 32766; // tepat di bawah canvas banner
 
         gameObject.AddComponent<GraphicRaycaster>();
 
@@ -107,33 +102,21 @@ public class MapFadeManager : MonoBehaviour
         rh.anchorMax = Vector2.one;
         rh.offsetMin = Vector2.zero;
         rh.offsetMax = Vector2.zero;
-
-        // Banner (tengah layar, di atas hitam)
-        var goBanner = new GameObject("Banner", typeof(RectTransform), typeof(Image));
-        goBanner.transform.SetParent(transform, false);
-        banner = goBanner.GetComponent<Image>();
-        banner.color = new Color(1, 1, 1, 0);
-        banner.raycastTarget = false;
-        banner.preserveAspect = true;
-        var rb = banner.rectTransform;
-        rb.anchorMin = rb.anchorMax = rb.pivot = new Vector2(0.5f, 0.5f);
-        rb.anchoredPosition = Vector2.zero;
-        rb.sizeDelta = new Vector2(lebarBanner, lebarBanner);
     }
 
     // ---------- Alur ----------
-    private void TerimaBanner(Sprite sprite)
+    private void TerimaBanner(Image bannerScene)
     {
         if (sedangPindah)
         {
             // Datang lewat Pindah(): hitam sudah nutup, banner dijalankan oleh RutinPindah
-            bannerPending = sprite;
+            bannerPending = bannerScene;
             adaBannerPending = true;
         }
         else
         {
             // Scene dimuat tanpa Pindah() (mis. tekan Play langsung di scene map)
-            StartCoroutine(RutinBanner(sprite));
+            StartCoroutine(RutinBanner(bannerScene));
         }
     }
 
@@ -163,20 +146,21 @@ public class MapFadeManager : MonoBehaviour
         sedangPindah = false;
     }
 
-    private IEnumerator RutinBanner(Sprite sprite)
+    private IEnumerator RutinBanner(Image banner)
     {
         SetAlpha(hitam, 1f);
-        SetAlpha(banner, 0f);
-        banner.sprite = sprite;
 
-        // Ukuran banner ngikutin aspek sprite, lebarnya diatur lewat lebarBanner
-        float aspek = sprite.rect.width / sprite.rect.height;
-        banner.rectTransform.sizeDelta = new Vector2(lebarBanner, lebarBanner / aspek);
+        // Posisi, ukuran, dan gambar TIDAK diubah, cuma dimunculkan
+        banner.gameObject.SetActive(true);
+        SetAlpha(banner, 0f);
+        if (banner.canvas != null)
+            banner.canvas.rootCanvas.sortingOrder = 32767; // di atas layar hitam
+        Vector3 skalaAsli = banner.rectTransform.localScale;
         Bekukan();
 
         yield return null; // 1 frame hitam penuh
 
-        StartCoroutine(Skala(banner.rectTransform, skalaAwalBanner, 1f, durasiFadeBanner * 1.5f));
+        StartCoroutine(Skala(banner.rectTransform, skalaAsli, skalaAwalBanner, durasiFadeBanner * 1.5f));
         yield return Fade(banner, 0f, 1f, durasiFadeBanner);
         yield return new WaitForSecondsRealtime(durasiBannerTampil);
 
@@ -187,6 +171,7 @@ public class MapFadeManager : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(durasiBannerSetelahHitam);
         yield return Fade(banner, 1f, 0f, durasiFadeBanner);
+        if (banner != null) banner.gameObject.SetActive(false);
     }
 
     // ---------- Helper ----------
@@ -204,18 +189,19 @@ public class MapFadeManager : MonoBehaviour
         SetAlpha(img, ke);
     }
 
-    private IEnumerator Skala(RectTransform rt, float dari, float ke, float durasi)
+    // Efek "pop": dari sedikit lebih kecil ke skala asli
+    private IEnumerator Skala(RectTransform rt, Vector3 skalaAsli, float mulai, float durasi)
     {
         float t = 0f;
         float dur = Mathf.Max(0.01f, durasi);
-        while (t < dur)
+        while (t < dur && rt != null)
         {
             t += Time.unscaledDeltaTime;
             float k = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / dur), 3f);
-            rt.localScale = Vector3.one * Mathf.Lerp(dari, ke, k);
+            rt.localScale = skalaAsli * Mathf.Lerp(mulai, 1f, k);
             yield return null;
         }
-        rt.localScale = Vector3.one * ke;
+        if (rt != null) rt.localScale = skalaAsli;
     }
 
     private void Bekukan()
