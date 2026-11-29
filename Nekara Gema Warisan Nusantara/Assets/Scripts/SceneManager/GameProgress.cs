@@ -116,6 +116,10 @@ public class GameProgress : MonoBehaviour
     private float waktuCadangan = 0f;
     private float jadwalBindUlang = 0f;
 
+    // Dibaca UIManager untuk teks guide
+    public int CheckpointSelesai => checkpointSelesai;
+    public bool SedangAnimasiCheckpoint => sedangAnimasiCheckpoint;
+
 
     // =====================================
     // AWAKE / START / DESTROY

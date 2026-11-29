@@ -99,6 +99,10 @@ public class NPCCrafting : MonoBehaviour
     private PlayerInventory inventoryPlayer;
     private PlayerInventory inventoryDipakai;
 
+    // Dibaca UIManager untuk teks guide
+    public bool SedangMerakit => sedangCrafting || craftingSelesaiMenungguDialog;
+    public bool HasilSiapDiambil => hasilSudahMuncul && !sudahDirakit;
+
     // ---------- state kilau ----------
     private Coroutine kilauCoroutine;
     private List<GameObject> kilauObjek = new List<GameObject>();
@@ -215,7 +219,7 @@ public class NPCCrafting : MonoBehaviour
             if (npcDialog.SedangBerdialog)
                 npcDialog.TekanLanjut();
             else
-                MulaiDialog(daftarPercakapanSelesai, () => { }); // callback kosong supaya NPCDialog tidak menjalankan aksi bawaannya
+                MulaiDialog(daftarPercakapanSelesai, () => { if (UIManager.Instance != null) UIManager.Instance.TampilkanDefault(); });
 
             return;
         }
@@ -469,7 +473,7 @@ public class NPCCrafting : MonoBehaviour
         {
             foreach (string bahan in bahanDibutuhkan)
             {
-                inventoryDipakai.daftarItem.Remove(bahan);
+                inventoryDipakai.RemoveItem(bahan);
             }
 
             inventoryDipakai.SimpanInventaris();
@@ -845,13 +849,15 @@ public class NPCCrafting : MonoBehaviour
             playerDekat = true;
             inventoryPlayer = other.GetComponent<PlayerInventory>();
 
-            // Jangan timpa pesan saat sequence crafting sedang berjalan
-            if (sedangCrafting)
+            // Sedang dirakit, atau alat sudah jadi tinggal diambil: jangan ajak "Tekan E untuk merakit"
+            if (sedangCrafting || HasilSiapDiambil)
+            {
+                if (UIManager.Instance != null)
+                    UIManager.Instance.TampilkanDefault();
                 return;
+            }
 
-            string pesanPanduan = (sudahDirakit || craftingSelesaiMenungguDialog)
-                ? "Tekan 'E' untuk bicara dengan NPC"
-                : "Tekan 'E' untuk merakit " + namaAlatMusik;
+            string pesanPanduan = "Tekan 'E' untuk bicara dengan Pengrajin";
 
             Debug.Log(pesanPanduan);
 

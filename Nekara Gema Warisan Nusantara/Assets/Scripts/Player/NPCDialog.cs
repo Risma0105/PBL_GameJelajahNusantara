@@ -4,6 +4,9 @@ using TMPro;
 
 public class NPCDialog : MonoBehaviour
 {
+    [Header("Nama yang Tampil di Guide")]
+    public string namaTampilan = "Warga Lokal";
+
     [Header("Referensi Bubble Dialog")]
     public GameObject bubblePlayer;     // Tarik Textbox_MC
     public GameObject bubbleNPC;        // Tarik Textbox_NPC
@@ -72,6 +75,12 @@ public class NPCDialog : MonoBehaviour
     private float tinggiAkhirAktif;
 
     public bool SedangBerdialog { get { return sedangBerdialog; } }
+
+    // Penanda "pemain sudah ngobrol dengan Warga Lokal", dibaca UIManager
+    public static string KunciSudahBicara(string namaAlat)
+    {
+        return "SudahBicaraWarga_" + namaAlat.Trim().ToLower();
+    }
 
     void Start()
     {
@@ -372,6 +381,8 @@ public class NPCDialog : MonoBehaviour
         if (!string.IsNullOrEmpty(namaAlatMusikTerkait))
         {
             CultureBookManager.BukaProgresBuku(namaAlatMusikTerkait, "Warlok");
+            PlayerPrefs.SetInt(KunciSudahBicara(namaAlatMusikTerkait), 1);
+            PlayerPrefs.Save();
             Debug.Log("📖 Informasi awal " + namaAlatMusikTerkait + " terbuka di Culture Book!");
         }
 
@@ -387,7 +398,7 @@ public class NPCDialog : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerDekat = true;
-            string pesanPanduan = "Tekan 'E' untuk berbicara dengan " + gameObject.name;
+            string pesanPanduan = "Tekan 'E' untuk bicara dengan " + namaTampilan;
             Debug.Log(pesanPanduan);
 
             if (UIManager.Instance != null) UIManager.Instance.TampilkanPesan(pesanPanduan);

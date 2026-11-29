@@ -48,18 +48,20 @@ public class MuseumDisplaySlot : MonoBehaviour
             }
         }
 
+        string namaAlat = NamaAlatUntukProgress();
+
         if (!inventory.PunyaItem(itemId))
         {
             Debug.Log($"🏛️ [MUSEUM]: Kamu belum punya {itemId}.");
-            // TODO: tampilkan pesan di UI
+            TampilkanPesan("Kamu belum punya " + namaAlat + ".");
             return;
         }
 
         // Cek urutan & status animasi SEBELUM alat dikeluarkan dari inventory
-        string namaAlat = NamaAlatUntukProgress();
         if (GameProgress.Instance != null && !GameProgress.Instance.BisaTaruhDisplay(namaAlat))
         {
             Debug.Log($"🏛️ [MUSEUM]: {itemId} belum bisa dipajang sekarang (urutan salah / animasi berjalan).");
+            TampilkanPesan(namaAlat + " belum bisa dipajang sekarang.");
             return;
         }
 
@@ -70,7 +72,17 @@ public class MuseumDisplaySlot : MonoBehaviour
         if (GameProgress.Instance != null)
             GameProgress.Instance.BerhasilTaruhDisplay(namaAlat);
 
+        // Langsung ganti guide tanpa menunggu pesan lama habis
+        if (UIManager.Instance != null)
+            UIManager.Instance.TampilkanDefault();
+
         Debug.Log($"🏛️ [MUSEUM]: {itemId} berhasil dipajang!");
+    }
+
+    void TampilkanPesan(string pesan)
+    {
+        if (UIManager.Instance != null)
+            UIManager.Instance.TampilkanPesan(pesan);
     }
 
     // Ubah itemId (huruf kecil) jadi nama yang dipakai GameProgress
