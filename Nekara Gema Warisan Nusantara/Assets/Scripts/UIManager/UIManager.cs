@@ -10,6 +10,10 @@ public class UIManager : MonoBehaviour
     [Header("Referensi Text Guide Utama")]
     public TextMeshProUGUI teksGuideUtama;
 
+    [Header("Ukuran Font Guide (berlaku di semua scene)")]
+    public float ukuranFontMax = 28f;   // teks pendek
+    public float ukuranFontMin = 20f;   // batas mengecil untuk teks panjang
+
     [Header("Teks Cadangan (kalau GameProgress tidak ada)")]
     [TextArea]
     public string teksDefault = "Jelajahi area sekitar dan berinteraksi dengan objek.";
@@ -37,7 +41,20 @@ public class UIManager : MonoBehaviour
     {
         // Singleton pattern sederhana
         if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // Font membesar mengisi kotak, tapi tidak melewati batas di atas
+        if (teksGuideUtama != null)
+        {
+            teksGuideUtama.enableAutoSizing = true;
+            teksGuideUtama.fontSizeMin = ukuranFontMin;
+            teksGuideUtama.fontSizeMax = ukuranFontMax;
+            teksGuideUtama.textWrappingMode = TextWrappingModes.Normal;
+        }
     }
 
     // Pesan khusus (saat dekat objek/pohon/NPC)
@@ -166,7 +183,9 @@ public class UIManager : MonoBehaviour
     // False kalau sudah ngobrol, atau di scene ini tidak ada Warga Lokal untuk alat tersebut
     bool PerluBicaraWarga(string alat)
     {
-        if (PlayerPrefs.GetInt(NPCDialog.KunciSudahBicara(alat), 0) == 1) return false;
+        // Key harus sama dengan yang disimpan NPCDialog.SelesaiDialog (pakai nama scene)
+        string namaScene = SceneManager.GetActiveScene().name;
+        if (PlayerPrefs.GetInt(NPCDialog.KunciSudahBicara(namaScene), 0) == 1) return false;
 
         foreach (NPCDialog npc in FindObjectsByType<NPCDialog>(FindObjectsSortMode.None))
         {

@@ -36,6 +36,8 @@ public class MuseumDisplaySlot : MonoBehaviour
     // Dipanggil otomatis saat klik kiri pada collider
     void OnMouseDown()
     {
+        Debug.Log($"🏛️ [MUSEUM]: klik '{itemId}' pada {gameObject.name}, sudah dipajang = {MuseumData.IsDisplayed(itemId)}");
+
         if (MuseumData.IsDisplayed(itemId)) return;
 
         if (inventory == null)

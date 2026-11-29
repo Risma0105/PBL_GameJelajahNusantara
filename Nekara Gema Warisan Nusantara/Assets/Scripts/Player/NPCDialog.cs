@@ -77,9 +77,9 @@ public class NPCDialog : MonoBehaviour
     public bool SedangBerdialog { get { return sedangBerdialog; } }
 
     // Penanda "pemain sudah ngobrol dengan Warga Lokal", dibaca UIManager
-    public static string KunciSudahBicara(string namaAlat)
+    public static string KunciSudahBicara(string namaScene)
     {
-        return "SudahBicaraWarga_" + namaAlat.Trim().ToLower();
+        return "SudahBicaraWarga_" + namaScene;
     }
 
     void Start()
@@ -282,6 +282,7 @@ public class NPCDialog : MonoBehaviour
     {
         RectTransform rt = teks.rectTransform;
 
+        teks.enableAutoSizing = false; // font dialog tidak ikut membesar otomatis
         teks.textWrappingMode = TextWrappingModes.Normal;
         teks.overflowMode = TextOverflowModes.Overflow;
         teks.alignment = bubbleIkutNgetik ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Center;
@@ -378,11 +379,16 @@ public class NPCDialog : MonoBehaviour
             return;
         }
 
+        // Dialog bawaan = Warga Lokal. Catat untuk scene ini.
+        if (!dikendalikanScriptLain)
+        {
+            PlayerPrefs.SetInt(KunciSudahBicara(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name), 1);
+            PlayerPrefs.Save();
+        }
+
         if (!string.IsNullOrEmpty(namaAlatMusikTerkait))
         {
             CultureBookManager.BukaProgresBuku(namaAlatMusikTerkait, "Warlok");
-            PlayerPrefs.SetInt(KunciSudahBicara(namaAlatMusikTerkait), 1);
-            PlayerPrefs.Save();
             Debug.Log("📖 Informasi awal " + namaAlatMusikTerkait + " terbuka di Culture Book!");
         }
 
