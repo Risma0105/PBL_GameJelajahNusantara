@@ -181,14 +181,20 @@ public class ProximityPrompt : MonoBehaviour
         SetIkon(keyIcon, ikonTombol);
         SetIkon(actionIcon, ikonAksi);
 
-        // Teks (hanya kalau ada label dan teksnya diisi)
+        // Teks tombol (E / Klik) hanya tampil kalau tidak pakai ikon
         if (keyLabel != null)
         {
             keyLabel.text = NamaTombol();
             keyLabel.gameObject.SetActive(ikonTombol == null);
         }
-        if (objectLabel != null) objectLabel.text = objectText;
-        if (actionLabel != null) actionLabel.text = actionText;
+
+        // Label objek & aksi HANYA ditimpa kalau field-nya diisi.
+        // Jadi teks yang diketik langsung di objek TMP (mis. nama NPC) tidak hilang saat Play.
+        if (objectLabel != null && !string.IsNullOrEmpty(objectText))
+            objectLabel.text = objectText;
+
+        if (actionLabel != null && !string.IsNullOrEmpty(actionText))
+            actionLabel.text = actionText;
     }
 
     void SetIkon(Image img, Sprite s)
