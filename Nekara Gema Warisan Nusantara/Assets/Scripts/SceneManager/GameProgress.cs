@@ -22,10 +22,14 @@ using TMPro;
 //  - Saat alat ditaruh di display, bar merayap halus ke garis checkpoint
 //    (timer & jam dibekukan selama animasi). SETELAH ITU timer & jam tetap
 //    BERHENTI sampai pemain masuk scene alat musik berikutnya.
+//  - Checkpoint disimpan di PlayerPrefs. Tombol New Game harus memanggil
+//    GameProgress.ResetProgress().
 // =====================================================================
 public class GameProgress : MonoBehaviour
 {
     public static GameProgress Instance;
+
+    private const string KunciSimpan = "CheckpointSelesai";
 
     [Header("UI References")]
     public Slider progressBar;
@@ -130,6 +134,7 @@ public class GameProgress : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            MuatProgress();
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
@@ -153,6 +158,49 @@ public class GameProgress : MonoBehaviour
             SceneManager.sceneLoaded -= OnSceneLoaded;
             Instance = null;
         }
+    }
+
+
+    // =====================================
+    // SIMPAN / MUAT / RESET PROGRESS
+    // =====================================
+
+    void MuatProgress()
+    {
+        checkpointSelesai = Mathf.Clamp(PlayerPrefs.GetInt(KunciSimpan, 0), 0, 4);
+
+        hasAngklung = checkpointSelesai >= 1;
+        hasSarone = checkpointSelesai >= 2;
+        hasGesoGeso = checkpointSelesai >= 3;
+        hasAlatKeempat = checkpointSelesai >= 4;
+    }
+
+    void SimpanProgress()
+    {
+        PlayerPrefs.SetInt(KunciSimpan, checkpointSelesai);
+        PlayerPrefs.Save();
+    }
+
+    // Panggil dari tombol New Game (JANGAN dari tombol Resume)
+    public static void ResetProgress()
+    {
+        PlayerPrefs.DeleteKey(KunciSimpan);
+        PlayerPrefs.DeleteKey("SceneTerakhir");
+        PlayerPrefs.Save();
+
+        hasAngklung = hasSarone = hasGesoGeso = hasAlatKeempat = false;
+
+        if (Instance == null) return;
+
+        Instance.StopAllCoroutines();
+        Instance.CancelInvoke();
+        Instance.checkpointSelesai = 0;
+        Instance.timerAktif = false;
+        Instance.sekatSudahMulai = false;
+        Instance.sedangGagal = false;
+        Instance.sedangAnimasiCheckpoint = false;
+        Instance.waktuCadangan = 0f;
+        Instance.UpdateProgressBar();
     }
 
 
@@ -627,6 +675,7 @@ public class GameProgress : MonoBehaviour
             Debug.Log("🎉 Alat ditaruh di display! Timer berhenti sampai masuk scene alat berikutnya.");
         }
 
+        SimpanProgress();
         sedangAnimasiCheckpoint = false;
 
         if (setelahBarSelesai != null)
@@ -736,5 +785,13 @@ public class GameProgress : MonoBehaviour
 
         UpdateProgressBar();
         Debug.Log("[GameProgress] Checkpoint tes diset ke " + checkpointSelesai);
+    }
+
+    // Hapus progress tersimpan, dipakai saat mau tes dari awal
+    [ContextMenu("TEST: Reset Progress")]
+    void TesResetProgress()
+    {
+        ResetProgress();
+        Debug.Log("[GameProgress] Progress direset ke 0");
     }
 }

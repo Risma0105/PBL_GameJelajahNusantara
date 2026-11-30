@@ -11,43 +11,40 @@ public class PlayerInventory : MonoBehaviour
     public Image[] slotIcons;           // Tarik Slot_1 sampai Slot_4 dari Panel_Inventory
     public GameObject[] itemPrefabs;    // Tarik prefab item dari Kumpulan Bahan ke sini
 
-    // Variabel statis untuk mengecek apakah game baru saja dinyalakan dari tombol Play Unity
     private static bool sudahDiresetDiAwal = false;
+
+    void Awake()
+    {
+        // Sekali tiap game dinyalakan: hapus inventory saja, BUKAN semua data
+        if (!sudahDiresetDiAwal)
+        {
+            PlayerPrefs.DeleteKey("SavedInventory");
+            PlayerPrefs.Save();
+            sudahDiresetDiAwal = true;
+        }
+
+        MuatInventaris();
+    }
 
     void Start()
     {
-        // Hanya hapus data sekali saja pas pertama kali kamu tekan tombol Play di Editor Unity
-        if (!sudahDiresetDiAwal)
-        {
-            PlayerPrefs.DeleteAll();
-            daftarItem.Clear();
-            sudahDiresetDiAwal = true;
-            Debug.Log("🗑️ [DEBUG]: Game baru dimulai, inventaris di-reset ke 0.");
-        }
-        else
-        {
-            // Jika hanya pindah-pindah scene, muat inventaris normal tanpa menghapusnya
-            MuatInventaris();
-        }
+        UpdateInventoryUI();
     }
 
     public void AddItem(string itemName)
     {
-        // Cek agar item yang sama tidak ditambahkan berkali-kali secara dobel
-        if (!PunyaItem(itemName))
-        {
-            daftarItem.Add(itemName);
-            Debug.Log($"🎒 [INVENTORI]: {itemName} berhasil disimpan ke tas!");
-            SimpanInventaris();
-            UpdateInventoryUI();
-        }
-        else
+        if (PunyaItem(itemName))
         {
             Debug.Log($"⚠️ [INVENTORI]: {itemName} sudah ada di dalam tas!");
+            return;
         }
+
+        daftarItem.Add(itemName);
+        SimpanInventaris();
+        UpdateInventoryUI();
+        Debug.Log($"🎒 [INVENTORI]: {itemName} masuk. Isi tas: {string.Join(", ", daftarItem)}");
     }
 
-    // BARU: dipakai museum untuk mengambil item dari tas
     public void RemoveItem(string itemName)
     {
         for (int i = 0; i < daftarItem.Count; i++)
@@ -55,9 +52,9 @@ public class PlayerInventory : MonoBehaviour
             if (daftarItem[i].Trim().ToLower() == itemName.Trim().ToLower())
             {
                 daftarItem.RemoveAt(i);
-                Debug.Log($"🎒 [INVENTORI]: {itemName} dikeluarkan dari tas.");
                 SimpanInventaris();
                 UpdateInventoryUI();
+                Debug.Log($"🎒 [INVENTORI]: {itemName} dikeluarkan dari tas.");
                 return;
             }
         }
@@ -70,96 +67,88 @@ public class PlayerInventory : MonoBehaviour
 
     void UpdateInventoryUI()
     {
+        if (slotIcons == null) return;
+
+        if (daftarItem.Count > slotIcons.Length)
+            Debug.LogWarning($"[INVENTORI]: Item ({daftarItem.Count}) lebih banyak dari slot ({slotIcons.Length}): {string.Join(", ", daftarItem)}");
+
         for (int i = 0; i < slotIcons.Length; i++)
         {
-            if (slotIcons[i] == null) continue;
+            if (slotIcons[i] == null)
+            {
+                Debug.LogWarning($"[INVENTORI]: Slot ke-{i + 1} belum diisi di Inspector ({name})");
+                continue;
+            }
+
+            Sprite itemSprite = null;
 
             if (i < daftarItem.Count)
             {
-                // Ambil Sprite dari GameObject item yang cocok
-                Sprite itemSprite = GetSpriteFromPrefab(daftarItem[i]);
+                itemSprite = GetSpriteFromPrefab(daftarItem[i]);
 
-                if (itemSprite != null)
-                {
-                    slotIcons[i].sprite = itemSprite;
-
-                    // Munculkan gambar item dengan warna penuh (Alpha = 1)
-                    Color warnaSlot = slotIcons[i].color;
-                    warnaSlot.a = 1f;
-                    slotIcons[i].color = warnaSlot;
-                }
+                if (itemSprite == null)
+                    Debug.LogWarning($"[INVENTORI]: Ikon '{daftarItem[i]}' tidak ketemu di itemPrefabs ({name})");
             }
-            else
-            {
-                // Kosongkan slot jika belum ada item
-                slotIcons[i].sprite = null;
 
-                // Bikin transparan (Alpha = 0) supaya background/desain slot aslinya kelihatan!
-                Color warnaSlot = slotIcons[i].color;
-                warnaSlot.a = 0f;
-                slotIcons[i].color = warnaSlot;
-            }
+            slotIcons[i].sprite = itemSprite;
+
+            Color warna = slotIcons[i].color;
+            warna.a = itemSprite != null ? 1f : 0f;
+            slotIcons[i].color = warna;
         }
     }
 
-    // Fungsi untuk mengambil komponen Sprite secara otomatis dari objek bahan
     Sprite GetSpriteFromPrefab(string itemName)
     {
+        if (itemPrefabs == null) return null;
+
+        string dicari = itemName.Trim().ToLower();
+        Sprite cadangan = null;
+
         foreach (GameObject prefab in itemPrefabs)
         {
-            if (prefab != null && prefab.name.Trim().ToLower().Contains(itemName.Trim().ToLower()))
-            {
-                var spriteRenderer = prefab.GetComponent<SpriteRenderer>();
-                if (spriteRenderer != null)
-                {
-                    return spriteRenderer.sprite;
-                }
-            }
+            if (prefab == null) continue;
+
+            var sr = prefab.GetComponentInChildren<SpriteRenderer>(true);
+            if (sr == null) continue;
+
+            string namaPrefab = prefab.name.Trim().ToLower();
+
+            // Nama yang sama persis diutamakan
+            if (namaPrefab == dicari) return sr.sprite;
+
+            if (cadangan == null && namaPrefab.Contains(dicari)) cadangan = sr.sprite;
         }
-        return null;
+
+        return cadangan;
     }
 
-    // Pengecekan aman dari perbedaan huruf besar/kecil & spasi
     public bool PunyaItem(string itemName)
     {
         foreach (string item in daftarItem)
         {
             if (item.Trim().ToLower() == itemName.Trim().ToLower())
-            {
                 return true;
-            }
         }
         return false;
     }
 
-    // Menyimpan inventaris ke PlayerPrefs agar aman saat pindah scene
     public void SimpanInventaris()
     {
-        string gabunganItem = string.Join(",", daftarItem);
-        PlayerPrefs.SetString("SavedInventory", gabunganItem);
+        PlayerPrefs.SetString("SavedInventory", string.Join(",", daftarItem));
         PlayerPrefs.Save();
     }
 
-    // Memuat kembali inventaris dengan membersihkan data lama yang menumpuk
     void MuatInventaris()
     {
-        if (PlayerPrefs.HasKey("SavedInventory"))
-        {
-            string gabunganItem = PlayerPrefs.GetString("SavedInventory");
-            daftarItem.Clear(); // Bersihkan daftar lama agar tidak muncul bahan mentah sisa
+        daftarItem.Clear();
 
-            if (!string.IsNullOrEmpty(gabunganItem))
-            {
-                string[] itemArray = gabunganItem.Split(',');
-                foreach (string item in itemArray)
-                {
-                    if (!string.IsNullOrEmpty(item) && !daftarItem.Contains(item))
-                    {
-                        daftarItem.Add(item);
-                    }
-                }
-            }
-            UpdateInventoryUI();
+        string gabungan = PlayerPrefs.GetString("SavedInventory", "");
+
+        foreach (string item in gabungan.Split(','))
+        {
+            if (!string.IsNullOrEmpty(item) && !daftarItem.Contains(item))
+                daftarItem.Add(item);
         }
     }
 }

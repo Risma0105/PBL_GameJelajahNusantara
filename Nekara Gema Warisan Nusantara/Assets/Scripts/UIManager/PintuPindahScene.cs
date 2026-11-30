@@ -33,6 +33,7 @@ public class PintuPindahScene : MonoBehaviour
 
     private void OnEnable()
     {
+        sudahTerpicu = false;
         statusTerakhir = -1;
         PerbaruiTampilan();
     }
@@ -50,6 +51,8 @@ public class PintuPindahScene : MonoBehaviour
 
         // Kalau GameProgress belum ada, anggap progress = 0
         int selesai = GameProgress.Instance != null ? GameProgress.Instance.CheckpointSelesai : 0;
+
+        // Level yang sudah kelar dan level aktif terbuka, sisanya terkunci
         return urutanPintu > selesai;
     }
 
@@ -65,6 +68,9 @@ public class PintuPindahScene : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Log untuk melacak bug, hapus kalau sudah beres
+        Debug.Log($"[{name}] disentuh {other.name}, sudahTerpicu={sudahTerpicu}, tujuan={namaSceneTujuan}");
+
         if (sudahTerpicu) return;
         if (!other.CompareTag("Player")) return;
 
@@ -89,5 +95,12 @@ public class PintuPindahScene : MonoBehaviour
             AudioManager.Instance.PlaySFX(namaSFXPintu);
 
         BannerNamaMap.Pindah(namaSceneTujuan);
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        // Pemain menjauh, portal boleh dipakai lagi
+        if (other.CompareTag("Player"))
+            sudahTerpicu = false;
     }
 }
