@@ -22,12 +22,19 @@ public class MemoryFogQuiz : MonoBehaviour
     [Header("UI Referensi Teks & Tombol")]
     public TextMeshProUGUI teksSoal;
     public Button[] tombolPilihan;
-    public TextMeshProUGUI teksTimer;
+    public TextMeshProUGUI teksTimer;           // Angka hitung mundur di bar timer (boleh dikosongkan)
 
-    [Header("UI Bar HP (Sesuai Desain)")]
-    public Slider sliderHpBoss;      // Bilah HP merah di atas (Kabut Memori)
-    public Slider sliderHpPlayer;    // Bilah HP hijau di bawah (Bramanta)
-    public TextMeshProUGUI teksNamaPlayer;
+    [Header("UI Bar HP")]
+    public Slider sliderHpBoss;                 // Bilah HP merah di atas (Kabut Memori)
+    public Slider sliderHpPlayer;               // Bilah HP hijau di bawah (Ujang)
+
+    [Header("UI Nama, Angka HP & Bar Timer")]
+    public string namaPlayer = "Ujang";
+    public string namaBoss = "Kabut Memori";
+    public TextMeshProUGUI teksNamaPlayer;      // TMP "Ujang"
+    public TextMeshProUGUI teksNamaBoss;        // TMP "Kabut Memori"
+    public TextMeshProUGUI teksHpPlayer;        // TMP angka HP, contoh "100/100"
+    public Slider sliderTimer;                  // Bar timer (pakai aset timer-bar)
 
     [Header("Referensi Musuh & Ekspresi UI Image")]
     public GameObject objekKabut;
@@ -40,7 +47,7 @@ public class MemoryFogQuiz : MonoBehaviour
     public Sprite[] spriteAlatMusik;    // Masukkan sprite (Angklung, Sarone, Gesok) di sini
 
     [Header("Pengaturan Waktu & HP")]
-    public float batasWaktuJawab = 45f;
+    public float batasWaktuJawab = 30f;
     private float timerSoal = 0f;
     private bool sedangMenjawab = false;
 
@@ -49,21 +56,19 @@ public class MemoryFogQuiz : MonoBehaviour
     public int maxHpPlayer = 100;
     private int currentHpPlayer;
 
-    [Header("Penalti & Bonus HP Player")]
+    [Header("Efek Bar Timer")]
+    public float batasGenting = 5f;             // detik terakhir mulai berdenyut
+    public Color warnaBarAman = new Color(0.18f, 0.5f, 0.93f);    // biru
+    public Color warnaBarTengah = new Color(1f, 0.75f, 0f);       // kuning
+    public Color warnaBarGenting = new Color(0.9f, 0.1f, 0.15f);  // merah
+    private Image fillTimer;
+    private Vector3 skalaAsliTeksTimer = Vector3.one;
+
+    [Header("Penalti HP Player")]
     [Tooltip("HP player berkurang segini kalau jawaban salah")]
     public int penaltiSalah = 25;
     [Tooltip("HP player berkurang segini kalau waktu habis")]
     public int penaltiWaktuHabis = 30;
-    [Tooltip("Jawab BENAR dalam waktu <= batas ini (detik) = bonus cepat")]
-    public float batasWaktuCepat = 5f;
-    [Tooltip("Jawab BENAR dalam waktu <= batas ini (detik) = bonus sedang")]
-    public float batasWaktuSedang = 10f;
-    [Tooltip("HP yang DIPULIHKAN kalau benar & cepat")]
-    public int bonusHpCepat = 10;
-    [Tooltip("HP yang DIPULIHKAN kalau benar & sedang")]
-    public int bonusHpSedang = 5;
-    [Tooltip("HP yang DIPULIHKAN kalau benar tapi lambat")]
-    public int bonusHpLambat = 0;
 
     [Header("Pengaturan Warna Tombol")]
     public Color warnaNormal = Color.white;
@@ -177,6 +182,23 @@ public class MemoryFogQuiz : MonoBehaviour
             tombolPilihan[i].onClick.AddListener(() => CekJawaban(indexTombol));
         }
 
+        // Nama karakter & musuh
+        if (teksNamaPlayer != null) teksNamaPlayer.text = namaPlayer;
+        if (teksNamaBoss != null) teksNamaBoss.text = namaBoss;
+
+        // Siapkan bar timer
+        if (sliderTimer != null)
+        {
+            sliderTimer.minValue = 0f;
+            sliderTimer.maxValue = batasWaktuJawab;
+            sliderTimer.value = batasWaktuJawab;
+            sliderTimer.wholeNumbers = false;
+            sliderTimer.transition = Selectable.Transition.None;
+            sliderTimer.interactable = false;
+            if (sliderTimer.fillRect != null) fillTimer = sliderTimer.fillRect.GetComponent<Image>();
+        }
+        if (teksTimer != null) skalaAsliTeksTimer = teksTimer.rectTransform.localScale;
+
         UpdateUIStatus();
         AturKarakterDanGerakan(false, false);
 
@@ -203,11 +225,9 @@ public class MemoryFogQuiz : MonoBehaviour
         {
             timerSoal += Time.deltaTime;
 
-            if (teksTimer != null)
-            {
-                float sisaWaktuHitung = Mathf.Max(0f, batasWaktuJawab - timerSoal);
-                teksTimer.text = $"Waktu: {sisaWaktuHitung:F1}s";
-            }
+            float sisaWaktuHitung = Mathf.Max(0f, batasWaktuJawab - timerSoal);
+
+            UpdateTampilanTimer(sisaWaktuHitung);
 
             if (timerSoal >= batasWaktuJawab)
             {
@@ -249,7 +269,7 @@ public class MemoryFogQuiz : MonoBehaviour
             tombolPilihan[i].gameObject.SetActive(false);
         }
 
-        if (teksTimer != null) teksTimer.text = $"Waktu: {batasWaktuJawab:F1}s";
+        UpdateTampilanTimer(batasWaktuJawab); // bar timer penuh lagi tiap soal baru
 
         // 2. Siapkan soal: kotak menyesuaikan isi, lalu muncul dengan efek pop
         teksSoal.text = p.soal.Replace('\u00A0', ' ');
@@ -423,6 +443,9 @@ public class MemoryFogQuiz : MonoBehaviour
         if (!sedangMenjawab) return;
         sedangMenjawab = false;
 
+        // Angka timer kembali ke ukuran normal saat sudah dijawab
+        if (teksTimer != null) teksTimer.rectTransform.localScale = skalaAsliTeksTimer;
+
         float waktuPilihan = timerSoal;
         Pertanyaan p = daftarPertanyaan[indexSoalAktif];
 
@@ -433,10 +456,10 @@ public class MemoryFogQuiz : MonoBehaviour
         if (apakahBenar)
         {
             jumlahBenar++;
-            HitungBonusWaktu(waktuPilihan);
 
+            // Jawaban benar: HANYA HP Boss yang berkurang, HP Player tetap
             TerapkanVisualTombol(pilihanPemain, spriteBenar, warnaBenar);
-            currentHpBoss = Mathf.Max(0, currentHpBoss - 1); // Kurangi HP Boss di atas
+            currentHpBoss = Mathf.Max(0, currentHpBoss - 1);
 
             // Munculkan alat musik otomatis saat jawab benar
             MunculkanEfekAlatMusik();
@@ -444,11 +467,13 @@ public class MemoryFogQuiz : MonoBehaviour
             if (imageMusuh != null && spriteMusuhSakit != null)
                 imageMusuh.sprite = spriteMusuhSakit;
 
-            Debug.Log($"✨ Benar dalam {waktuPilihan:F1} detik! Boss kesakitan.");
+            Debug.Log($"Benar dalam {waktuPilihan:F1} detik! {namaBoss} kesakitan.");
         }
         else
         {
             jumlahSalah++;
+
+            // Jawaban salah: HANYA HP Player yang berkurang, HP Boss tetap
             UbahHpPlayer(-penaltiSalah);
             TerapkanVisualTombol(pilihanPemain, spriteSalah, warnaSalah);
             TerapkanVisualTombol(p.indexJawabanBenar, spriteBenar, warnaBenar);
@@ -456,37 +481,11 @@ public class MemoryFogQuiz : MonoBehaviour
             if (imageMusuh != null && spriteMusuhHappy != null)
                 imageMusuh.sprite = spriteMusuhHappy;
 
-            Debug.Log("❌ Salah! HP Bramanta berkurang.");
+            Debug.Log($"Salah! HP {namaPlayer} berkurang.");
         }
 
         UpdateUIStatus();
         StartCoroutine(ResetEkspresiDanLanjutSoal());
-    }
-
-    // Jawaban benar: makin cepat, makin besar HP player dipulihkan
-    void HitungBonusWaktu(float waktu)
-    {
-        int bonus;
-        string tingkat;
-
-        if (waktu <= batasWaktuCepat)
-        {
-            bonus = bonusHpCepat;
-            tingkat = "Cepat";
-        }
-        else if (waktu <= batasWaktuSedang)
-        {
-            bonus = bonusHpSedang;
-            tingkat = "Sedang";
-        }
-        else
-        {
-            bonus = bonusHpLambat;
-            tingkat = "Lambat";
-        }
-
-        UbahHpPlayer(bonus);
-        Debug.Log($"⏱ Respon {tingkat} ({waktu:F1}s) | HP Player +{bonus}");
     }
 
     // Ubah HP player dan jaga tetap di rentang 0..max
@@ -514,7 +513,9 @@ public class MemoryFogQuiz : MonoBehaviour
         sedangMenjawab = false;
         jumlahSalah++; // waktu habis dihitung salah
         UbahHpPlayer(-penaltiWaktuHabis);
-        Debug.Log("⏳ Waktu Habis!");
+        Debug.Log("Waktu Habis!");
+
+        UpdateTampilanTimer(0f);
 
         foreach (Button btn in tombolPilihan) btn.interactable = false;
 
@@ -574,7 +575,7 @@ public class MemoryFogQuiz : MonoBehaviour
         sedangMenjawab = false;
         int totalSoal = daftarPertanyaan.Length;
 
-        Debug.Log(menang ? "🎉 Kabut Memori Musnah!" : "💀 Pemain Kalah!");
+        Debug.Log(menang ? "Kabut Memori Musnah!" : "Pemain Kalah!");
 
         if (layarCutscene != null && teksCutscene != null)
         {
@@ -698,6 +699,35 @@ public class MemoryFogQuiz : MonoBehaviour
         SceneManager.LoadScene(namaScene);
     }
 
+    // Bar menyusut, warna berubah (biru -> kuning -> merah), angka hitung mundur, berdenyut di detik akhir
+    void UpdateTampilanTimer(float sisa)
+    {
+        float persen = Mathf.Clamp01(sisa / batasWaktuJawab);
+        bool genting = sisa > 0f && sisa <= batasGenting;
+        float denyut = genting ? sisa - Mathf.Floor(sisa) : 0f; // 1 -> 0 tiap detik
+
+        if (sliderTimer != null) sliderTimer.value = sisa;
+
+        if (fillTimer != null)
+        {
+            // Aman (biru) -> tengah (kuning) -> genting (merah)
+            Color warna = persen > 0.5f
+                ? Color.Lerp(warnaBarTengah, warnaBarAman, (persen - 0.5f) * 2f)
+                : Color.Lerp(warnaBarGenting, warnaBarTengah, persen * 2f);
+            if (genting) warna = Color.Lerp(warnaBarGenting, Color.white, denyut * 0.5f);
+
+            fillTimer.color = warna;
+            fillTimer.enabled = sisa > 0f;
+        }
+
+        if (teksTimer != null)
+        {
+            teksTimer.text = Mathf.CeilToInt(sisa).ToString();
+            teksTimer.color = sisa <= batasGenting ? Color.yellow : Color.white;
+            teksTimer.rectTransform.localScale = skalaAsliTeksTimer * (1f + 0.4f * denyut);
+        }
+    }
+
     void UpdateUIStatus()
     {
         if (sliderHpBoss != null)
@@ -710,6 +740,11 @@ public class MemoryFogQuiz : MonoBehaviour
         {
             sliderHpPlayer.maxValue = maxHpPlayer;
             sliderHpPlayer.value = currentHpPlayer;
+        }
+
+        if (teksHpPlayer != null)
+        {
+            teksHpPlayer.text = $"{currentHpPlayer}/{maxHpPlayer}";
         }
     }
 }
