@@ -61,7 +61,16 @@ public class CultureBookManager : MonoBehaviour
     public Button btnNext;
     public Button btnPrev;
 
+    [Header("Titik Merah Info Baru (opsional)")]
+    [Tooltip("Titik merah di tombol Next: muncul kalau ada info baru di alat musik setelah halaman ini")]
+    public GameObject titikNext;
+    [Tooltip("Titik merah di tombol Prev: muncul kalau ada info baru di alat musik sebelum halaman ini")]
+    public GameObject titikPrev;
+
     private bool sedangAnimasi = false;
+
+    // Dipanggil setiap status "info baru" berubah (dibaca CultureBookBadge)
+    public static event System.Action OnInfoBaruBerubah;
 
     // OnEnable, bukan Start: panel buku sering dimatikan, jadi harus refresh tiap dibuka
     void OnEnable()
@@ -197,13 +206,97 @@ public class CultureBookManager : MonoBehaviour
 
         if (btnPrev != null) btnPrev.interactable = BisaMundur() && !sedangAnimasi;
         if (btnNext != null) btnNext.interactable = BisaMaju() && !sedangAnimasi;
+
+        // Halaman ini sedang dibaca = info barunya dianggap sudah dilihat
+        TandaiSudahDibaca(data);
+        PerbaruiTitikNavigasi();
+    }
+
+    // ---------- Info baru (titik merah) ----------
+
+    static string KunciBaru(string jenis, string namaAlat)
+    {
+        return "Baru_" + jenis + "_" + namaAlat;
+    }
+
+    // Bagian bahan baru terlihat di buku kalau aturannya terpenuhi
+    bool BahanTerlihat(CultureItem item)
+    {
+        if (!bahanTerbukaSetelahCraft) return true;
+        return PlayerPrefs.GetInt("Quest_Craft_" + item.namaAlat, 0) == 1;
+    }
+
+    bool ItemAdaBaru(CultureItem item)
+    {
+        if (PlayerPrefs.GetInt(KunciBaru("Warlok", item.namaAlat), 0) == 1) return true;
+        if (PlayerPrefs.GetInt(KunciBaru("Craft", item.namaAlat), 0) == 1) return true;
+        if (BahanTerlihat(item) && PlayerPrefs.GetInt(KunciBaru("Bahan", item.namaAlat), 0) == 1) return true;
+        return false;
+    }
+
+    // Ada info baru di alat musik mana pun? (dipakai CultureBookBadge)
+    public bool AdaInfoBaru()
+    {
+        for (int i = 0; i < daftarBudaya.Count; i++)
+            if (ItemAdaBaru(daftarBudaya[i])) return true;
+        return false;
+    }
+
+    bool AdaBaruDiRentang(int dari, int sampai)
+    {
+        for (int i = Mathf.Max(0, dari); i <= sampai && i < daftarBudaya.Count; i++)
+            if (ItemAdaBaru(daftarBudaya[i])) return true;
+        return false;
+    }
+
+    void TandaiSudahDibaca(CultureItem item)
+    {
+        bool adaYangDihapus = false;
+
+        // Hanya bagian yang benar-benar tampil di halaman yang dihapus tandanya
+        string[] jenisTerlihat = BahanTerlihat(item)
+            ? new[] { "Warlok", "Bahan", "Craft" }
+            : new[] { "Warlok", "Craft" };
+
+        foreach (string jenis in jenisTerlihat)
+        {
+            string kunci = KunciBaru(jenis, item.namaAlat);
+            if (PlayerPrefs.GetInt(kunci, 0) == 1)
+            {
+                PlayerPrefs.DeleteKey(kunci);
+                adaYangDihapus = true;
+            }
+        }
+
+        if (adaYangDihapus)
+        {
+            PlayerPrefs.Save();
+            if (OnInfoBaruBerubah != null) OnInfoBaruBerubah.Invoke();
+        }
+    }
+
+    void PerbaruiTitikNavigasi()
+    {
+        if (titikPrev != null) titikPrev.SetActive(AdaBaruDiRentang(0, indexSekarang - 1));
+        if (titikNext != null) titikNext.SetActive(AdaBaruDiRentang(indexSekarang + 1, daftarBudaya.Count - 1));
     }
 
     // Dipanggil dari skrip Quest / NPC / Crafting. jenisProgres: "Warlok", "Bahan", atau "Craft"
     public static void BukaProgresBuku(string namaAlat, string jenisProgres)
     {
-        PlayerPrefs.SetInt("Quest_" + jenisProgres + "_" + namaAlat, 1);
+        string kunci = "Quest_" + jenisProgres + "_" + namaAlat;
+        bool sudahTerbukaSebelumnya = PlayerPrefs.GetInt(kunci, 0) == 1;
+
+        PlayerPrefs.SetInt(kunci, 1);
+
+        // Titik merah hanya untuk info yang BARU terbuka, bukan yang diulang
+        if (!sudahTerbukaSebelumnya)
+            PlayerPrefs.SetInt(KunciBaru(jenisProgres, namaAlat), 1);
+
         PlayerPrefs.Save();
+
+        if (!sudahTerbukaSebelumnya && OnInfoBaruBerubah != null)
+            OnInfoBaruBerubah.Invoke();
     }
 
     public void TogglePanelBuku()

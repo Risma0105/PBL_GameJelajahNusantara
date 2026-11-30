@@ -20813,7 +20813,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1317225115}
     m_Modifications:
     - target: {fileID: 3437692468387789097, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_Name
@@ -20837,23 +20837,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.9886
+      value: 1.070616
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.9886
+      value: 1.070616
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.9886
+      value: 1.070616
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.48
+      value: -11.707064
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -15.42
+      value: -4.1841645
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20865,15 +20865,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -20892,6 +20892,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+--- !u!4 &557567045 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+  m_PrefabInstance: {fileID: 557567044}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &558732018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41965,6 +41970,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PintuPindahScene
   namaSceneTujuan: 04_MuseumLuar
   namaSFXPintu: portal
+  pakaiProgress: 0
+  urutanPintu: 0
+  warnaTerkunci: {r: 0.4, g: 0.4, b: 0.4, a: 1}
+  namaSFXTerkunci: 
 --- !u!4 &1144405974 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9013986644358519748, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
@@ -43274,7 +43283,7 @@ PrefabInstance:
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: 'slotIcons.Array.data[0]'
       value: 
-      objectReference: {fileID: 1685573220}
+      objectReference: {fileID: 0}
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: 'slotIcons.Array.data[1]'
       value: 
@@ -44388,9 +44397,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 557567045}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+--- !u!1 &1317225114 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3437692468387789097, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+  m_PrefabInstance: {fileID: 1317225113}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1317225115 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7090917906947776788, guid: 5c0b505a1a27884488e77d3c49e8e176, type: 3}
+  m_PrefabInstance: {fileID: 1317225113}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1319142402
 GameObject:
   m_ObjectHideFlags: 0
@@ -47491,6 +47513,7 @@ MonoBehaviour:
       temui Tokoh pengrajin:\u201D"
   panelCraftingAtauBadge: {fileID: 0}
   namaAlatMusikTerkait: Sarone
+  titikMiniMap: {fileID: 0}
 --- !u!114 &1504373161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52232,17 +52255,6 @@ CanvasGroup:
 --- !u!114 &1685573219 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4858522356804673501, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-  m_PrefabInstance: {fileID: 1685573217}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &1685573220 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5608469429227805354, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
   m_PrefabInstance: {fileID: 1685573217}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -59752,7 +59764,8 @@ MonoBehaviour:
   waktuAntisipasi: 0.25
   daftarPercakapan: []
   panelCraftingAtauBadge: {fileID: 0}
-  namaAlatMusikTerkait: Angklung
+  namaAlatMusikTerkait: Sarone
+  titikMiniMap: {fileID: 1317225114}
 --- !u!114 &2066112698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61649,4 +61662,3 @@ SceneRoots:
   - {fileID: 1838160716}
   - {fileID: 1504373157}
   - {fileID: 1317225113}
-  - {fileID: 557567044}

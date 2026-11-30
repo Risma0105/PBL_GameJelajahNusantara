@@ -7187,6 +7187,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 381
       objectReference: {fileID: 0}
+    - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8895317783334138027, guid: 88d7091d408047d4cb0451f2dd9a2980, type: 3}
+    - target: {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4378472694112663506, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -2.999939
@@ -7290,6 +7298,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8381522783548069470, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+    - {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: 0
