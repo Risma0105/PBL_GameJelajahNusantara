@@ -78,10 +78,7 @@ public class CollectibleItem : MonoBehaviour
         bool klik = Input.GetMouseButtonDown(0);
 
         // Selama panel badge terbuka, alat musik belum bisa diambil
-        bool panelTerbuka = npcCrafting != null &&
-                            npcCrafting.panelBadgeUnlock != null &&
-                            npcCrafting.panelBadgeUnlock.activeInHierarchy;
-        if (panelTerbuka)
+        if (PanelTerbuka())
         {
             if (klik && debugKlik) Debug.Log("[Collectible] klik diabaikan: panel badge masih terbuka.");
             return;
@@ -207,9 +204,22 @@ public class CollectibleItem : MonoBehaviour
         AmbilItem(inventoryPlayer);
     }
 
-    // Jalur lama: tombol E lewat ProximityPrompt (hanya kalau prompt masih terpasang)
+    bool PanelTerbuka()
+    {
+        return npcCrafting != null &&
+               npcCrafting.panelBadgeUnlock != null &&
+               npcCrafting.panelBadgeUnlock.activeInHierarchy;
+    }
+
+    // Jalur tombol keyboard lewat ProximityPrompt (hanya kalau prompt masih terpasang)
     void AmbilViaPrompt()
     {
+        // Prompt tipe KlikKiri bereaksi ke klik di MANA SAJA (termasuk tombol X panel).
+        // Klik sudah ditangani di Update (harus kena alatnya), jadi abaikan di sini.
+        if (bisaDiklik && prompt.tipeInput == TipeInput.KlikKiri) return;
+
+        if (PanelTerbuka()) return;
+
         PlayerInventory inv = (prompt != null && prompt.Player != null)
             ? prompt.Player.GetComponent<PlayerInventory>()
             : null;
