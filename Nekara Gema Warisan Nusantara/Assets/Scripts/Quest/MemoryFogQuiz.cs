@@ -1,8 +1,10 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using System.Collections.Generic;
 
 public class MemoryFogQuiz : MonoBehaviour
 {
@@ -33,14 +35,56 @@ public class MemoryFogQuiz : MonoBehaviour
     public string namaBoss = "Kabut Memori";
     public TextMeshProUGUI teksNamaPlayer;      // TMP "Ujang"
     public TextMeshProUGUI teksNamaBoss;        // TMP "Kabut Memori"
-    public TextMeshProUGUI teksHpPlayer;        // TMP angka HP, contoh "100/100"
+    public TextMeshProUGUI teksHpPlayer;        // TMP angka HP Ujang, contoh "100/100"
+    public TextMeshProUGUI teksHpBoss;          // TMP angka HP Kabut Memori, contoh "100/100"
     public Slider sliderTimer;                  // Bar timer (pakai aset timer-bar)
 
     [Header("Referensi Musuh & Ekspresi UI Image")]
     public GameObject objekKabut;
     public Image imageMusuh;
+    [Tooltip("Ekspresi datar: dipakai saat awal kuis & saat menunggu jawaban")]
+    public Sprite spriteMusuhDatar;
+    [Tooltip("Ekspresi happy: dipakai saat jawaban salah / waktu habis")]
     public Sprite spriteMusuhHappy;
+    [Tooltip("Ekspresi marah/sakit: dipakai saat jawaban benar")]
     public Sprite spriteMusuhSakit;
+
+    public enum EkspresiMusuh { Datar, Marah, Happy }
+
+    [Header("Animasi Idle Musuh (tanpa aset tambahan)")]
+    [Tooltip("Seberapa jauh kabut melayang naik-turun (satuan UI)")]
+    public float idleNaikTurun = 8f;
+    [Tooltip("Makin besar makin cepat melayangnya")]
+    public float idleKecepatan = 1.6f;
+    [Tooltip("Efek 'bernapas': kabut sedikit memanjang & menyempit. 0.03 = 3%")]
+    public float idleNapas = 0.03f;
+    [Tooltip("Kemiringan halus kiri-kanan (derajat). 0 = tidak miring")]
+    public float idleMiring = 1.5f;
+
+    [Header("Animasi Musuh Marah (jawaban benar)")]
+    [Tooltip("Kekuatan getaran marah (satuan UI)")]
+    public float marahGetar = 7f;
+    [Tooltip("1.1 = kabut membesar 10% saat marah")]
+    public float marahSkala = 1.1f;
+    [Tooltip("Goyang miring cepat saat marah (derajat). 0 = tidak miring")]
+    public float marahMiring = 3f;
+    [Tooltip("Lama 'ledakan' awal marah (getar & membesar paling kuat di awal)")]
+    public float durasiPunchMarah = 0.5f;
+    public Color warnaMarah = new Color(1f, 0.4f, 0.4f);
+
+    [Header("Animasi Musuh Senang Jahat (jawaban salah / waktu habis)")]
+    [Tooltip("Tinggi lompatan 'tertawa' (satuan UI)")]
+    public float happyLompat = 14f;
+    [Tooltip("Makin besar makin cepat tertawanya")]
+    public float happyKecepatan = 10f;
+    [Tooltip("Efek memanjang saat naik & gepeng saat turun. 0.12 = 12%")]
+    public float happyRegang = 0.12f;
+    [Tooltip("Goyang miring kiri-kanan saat tertawa (derajat). 0 = tidak miring")]
+    public float happyMiring = 5f;
+    public Color warnaHappy = new Color(0.85f, 0.6f, 1f);
+
+    [Tooltip("Makin besar makin cepat berpindah antar ekspresi")]
+    public float kecepatanTransisiEkspresi = 8f;
 
     [Header("Visual Efek Alat Musik (Otomatis Muncul)")]
     public Image imageIkonAlatMusik;    // Tarik UI Image tempat ikon alat musik muncul di kabut
@@ -51,7 +95,8 @@ public class MemoryFogQuiz : MonoBehaviour
     private float timerSoal = 0f;
     private bool sedangMenjawab = false;
 
-    public int maxHpBoss = 5;
+    [Tooltip("HP awal Kabut Memori. Damage per jawaban benar dihitung otomatis = HP / jumlah soal (5 soal, HP 100 -> 20)")]
+    public int maxHpBoss = 100;
     private int currentHpBoss;
     public int maxHpPlayer = 100;
     private int currentHpPlayer;
@@ -64,6 +109,27 @@ public class MemoryFogQuiz : MonoBehaviour
     private Image fillTimer;
     private Vector3 skalaAsliTeksTimer = Vector3.one;
 
+    [Header("Animasi Angka Timer")]
+    [Tooltip("Seberapa besar angka 'membal' tiap ganti detik (0.5 = membesar 50%)")]
+    public float skalaPunchTimer = 0.5f;
+    public float durasiPunchTimer = 0.35f;
+    [Tooltip("Bar timer bergetar sebesar ini (pixel) di detik-detik genting. 0 = tidak bergetar")]
+    public float goyangBarGenting = 2f;
+
+    [Header("Animasi HP Berkurang")]
+    [Tooltip("Makin besar makin cepat bar & angka HP menyusut")]
+    public float kecepatanHp = 6f;
+    public float durasiGoyang = 0.35f;
+    public float kekuatanGoyang = 8f;           // dalam pixel
+    public float durasiFlashBar = 0.3f;
+    public Color warnaFlashBar = Color.white;
+    [Tooltip("Kosongkan kalau tidak mau panel Ujang bergetar saat kena damage (default: bar HP Ujang)")]
+    public RectTransform panelPlayer;
+    public float durasiTeksDamage = 0.9f;
+    public float jarakNaikTeksDamage = 60f;
+    public Color warnaTeksDamageBoss = new Color(1f, 0.85f, 0.2f);
+    public Color warnaTeksDamagePlayer = new Color(1f, 0.3f, 0.3f);
+
     [Header("Penalti HP Player")]
     [Tooltip("HP player berkurang segini kalau jawaban salah")]
     public int penaltiSalah = 25;
@@ -74,12 +140,18 @@ public class MemoryFogQuiz : MonoBehaviour
     public Color warnaNormal = Color.white;
     public Color warnaBenar = Color.green;
     public Color warnaSalah = Color.red;
-    public float durasiFeedback = 1f;
+    public float durasiFeedback = 1.5f;
 
     [Header("Sprite Tombol (Opsional, menggantikan warna)")]
     public Sprite spriteNormal;
     public Sprite spriteBenar;
     public Sprite spriteSalah;
+
+    [Header("Animasi Hover Opsi Jawaban")]
+    [Tooltip("1.08 = tombol membesar 8% saat kursor di atasnya")]
+    public float skalaHover = 1.08f;
+    public float durasiHover = 0.12f;
+    public Color warnaHover = new Color(1f, 0.95f, 0.75f);
 
     [Header("Animasi Soal & Tombol")]
     public float kecepatanKetik = 40f;      // huruf per detik
@@ -135,9 +207,49 @@ public class MemoryFogQuiz : MonoBehaviour
     private Vector3[] skalaAsliTombol;
     private Vector3 skalaAsliKotakSoal = Vector3.one;
 
+    // --- Animasi ekspresi & idle musuh ---
+    private EkspresiMusuh ekspresiAktif = EkspresiMusuh.Datar;
+    private float bobotMarah = 0f;              // 0 -> 1 halus saat masuk ekspresi marah
+    private float bobotHappy = 0f;
+    private float punchMarah = 0f;              // 1 -> 0 setelah mulai marah
+    private RectTransform rtMusuh;
+    private Vector2 posAsliMusuh;
+    private Vector3 skalaAsliMusuh = Vector3.one;
+    private Color warnaAsliMusuh = Color.white;
+    private bool musuhSiap = false;
+
+    // --- Animasi hover tombol jawaban ---
+    private bool[] sedangHover;
+    private float[] progresHover;
+
     // Referensi Player disimpan di awal (objek nonaktif tidak bisa dicari lagi dengan Find)
     private PlayerMovement playerMove;
     private GameObject playerObj;
+
+    // --- Animasi timer ---
+    private float sisaTampil = 0f;
+    private int detikTerakhir = -1;
+    private float punchTimer = 0f;              // 1 -> 0 setelah tiap ganti detik
+    private RectTransform rtSliderTimer;
+    private Vector2 posAsliSliderTimer;
+
+    // --- Animasi HP ---
+    private float tampilHpBoss;                 // nilai yang tampil (mengejar HP asli secara halus)
+    private float tampilHpPlayer;
+    private int teksHpBossTerakhir = -1;
+    private int teksHpPlayerTerakhir = -1;
+    private Image fillHpBoss;
+    private Image fillHpPlayer;
+    private Color warnaAsliFillBoss = Color.white;
+    private Color warnaAsliFillPlayer = Color.white;
+    private readonly Dictionary<Component, Coroutine> animAktif = new Dictionary<Component, Coroutine>();
+    private readonly Dictionary<RectTransform, Vector2> posAsliGoyang = new Dictionary<RectTransform, Vector2>();
+
+    // Damage ke boss per jawaban benar (dibulatkan ke atas supaya jawaban benar terakhir pasti menghabiskan HP)
+    int DamageBossPerBenar
+    {
+        get { return Mathf.CeilToInt(maxHpBoss / (float)Mathf.Max(1, daftarPertanyaan.Length)); }
+    }
 
     void Start()
     {
@@ -156,6 +268,8 @@ public class MemoryFogQuiz : MonoBehaviour
 
         currentHpBoss = maxHpBoss;
         currentHpPlayer = maxHpPlayer;
+        tampilHpBoss = currentHpBoss;
+        tampilHpPlayer = currentHpPlayer;
         jumlahBenar = 0;
         jumlahSalah = 0;
         kuisSelesai = false;
@@ -174,12 +288,17 @@ public class MemoryFogQuiz : MonoBehaviour
             skalaAsliTombol[i] = tombolPilihan[i].transform.localScale;
         if (kotakSoal != null) skalaAsliKotakSoal = kotakSoal.localScale;
 
+        // Siapkan data hover tiap tombol
+        sedangHover = new bool[tombolPilihan.Length];
+        progresHover = new float[tombolPilihan.Length];
+
         // Warna diatur script, jadi efek warna bawaan Button dimatikan
         for (int i = 0; i < tombolPilihan.Length; i++)
         {
             int indexTombol = i;
             tombolPilihan[i].transition = Selectable.Transition.None;
             tombolPilihan[i].onClick.AddListener(() => CekJawaban(indexTombol));
+            PasangHover(indexTombol);
         }
 
         // Nama karakter & musuh
@@ -196,16 +315,53 @@ public class MemoryFogQuiz : MonoBehaviour
             sliderTimer.transition = Selectable.Transition.None;
             sliderTimer.interactable = false;
             if (sliderTimer.fillRect != null) fillTimer = sliderTimer.fillRect.GetComponent<Image>();
+
+            rtSliderTimer = sliderTimer.transform as RectTransform;
+            if (rtSliderTimer != null) posAsliSliderTimer = rtSliderTimer.anchoredPosition;
         }
         if (teksTimer != null) skalaAsliTeksTimer = teksTimer.rectTransform.localScale;
+
+        // Siapkan bar HP (nilai awal penuh, fill dicatat untuk efek flash)
+        if (sliderHpBoss != null)
+        {
+            sliderHpBoss.minValue = 0f;
+            sliderHpBoss.wholeNumbers = false;
+            sliderHpBoss.maxValue = maxHpBoss;
+            sliderHpBoss.value = tampilHpBoss;
+            if (sliderHpBoss.fillRect != null)
+            {
+                fillHpBoss = sliderHpBoss.fillRect.GetComponent<Image>();
+                if (fillHpBoss != null) warnaAsliFillBoss = fillHpBoss.color;
+            }
+        }
+        if (sliderHpPlayer != null)
+        {
+            sliderHpPlayer.minValue = 0f;
+            sliderHpPlayer.wholeNumbers = false;
+            sliderHpPlayer.maxValue = maxHpPlayer;
+            sliderHpPlayer.value = tampilHpPlayer;
+            if (sliderHpPlayer.fillRect != null)
+            {
+                fillHpPlayer = sliderHpPlayer.fillRect.GetComponent<Image>();
+                if (fillHpPlayer != null) warnaAsliFillPlayer = fillHpPlayer.color;
+            }
+        }
 
         UpdateUIStatus();
         AturKarakterDanGerakan(false, false);
 
-        if (imageMusuh != null && spriteMusuhHappy != null)
+        // Catat posisi, ukuran & warna asli musuh (dasar animasi idle / marah / happy)
+        if (imageMusuh != null)
         {
-            imageMusuh.sprite = spriteMusuhHappy;
+            rtMusuh = imageMusuh.rectTransform;
+            posAsliMusuh = rtMusuh.anchoredPosition;
+            skalaAsliMusuh = rtMusuh.localScale;
+            warnaAsliMusuh = imageMusuh.color;
+            musuhSiap = true;
         }
+
+        // Ekspresi awal boss: DATAR (melayang idle naik-turun)
+        SetEkspresi(EkspresiMusuh.Datar);
 
         // Sembunyikan ikon alat musik di awal
         if (imageIkonAlatMusik != null) imageIkonAlatMusik.gameObject.SetActive(false);
@@ -234,6 +390,11 @@ public class MemoryFogQuiz : MonoBehaviour
                 ProsesWaktuHabis();
             }
         }
+
+        AnimasiBarHp();
+        AnimasiTimer();
+        AnimasiHoverTombol();
+        AnimasiMusuh();
     }
 
     // statusJalan = PlayerMovement aktif, statusTampil = objek Player aktif
@@ -242,6 +403,103 @@ public class MemoryFogQuiz : MonoBehaviour
         // Aktifkan objek dulu, baru atur movement (kalau dimatikan, urutan ini juga aman)
         if (playerObj != null) playerObj.SetActive(statusTampil);
         if (playerMove != null) playerMove.enabled = statusJalan;
+    }
+
+    // Kembalikan ekspresi boss ke datar
+    void SetEkspresiDatar()
+    {
+        SetEkspresi(EkspresiMusuh.Datar);
+    }
+
+    // Ganti sprite + pilih animasi musuh (datar = idle, marah, happy jahat)
+    void SetEkspresi(EkspresiMusuh ekspresi)
+    {
+        ekspresiAktif = ekspresi;
+        if (ekspresi == EkspresiMusuh.Marah) punchMarah = 1f;
+
+        if (imageMusuh == null) return;
+
+        Sprite sprite = null;
+        switch (ekspresi)
+        {
+            case EkspresiMusuh.Datar: sprite = spriteMusuhDatar; break;
+            case EkspresiMusuh.Marah: sprite = spriteMusuhSakit; break;
+            case EkspresiMusuh.Happy: sprite = spriteMusuhHappy; break;
+        }
+        if (sprite != null) imageMusuh.sprite = sprite;
+    }
+
+    // Semua gerakan musuh digabung di sini (posisi, ukuran, miring, warna) supaya tidak saling bentrok:
+    // - Datar : melayang naik-turun + "bernapas" pelan
+    // - Marah : bergetar keras + membesar + memerah berkedip
+    // - Happy : melompat-lompat seperti tertawa + gepeng/memanjang + keunguan
+    void AnimasiMusuh()
+    {
+        if (!musuhSiap || rtMusuh == null) return;
+
+        float laju = kecepatanTransisiEkspresi * Time.deltaTime;
+        bobotMarah = Mathf.MoveTowards(bobotMarah, ekspresiAktif == EkspresiMusuh.Marah ? 1f : 0f, laju);
+        bobotHappy = Mathf.MoveTowards(bobotHappy, ekspresiAktif == EkspresiMusuh.Happy ? 1f : 0f, laju);
+        punchMarah = Mathf.MoveTowards(punchMarah, 0f, Time.deltaTime / Mathf.Max(0.01f, durasiPunchMarah));
+
+        float t = Time.time;
+        Vector2 geser = Vector2.zero;
+        float skalaX = 1f;
+        float skalaY = 1f;
+        float miring = 0f;
+        Color warna = warnaAsliMusuh;
+
+        // --- Idle: melayang naik-turun, berayun tipis, bernapas ---
+        float bobotIdle = 1f - Mathf.Max(bobotMarah, bobotHappy);
+        if (bobotIdle > 0f)
+        {
+            float naik = Mathf.Sin(t * idleKecepatan);
+            float ayun = Mathf.Sin(t * idleKecepatan * 0.5f);
+            float napas = Mathf.Sin(t * idleKecepatan * 0.9f) * idleNapas;
+
+            geser += new Vector2(ayun * idleNaikTurun * 0.4f, naik * idleNaikTurun) * bobotIdle;
+            skalaY += napas * bobotIdle;
+            skalaX -= napas * 0.5f * bobotIdle;
+            miring += Mathf.Sin(t * idleKecepatan * 0.6f) * idleMiring * bobotIdle;
+        }
+
+        // --- Marah: getar keras di awal, tetap bergetar selama marah ---
+        if (bobotMarah > 0f)
+        {
+            float kekuatan = Mathf.Lerp(0.45f, 1f, punchMarah);
+            geser += Random.insideUnitCircle * marahGetar * kekuatan * bobotMarah;
+
+            float membesar = 1f + (marahSkala - 1f) * bobotMarah * (0.7f + 0.3f * punchMarah)
+                                + 0.1f * punchMarah * bobotMarah;
+            skalaX *= membesar;
+            skalaY *= membesar;
+
+            miring += Mathf.Sin(t * 55f) * marahMiring * kekuatan * bobotMarah;
+
+            float kedip = 0.7f + 0.3f * Mathf.Sin(t * 22f);
+            warna = Color.Lerp(warna, warnaMarah, bobotMarah * kedip);
+        }
+
+        // --- Happy jahat: lompat-lompat tertawa sambil goyang ---
+        if (bobotHappy > 0f)
+        {
+            float tawa = Mathf.Abs(Mathf.Sin(t * happyKecepatan));
+            float ayun = Mathf.Sin(t * happyKecepatan * 0.5f);
+
+            geser += new Vector2(ayun * happyLompat * 0.5f, tawa * happyLompat) * bobotHappy;
+
+            float regang = (tawa - 0.5f) * happyRegang * bobotHappy;
+            skalaY += regang;
+            skalaX -= regang * 0.7f;
+
+            miring += ayun * happyMiring * bobotHappy;
+            warna = Color.Lerp(warna, warnaHappy, bobotHappy * 0.7f);
+        }
+
+        rtMusuh.anchoredPosition = posAsliMusuh + geser;
+        rtMusuh.localScale = new Vector3(skalaAsliMusuh.x * skalaX, skalaAsliMusuh.y * skalaY, skalaAsliMusuh.z);
+        rtMusuh.localRotation = Quaternion.Euler(0f, 0f, miring);
+        imageMusuh.color = warna;
     }
 
     void TampilkanSoal()
@@ -267,8 +525,11 @@ public class MemoryFogQuiz : MonoBehaviour
         {
             tombolPilihan[i].transform.localScale = skalaAsliTombol[i];
             tombolPilihan[i].gameObject.SetActive(false);
+            sedangHover[i] = false;
+            progresHover[i] = 0f;
         }
 
+        detikTerakhir = -1; // paksa angka timer "pop" saat soal baru muncul
         UpdateTampilanTimer(batasWaktuJawab); // bar timer penuh lagi tiap soal baru
 
         // 2. Siapkan soal: kotak menyesuaikan isi, lalu muncul dengan efek pop
@@ -438,13 +699,71 @@ public class MemoryFogQuiz : MonoBehaviour
         }
     }
 
+    // ================== HOVER TOMBOL JAWABAN ==================
+
+    // Daftarkan event kursor masuk/keluar ke tombol (tanpa perlu setting manual di Inspector)
+    void PasangHover(int index)
+    {
+        GameObject go = tombolPilihan[index].gameObject;
+        EventTrigger trigger = go.GetComponent<EventTrigger>();
+        if (trigger == null) trigger = go.AddComponent<EventTrigger>();
+
+        EventTrigger.Entry masuk = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        masuk.callback.AddListener(_ => sedangHover[index] = true);
+        trigger.triggers.Add(masuk);
+
+        EventTrigger.Entry keluar = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+        keluar.callback.AddListener(_ => sedangHover[index] = false);
+        trigger.triggers.Add(keluar);
+    }
+
+    // Tombol membesar halus + warna menghangat saat dihover (hanya saat soal bisa dijawab)
+    void AnimasiHoverTombol()
+    {
+        if (tombolPilihan == null || progresHover == null) return;
+
+        for (int i = 0; i < tombolPilihan.Length; i++)
+        {
+            if (!tombolPilihan[i].gameObject.activeSelf) continue;
+
+            float sebelum = progresHover[i];
+            float target = (sedangMenjawab && sedangHover[i]) ? 1f : 0f;
+            progresHover[i] = Mathf.MoveTowards(progresHover[i], target, Time.deltaTime / Mathf.Max(0.01f, durasiHover));
+
+            // Hanya sentuh scale kalau hover sedang aktif / baru selesai, supaya tidak bentrok dengan animasi pop
+            if (sebelum > 0f || progresHover[i] > 0f)
+            {
+                float n = Mathf.SmoothStep(0f, 1f, progresHover[i]);
+                tombolPilihan[i].transform.localScale = skalaAsliTombol[i] * Mathf.Lerp(1f, skalaHover, n);
+            }
+
+            // Warna hover hanya saat tombol masih normal (belum dijawab)
+            if (sedangMenjawab)
+            {
+                Image img = tombolPilihan[i].GetComponent<Image>();
+                if (img != null)
+                {
+                    Color dasar = spriteNormal != null ? Color.white : warnaNormal;
+                    img.color = Color.Lerp(dasar, warnaHover, progresHover[i]);
+                }
+            }
+        }
+    }
+
+    // ================== JAWABAN ==================
+
     public void CekJawaban(int pilihanPemain)
     {
         if (!sedangMenjawab) return;
         sedangMenjawab = false;
 
-        // Angka timer kembali ke ukuran normal saat sudah dijawab
-        if (teksTimer != null) teksTimer.rectTransform.localScale = skalaAsliTeksTimer;
+        // Angka timer berhenti beranimasi & kembali ke ukuran normal saat sudah dijawab
+        punchTimer = 0f;
+        if (teksTimer != null)
+        {
+            teksTimer.rectTransform.localScale = skalaAsliTeksTimer;
+            teksTimer.rectTransform.localRotation = Quaternion.identity;
+        }
 
         float waktuPilihan = timerSoal;
         Pertanyaan p = daftarPertanyaan[indexSoalAktif];
@@ -459,13 +778,13 @@ public class MemoryFogQuiz : MonoBehaviour
 
             // Jawaban benar: HANYA HP Boss yang berkurang, HP Player tetap
             TerapkanVisualTombol(pilihanPemain, spriteBenar, warnaBenar);
-            currentHpBoss = Mathf.Max(0, currentHpBoss - 1);
+            UbahHpBoss(DamageBossPerBenar);
 
             // Munculkan alat musik otomatis saat jawab benar
             MunculkanEfekAlatMusik();
 
-            if (imageMusuh != null && spriteMusuhSakit != null)
-                imageMusuh.sprite = spriteMusuhSakit;
+            // Jawaban benar -> boss MARAH
+            SetEkspresi(EkspresiMusuh.Marah);
 
             Debug.Log($"Benar dalam {waktuPilihan:F1} detik! {namaBoss} kesakitan.");
         }
@@ -478,8 +797,8 @@ public class MemoryFogQuiz : MonoBehaviour
             TerapkanVisualTombol(pilihanPemain, spriteSalah, warnaSalah);
             TerapkanVisualTombol(p.indexJawabanBenar, spriteBenar, warnaBenar);
 
-            if (imageMusuh != null && spriteMusuhHappy != null)
-                imageMusuh.sprite = spriteMusuhHappy;
+            // Jawaban salah -> boss HAPPY (senang jahat)
+            SetEkspresi(EkspresiMusuh.Happy);
 
             Debug.Log($"Salah! HP {namaPlayer} berkurang.");
         }
@@ -488,17 +807,32 @@ public class MemoryFogQuiz : MonoBehaviour
         StartCoroutine(ResetEkspresiDanLanjutSoal());
     }
 
-    // Ubah HP player dan jaga tetap di rentang 0..max
+    // Ubah HP player dan jaga tetap di rentang 0..max (efek damage muncul kalau HP berkurang)
     void UbahHpPlayer(int delta)
     {
+        int sebelum = currentHpPlayer;
         currentHpPlayer = Mathf.Clamp(currentHpPlayer + delta, 0, maxHpPlayer);
+
+        int hilang = sebelum - currentHpPlayer;
+        if (hilang > 0) EfekKenaDamage(false, hilang);
+    }
+
+    // Kurangi HP boss (efek damage ikut muncul)
+    void UbahHpBoss(int jumlah)
+    {
+        int sebelum = currentHpBoss;
+        currentHpBoss = Mathf.Max(0, currentHpBoss - jumlah);
+
+        int hilang = sebelum - currentHpBoss;
+        if (hilang > 0) EfekKenaDamage(true, hilang);
     }
 
     void MunculkanEfekAlatMusik()
     {
         if (imageIkonAlatMusik == null || spriteAlatMusik.Length == 0) return;
 
-        int indexSprite = (maxHpBoss - currentHpBoss - 1);
+        // Urutan ikon mengikuti jumlah jawaban benar (benar ke-1 = sprite pertama, dst)
+        int indexSprite = jumlahBenar - 1;
         indexSprite = Mathf.Clamp(indexSprite, 0, spriteAlatMusik.Length - 1);
 
         if (spriteAlatMusik[indexSprite] != null)
@@ -523,8 +857,8 @@ public class MemoryFogQuiz : MonoBehaviour
         Pertanyaan p = daftarPertanyaan[indexSoalAktif];
         TerapkanVisualTombol(p.indexJawabanBenar, spriteBenar, warnaBenar);
 
-        if (imageMusuh != null && spriteMusuhHappy != null)
-            imageMusuh.sprite = spriteMusuhHappy;
+        // Waktu habis dihitung salah -> boss HAPPY (senang jahat)
+        SetEkspresi(EkspresiMusuh.Happy);
 
         UpdateUIStatus();
         StartCoroutine(ResetEkspresiDanLanjutSoal());
@@ -537,8 +871,8 @@ public class MemoryFogQuiz : MonoBehaviour
         // Sembunyikan lagi ikon alat musik untuk soal berikutnya
         if (imageIkonAlatMusik != null) imageIkonAlatMusik.gameObject.SetActive(false);
 
-        if (imageMusuh != null && spriteMusuhHappy != null)
-            imageMusuh.sprite = spriteMusuhHappy;
+        // Setelah feedback, ekspresi boss kembali DATAR
+        SetEkspresiDatar();
 
         // HP player habis -> kalah langsung, tanpa menunggu soal habis
         if (currentHpPlayer <= 0)
@@ -699,12 +1033,24 @@ public class MemoryFogQuiz : MonoBehaviour
         SceneManager.LoadScene(namaScene);
     }
 
-    // Bar menyusut, warna berubah (biru -> kuning -> merah), angka hitung mundur, berdenyut di detik akhir
+    // ================== TIMER ==================
+
+    // Isi bar & angka timer. Animasi "pop" tiap ganti detik dijalankan di AnimasiTimer()
     void UpdateTampilanTimer(float sisa)
     {
+        sisaTampil = sisa;
+
         float persen = Mathf.Clamp01(sisa / batasWaktuJawab);
         bool genting = sisa > 0f && sisa <= batasGenting;
         float denyut = genting ? sisa - Mathf.Floor(sisa) : 0f; // 1 -> 0 tiap detik
+
+        // Ganti detik -> picu animasi pop
+        int detik = Mathf.CeilToInt(sisa);
+        if (detik != detikTerakhir)
+        {
+            detikTerakhir = detik;
+            punchTimer = 1f;
+        }
 
         if (sliderTimer != null) sliderTimer.value = sisa;
 
@@ -722,29 +1068,193 @@ public class MemoryFogQuiz : MonoBehaviour
 
         if (teksTimer != null)
         {
-            teksTimer.text = Mathf.CeilToInt(sisa).ToString();
+            teksTimer.text = detik.ToString();
             teksTimer.color = sisa <= batasGenting ? Color.yellow : Color.white;
-            teksTimer.rectTransform.localScale = skalaAsliTeksTimer * (1f + 0.4f * denyut);
         }
     }
 
+    // Angka membal tiap ganti detik; di detik genting lebih besar, bergoyang, dan bar ikut bergetar
+    void AnimasiTimer()
+    {
+        bool genting = sedangMenjawab && sisaTampil > 0f && sisaTampil <= batasGenting;
+
+        if (rtSliderTimer != null)
+        {
+            Vector2 getar = (genting && goyangBarGenting > 0f) ? Random.insideUnitCircle * goyangBarGenting : Vector2.zero;
+            rtSliderTimer.anchoredPosition = posAsliSliderTimer + getar;
+        }
+
+        if (teksTimer == null) return;
+
+        if (punchTimer > 0f)
+            punchTimer = Mathf.Max(0f, punchTimer - Time.deltaTime / Mathf.Max(0.01f, durasiPunchTimer));
+
+        float kekuatan = skalaPunchTimer * (genting ? 1.6f : 1f);
+        float skala = 1f + kekuatan * punchTimer * punchTimer;   // besar -> mengecil halus ke ukuran normal
+        float miring = genting ? Mathf.Sin(Time.time * 50f) * 5f * punchTimer : 0f;
+
+        teksTimer.rectTransform.localScale = skalaAsliTeksTimer * skala;
+        teksTimer.rectTransform.localRotation = Quaternion.Euler(0f, 0f, miring);
+    }
+
+    // ================== HP ==================
+
     void UpdateUIStatus()
     {
-        if (sliderHpBoss != null)
+        // Nilai bar & angka HP dianimasikan di AnimasiBarHp(), di sini cukup pastikan batas maksimalnya benar
+        if (sliderHpBoss != null) sliderHpBoss.maxValue = maxHpBoss;
+        if (sliderHpPlayer != null) sliderHpPlayer.maxValue = maxHpPlayer;
+    }
+
+    // Bar menyusut halus + angka HP ikut menghitung turun
+    void AnimasiBarHp()
+    {
+        float t = 1f - Mathf.Exp(-kecepatanHp * Time.deltaTime);
+
+        tampilHpBoss = GeserHp(tampilHpBoss, currentHpBoss, t);
+        tampilHpPlayer = GeserHp(tampilHpPlayer, currentHpPlayer, t);
+
+        if (sliderHpBoss != null) sliderHpBoss.value = tampilHpBoss;
+        if (sliderHpPlayer != null) sliderHpPlayer.value = tampilHpPlayer;
+
+        // Teks hanya diperbarui kalau angkanya berubah (hemat alokasi string)
+        int angkaBoss = Mathf.CeilToInt(tampilHpBoss);
+        if (angkaBoss != teksHpBossTerakhir)
         {
-            sliderHpBoss.maxValue = maxHpBoss;
-            sliderHpBoss.value = currentHpBoss;
+            teksHpBossTerakhir = angkaBoss;
+            if (teksHpBoss != null) teksHpBoss.text = $"{angkaBoss}/{maxHpBoss}";
         }
 
-        if (sliderHpPlayer != null)
+        int angkaPlayer = Mathf.CeilToInt(tampilHpPlayer);
+        if (angkaPlayer != teksHpPlayerTerakhir)
         {
-            sliderHpPlayer.maxValue = maxHpPlayer;
-            sliderHpPlayer.value = currentHpPlayer;
+            teksHpPlayerTerakhir = angkaPlayer;
+            if (teksHpPlayer != null) teksHpPlayer.text = $"{angkaPlayer}/{maxHpPlayer}";
+        }
+    }
+
+    float GeserHp(float sekarang, float target, float t)
+    {
+        float baru = Mathf.Lerp(sekarang, target, t);
+        return Mathf.Abs(baru - target) < 0.05f ? target : baru;
+    }
+
+    // Gabungan efek saat HP berkurang: goyang, kilat putih di bar, dan angka "-20" melayang naik
+    void EfekKenaDamage(bool kenaBoss, int jumlah)
+    {
+        if (kenaBoss)
+        {
+            if (sliderHpBoss != null) Goyang(sliderHpBoss.transform as RectTransform);
+            KilatBar(fillHpBoss, warnaAsliFillBoss);
+            MunculkanTeksDamage(teksHpBoss, "-" + jumlah, warnaTeksDamageBoss);
+        }
+        else
+        {
+            RectTransform sasaran = panelPlayer != null
+                ? panelPlayer
+                : (sliderHpPlayer != null ? sliderHpPlayer.transform as RectTransform : null);
+            Goyang(sasaran);
+            KilatBar(fillHpPlayer, warnaAsliFillPlayer);
+            MunculkanTeksDamage(teksHpPlayer, "-" + jumlah, warnaTeksDamagePlayer);
+        }
+    }
+
+    // Satu animasi per objek: kalau masih jalan, dihentikan dulu supaya tidak tumpang tindih
+    void JalankanSatu(Component kunci, IEnumerator rutin)
+    {
+        Coroutine lama;
+        if (animAktif.TryGetValue(kunci, out lama) && lama != null) StopCoroutine(lama);
+        animAktif[kunci] = StartCoroutine(rutin);
+    }
+
+    void Goyang(RectTransform rt)
+    {
+        if (rt == null) return;
+        if (!posAsliGoyang.ContainsKey(rt)) posAsliGoyang[rt] = rt.anchoredPosition;
+        JalankanSatu(rt, RutinGoyang(rt));
+    }
+
+    IEnumerator RutinGoyang(RectTransform rt)
+    {
+        Vector2 asli = posAsliGoyang[rt];
+        float waktu = 0f;
+        while (waktu < durasiGoyang)
+        {
+            if (rt == null) yield break;
+            waktu += Time.deltaTime;
+            float redam = 1f - Mathf.Clamp01(waktu / Mathf.Max(0.01f, durasiGoyang)); // getaran makin lemah
+            rt.anchoredPosition = asli + Random.insideUnitCircle * kekuatanGoyang * redam;
+            yield return null;
+        }
+        if (rt != null) rt.anchoredPosition = asli;
+    }
+
+    void KilatBar(Image fill, Color warnaAsli)
+    {
+        if (fill == null) return;
+        JalankanSatu(fill, RutinKilat(fill, warnaAsli));
+    }
+
+    IEnumerator RutinKilat(Image fill, Color warnaAsli)
+    {
+        float waktu = 0f;
+        while (waktu < durasiFlashBar)
+        {
+            if (fill == null) yield break;
+            waktu += Time.deltaTime;
+            fill.color = Color.Lerp(warnaFlashBar, warnaAsli, waktu / Mathf.Max(0.01f, durasiFlashBar));
+            yield return null;
+        }
+        if (fill != null) fill.color = warnaAsli;
+    }
+
+    // Menggandakan teks HP (tanpa aset baru), lalu dinaikkan sambil memudar
+    void MunculkanTeksDamage(TextMeshProUGUI acuan, string isi, Color warna)
+    {
+        if (acuan == null) return;
+
+        TextMeshProUGUI t = Instantiate(acuan, acuan.transform.parent);
+        t.gameObject.name = "TeksDamage";
+        t.text = isi;
+        t.color = warna;
+        t.raycastTarget = false;
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.maxVisibleCharacters = 99999;
+        t.rectTransform.SetAsLastSibling();
+
+        StartCoroutine(RutinTeksDamage(t));
+    }
+
+    IEnumerator RutinTeksDamage(TextMeshProUGUI t)
+    {
+        RectTransform rt = t.rectTransform;
+        Vector2 posAwal = rt.anchoredPosition;
+        Vector3 skalaAwal = rt.localScale;
+        float waktu = 0f;
+
+        while (waktu < durasiTeksDamage)
+        {
+            if (t == null) yield break;
+
+            waktu += Time.deltaTime;
+            float n = Mathf.Clamp01(waktu / Mathf.Max(0.01f, durasiTeksDamage));
+
+            // Naik cepat di awal lalu melambat
+            rt.anchoredPosition = posAwal + Vector2.up * jarakNaikTeksDamage * (1f - (1f - n) * (1f - n));
+
+            // Muncul kecil -> membal besar -> mengendap
+            float skala = n < 0.2f ? Mathf.Lerp(0.5f, 1.4f, n / 0.2f) : Mathf.Lerp(1.4f, 1f, (n - 0.2f) / 0.8f);
+            rt.localScale = skalaAwal * skala;
+
+            // Memudar di 40% terakhir
+            Color c = t.color;
+            c.a = n < 0.6f ? 1f : 1f - (n - 0.6f) / 0.4f;
+            t.color = c;
+
+            yield return null;
         }
 
-        if (teksHpPlayer != null)
-        {
-            teksHpPlayer.text = $"{currentHpPlayer}/{maxHpPlayer}";
-        }
+        if (t != null) Destroy(t.gameObject);
     }
 }
