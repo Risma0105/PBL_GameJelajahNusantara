@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: e4fec5c2edf6eea4da2be35ac24ab14d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5333312802946780637
+    second: anak-sma-idle (1)_0
+  - first:
+      213: -4989009159902437423
+    second: anak-sma-idle (1)_1
+  - first:
+      213: -8807563406522621353
+    second: anak-sma-idle (1)_2
+  - first:
+      213: -1231674018197433117
+    second: anak-sma-idle (1)_3
+  - first:
+      213: 5285818079064941370
+    second: anak-sma-idle (1)_4
+  - first:
+      213: 5832603944788136066
+    second: anak-sma-idle (1)_5
+  - first:
+      213: -6618287378357631495
+    second: anak-sma-idle (1)_6
+  - first:
+      213: 3528301519206302926
+    second: anak-sma-idle (1)_7
+  - first:
+      213: 8375209008285159605
+    second: anak-sma-idle (1)_8
+  - first:
+      213: 7635685238435864574
+    second: anak-sma-idle (1)_9
+  - first:
+      213: -3025769970318919126
+    second: anak-sma-idle (1)_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 10
+        width: 21
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322705843444cf5b0800000000000000
+      internalID: -5333312802946780637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_1
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 10
+        width: 20
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df58da1a9a73cab0800000000000000
+      internalID: -4989009159902437423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 10
+        width: 22
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7526d790fbf35c580800000000000000
+      internalID: -8807563406522621353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_3
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 10
+        width: 23
+        height: 47
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e49342910738eee0800000000000000
+      internalID: -1231674018197433117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_4
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 10
+        width: 25
+        height: 46
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33e006998ffa5940800000000000000
+      internalID: 5285818079064941370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_5
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 10
+        width: 25
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28093a4a26291f050800000000000000
+      internalID: 5832603944788136066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 10
+        width: 25
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5ca8fc1be1724a0800000000000000
+      internalID: -6618287378357631495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_7
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 10
+        width: 25
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec443c8b98b07f030800000000000000
+      internalID: 3528301519206302926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_8
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 10
+        width: 25
+        height: 46
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b01d722838ba3470800000000000000
+      internalID: 8375209008285159605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_9
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 10
+        width: 24
+        height: 46
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: effd9adc44767f960800000000000000
+      internalID: 7635685238435864574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anak-sma-idle (1)_10
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 11
+        width: 20
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ab8134e3e4206d0800000000000000
+      internalID: -3025769970318919126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 170aa79107925a4499cc4110aeaacf4c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      anak-sma-idle (1)_0: -5333312802946780637
+      anak-sma-idle (1)_1: -4989009159902437423
+      anak-sma-idle (1)_10: -3025769970318919126
+      anak-sma-idle (1)_2: -8807563406522621353
+      anak-sma-idle (1)_3: -1231674018197433117
+      anak-sma-idle (1)_4: 5285818079064941370
+      anak-sma-idle (1)_5: 5832603944788136066
+      anak-sma-idle (1)_6: -6618287378357631495
+      anak-sma-idle (1)_7: 3528301519206302926
+      anak-sma-idle (1)_8: 8375209008285159605
+      anak-sma-idle (1)_9: 7635685238435864574
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
