@@ -18914,6 +18914,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.43, y: 0.62}
   m_EdgeRadius: 0
+--- !u!114 &463136189 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1410854357868181004, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1685573217}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &466056988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43119,9 +43130,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4151093340709238948, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: moveSpeed
+      value: 3.3
+      objectReference: {fileID: 0}
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: slotIcons.Array.size
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: itemPrefabs.Array.size
@@ -43135,6 +43150,14 @@ PrefabInstance:
       propertyPath: 'slotIcons.Array.data[1]'
       value: 
       objectReference: {fileID: 1685573219}
+    - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: 'slotIcons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 463136189}
+    - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: 'slotIcons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1299775149}
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: 'itemPrefabs.Array.data[0]'
       value: 
@@ -43811,6 +43834,17 @@ Transform:
   - {fileID: 2031777987}
   m_Father: {fileID: 828961107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1299775149 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1491151356772744448, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1685573217}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1301786908
 GameObject:
   m_ObjectHideFlags: 0
@@ -60521,7 +60555,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5454268137549123487, guid: 331049bb9648cd8489646a9e5bfe45e2, type: 3}
       propertyPath: m_Name
-      value: DaunLontar
+      value: Daun Lontar
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60747,7 +60781,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1194916917231631410, guid: 4f5b5656c23ba7f439ec0a3846157ce3, type: 3}
       propertyPath: m_Name
-      value: BambuKecil
+      value: Bambu Apus
       objectReference: {fileID: 0}
     - target: {fileID: 8080135321643371561, guid: 4f5b5656c23ba7f439ec0a3846157ce3, type: 3}
       propertyPath: m_LocalPosition.x
