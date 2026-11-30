@@ -951,8 +951,8 @@ Transform:
   m_GameObject: {fileID: 204294024}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.6820462, y: -0.85513127, z: 0}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalPosition: {x: -2.647, y: -0.639, z: 0}
+  m_LocalScale: {x: 0.24827889, y: 0.24827889, z: 0.24827889}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1556738632}
@@ -1031,7 +1031,7 @@ MonoBehaviour:
   itemId: sarone
   silhouetteColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
   displayedColor: {r: 1, g: 1, b: 1, a: 1}
-  panelBadge: {fileID: 0}
+  panelBadge: {fileID: 761413426}
 --- !u!61 &204294028
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4396,8 +4396,8 @@ Transform:
   m_GameObject: {fileID: 641147767}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.659431, y: -0.84523815, z: 0}
-  m_LocalScale: {x: 0.20991601, y: 0.20991601, z: 0.20991601}
+  m_LocalPosition: {x: -9.622, y: -0.626, z: 0}
+  m_LocalScale: {x: 0.2434606, y: 0.2434606, z: 0.2434606}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1556738632}
@@ -4476,7 +4476,7 @@ MonoBehaviour:
   itemId: angklung
   silhouetteColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
   displayedColor: {r: 1, g: 1, b: 1, a: 1}
-  panelBadge: {fileID: 0}
+  panelBadge: {fileID: 1586558839}
 --- !u!61 &641147771
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5466,6 +5466,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6393083822470516267, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 761413422}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &761413426 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 761413422}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
 --- !u!1001 &761421875
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5744,8 +5755,8 @@ Transform:
   m_GameObject: {fileID: 768577430}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.219541, y: 5.6395884, z: 0}
-  m_LocalScale: {x: 0.16, y: 0.16, z: 0.16}
+  m_LocalPosition: {x: -6.1651, y: 5.8167, z: 0}
+  m_LocalScale: {x: 0.24266219, y: 0.24266219, z: 0.24266219}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1556738632}
@@ -5824,7 +5835,7 @@ MonoBehaviour:
   itemId: gesogeso
   silhouetteColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
   displayedColor: {r: 1, g: 1, b: 1, a: 1}
-  panelBadge: {fileID: 0}
+  panelBadge: {fileID: 913242125}
 --- !u!61 &768577434
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6990,6 +7001,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6393083822470516267, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 913242121}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &913242125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 913242121}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
 --- !u!1001 &918830636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7736,7 +7758,19 @@ PrefabInstance:
     - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8895317783334138027, guid: 88d7091d408047d4cb0451f2dd9a2980, type: 3}
+      objectReference: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -7747,7 +7781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391240306843164750, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 39
+      value: 724
       objectReference: {fileID: 0}
     - target: {fileID: 4391240306843164750, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -11919,6 +11953,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6393083822470516267, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 1586558835}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1586558839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 1586558835}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
 --- !u!1001 &1603634584
 PrefabInstance:
   m_ObjectHideFlags: 0
