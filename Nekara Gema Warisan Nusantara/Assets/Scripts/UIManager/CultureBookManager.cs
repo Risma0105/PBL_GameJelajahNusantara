@@ -13,11 +13,11 @@ public class CultureBookManager : MonoBehaviour
         public string namaAlat; // Contoh: "Angklung" (untuk mencocokkan kunci progres)
         public string judul;
 
-        [Header("Lembar 1: Deskripsi Singkat (terbuka setelah ngobrol dengan Warlok)")]
+        [Header("Deskripsi Singkat (terbuka setelah ngobrol dengan Warlok)")]
         [FormerlySerializedAs("infoNPCWarlok")]
         [TextArea(2, 4)] public string deskripsiSingkat;
 
-        [Header("Lembar 2: Daftar Bahan (terbuka setelah alat musik berhasil dibuat)")]
+        [Header("Daftar Bahan (terbuka sesuai aturan 'Aturan Buka Bagian Bahan')")]
         [FormerlySerializedAs("infoBahan")]
         [TextArea(2, 6)] public string daftarBahan;
 
@@ -31,7 +31,6 @@ public class CultureBookManager : MonoBehaviour
     [Header("Daftar Konten Buku")]
     public List<CultureItem> daftarBudaya = new List<CultureItem>();
     private int indexSekarang = 0;
-    private int halamanSekarang = 0; // 0 = lembar deskripsi, 1 = lembar bahan
 
     [Header("Komponen UI")]
     public TextMeshProUGUI txtJudulKiri;      // objek Judul
@@ -41,17 +40,37 @@ public class CultureBookManager : MonoBehaviour
     [Header("Teks Tambahan")]
     public string judulLembarBahan = "Bahan yang Dibutuhkan";
     [TextArea(1, 3)] public string teksTerkunci = "Temui Warlok setempat untuk membuka informasi awal...";
+    public string teksBahanTerkunci = "???";
+
+    [Header("Aturan Buka Bagian Bahan")]
+    [Tooltip("Dicentang: bahan baru tampil setelah alat musik berhasil dibuat (Craft). " +
+             "Tidak dicentang: bahan tampil begitu semua bahan di scene terkumpul.")]
+    public bool bahanTerbukaSetelahCraft = false;
+
+    [Header("Ukuran Teks Halaman (supaya semua muat di 1 lembar)")]
+    public bool pakaiAutoSize = true;
+    public float ukuranFontMin = 3f;
+    public float ukuranFontMax = 8f;
 
     [Header("Transform Lembaran untuk Animasi Flip")]
     public RectTransform lembarKanan;
     public RectTransform lembarKiri;
     public float durasiBalik = 0.2f;
 
-    [Header("Tombol Navigasi")]
+    [Header("Tombol Navigasi (pindah antar alat musik)")]
     public Button btnNext;
     public Button btnPrev;
 
+    [Header("Titik Merah Info Baru (opsional)")]
+    [Tooltip("Titik merah di tombol Next: muncul kalau ada info baru di alat musik setelah halaman ini")]
+    public GameObject titikNext;
+    [Tooltip("Titik merah di tombol Prev: muncul kalau ada info baru di alat musik sebelum halaman ini")]
+    public GameObject titikPrev;
+
     private bool sedangAnimasi = false;
+
+    // Dipanggil setiap status "info baru" berubah (dibaca CultureBookBadge)
+    public static event System.Action OnInfoBaruBerubah;
 
     // OnEnable, bukan Start: panel buku sering dimatikan, jadi harus refresh tiap dibuka
     void OnEnable()
@@ -59,53 +78,36 @@ public class CultureBookManager : MonoBehaviour
         sedangAnimasi = false; // jaga-jaga kalau buku ditutup di tengah animasi
         if (lembarKanan != null) lembarKanan.localEulerAngles = Vector3.zero;
         if (lembarKiri != null) lembarKiri.localEulerAngles = Vector3.zero;
+
+        SiapkanTeks();
         UpdateTampilanLangsung();
     }
 
-    // ---------- Logika navigasi per lembar ----------
-
-    bool SudahCraft(CultureItem item)
+    // Auto size supaya deskripsi + bahan + crafting muat di satu halaman
+    void SiapkanTeks()
     {
-        return PlayerPrefs.GetInt("Quest_Craft_" + item.namaAlat, 0) == 1;
+        if (txtDeskripsiKiri == null) return;
+
+        txtDeskripsiKiri.enableAutoSizing = pakaiAutoSize;
+        if (pakaiAutoSize)
+        {
+            txtDeskripsiKiri.fontSizeMin = ukuranFontMin;
+            txtDeskripsiKiri.fontSizeMax = ukuranFontMax;
+        }
+        txtDeskripsiKiri.overflowMode = TextOverflowModes.Truncate;
+        txtDeskripsiKiri.alignment = TextAlignmentOptions.TopLeft;
     }
+
+    // ---------- Navigasi: 1 alat musik = 1 lembar ----------
 
     bool BisaMaju()
     {
-        if (daftarBudaya.Count == 0) return false;
-        bool adaLembarBahan = halamanSekarang == 0 && SudahCraft(daftarBudaya[indexSekarang]);
-        return adaLembarBahan || indexSekarang < daftarBudaya.Count - 1;
+        return daftarBudaya.Count > 0 && indexSekarang < daftarBudaya.Count - 1;
     }
 
     bool BisaMundur()
     {
-        return halamanSekarang > 0 || indexSekarang > 0;
-    }
-
-    void Maju()
-    {
-        if (halamanSekarang == 0 && SudahCraft(daftarBudaya[indexSekarang]))
-        {
-            halamanSekarang = 1;           // buka lembar bahan alat yang sama
-        }
-        else
-        {
-            indexSekarang++;               // pindah ke alat berikutnya
-            halamanSekarang = 0;
-        }
-    }
-
-    void Mundur()
-    {
-        if (halamanSekarang == 1)
-        {
-            halamanSekarang = 0;
-        }
-        else
-        {
-            indexSekarang--;
-            // mundur mendarat di lembar terakhir alat sebelumnya, seperti buku asli
-            halamanSekarang = SudahCraft(daftarBudaya[indexSekarang]) ? 1 : 0;
-        }
+        return indexSekarang > 0;
     }
 
     public void HalamanBerikutnya()
@@ -136,8 +138,7 @@ public class CultureBookManager : MonoBehaviour
             yield return null;
         }
 
-        if (keKanan) Maju();
-        else Mundur();
+        indexSekarang += keKanan ? 1 : -1;
         UpdateTampilanLangsung();
 
         waktu = 0f;
@@ -168,9 +169,6 @@ public class CultureBookManager : MonoBehaviour
         bool progressBahan = PlayerPrefs.GetInt("Quest_Bahan_" + data.namaAlat, 0) == 1;
         bool progressCraft = PlayerPrefs.GetInt("Quest_Craft_" + data.namaAlat, 0) == 1;
 
-        // Lembar bahan tidak ada kalau alat musiknya belum didapat
-        if (!progressCraft) halamanSekarang = 0;
-
         if (txtJudulKiri != null) txtJudulKiri.text = data.judul;
 
         // Gambar: terang kalau semua progres lengkap, abu-abu gelap kalau belum
@@ -181,31 +179,124 @@ public class CultureBookManager : MonoBehaviour
             imgKanan.color = semuaTerbuka ? Color.white : new Color(0.4f, 0.4f, 0.4f, 1f);
         }
 
-        // Teks halaman kanan, tergantung lembar yang sedang dibuka
+        // Semua isi digabung di satu halaman
         if (txtDeskripsiKiri != null)
         {
-            if (halamanSekarang == 0)
+            bool bahanTerbuka = bahanTerbukaSetelahCraft ? progressCraft : progressBahan;
+
+            if (!progressNPC)
             {
-                txtDeskripsiKiri.text = progressNPC ? data.deskripsiSingkat : teksTerkunci;
+                // Belum ngobrol dengan Warlok: semuanya masih terkunci
+                txtDeskripsiKiri.text = teksTerkunci;
             }
             else
             {
-                string teks = judulLembarBahan + "\n\n" + data.daftarBahan;
-                if (!string.IsNullOrEmpty(data.catatanCrafting))
+                string teks = data.deskripsiSingkat;
+
+                teks += "\n\n" + judulLembarBahan + "\n";
+                teks += bahanTerbuka ? data.daftarBahan : teksBahanTerkunci;
+
+                // Info ketiga (catatan crafting) baru muncul setelah alat musik berhasil dibuat
+                if (progressCraft && !string.IsNullOrEmpty(data.catatanCrafting))
                     teks += "\n\n" + data.catatanCrafting;
+
                 txtDeskripsiKiri.text = teks;
             }
         }
 
         if (btnPrev != null) btnPrev.interactable = BisaMundur() && !sedangAnimasi;
         if (btnNext != null) btnNext.interactable = BisaMaju() && !sedangAnimasi;
+
+        // Halaman ini sedang dibaca = info barunya dianggap sudah dilihat
+        TandaiSudahDibaca(data);
+        PerbaruiTitikNavigasi();
+    }
+
+    // ---------- Info baru (titik merah) ----------
+
+    static string KunciBaru(string jenis, string namaAlat)
+    {
+        return "Baru_" + jenis + "_" + namaAlat;
+    }
+
+    // Bagian bahan baru terlihat di buku kalau aturannya terpenuhi
+    bool BahanTerlihat(CultureItem item)
+    {
+        if (!bahanTerbukaSetelahCraft) return true;
+        return PlayerPrefs.GetInt("Quest_Craft_" + item.namaAlat, 0) == 1;
+    }
+
+    bool ItemAdaBaru(CultureItem item)
+    {
+        if (PlayerPrefs.GetInt(KunciBaru("Warlok", item.namaAlat), 0) == 1) return true;
+        if (PlayerPrefs.GetInt(KunciBaru("Craft", item.namaAlat), 0) == 1) return true;
+        if (BahanTerlihat(item) && PlayerPrefs.GetInt(KunciBaru("Bahan", item.namaAlat), 0) == 1) return true;
+        return false;
+    }
+
+    // Ada info baru di alat musik mana pun? (dipakai CultureBookBadge)
+    public bool AdaInfoBaru()
+    {
+        for (int i = 0; i < daftarBudaya.Count; i++)
+            if (ItemAdaBaru(daftarBudaya[i])) return true;
+        return false;
+    }
+
+    bool AdaBaruDiRentang(int dari, int sampai)
+    {
+        for (int i = Mathf.Max(0, dari); i <= sampai && i < daftarBudaya.Count; i++)
+            if (ItemAdaBaru(daftarBudaya[i])) return true;
+        return false;
+    }
+
+    void TandaiSudahDibaca(CultureItem item)
+    {
+        bool adaYangDihapus = false;
+
+        // Hanya bagian yang benar-benar tampil di halaman yang dihapus tandanya
+        string[] jenisTerlihat = BahanTerlihat(item)
+            ? new[] { "Warlok", "Bahan", "Craft" }
+            : new[] { "Warlok", "Craft" };
+
+        foreach (string jenis in jenisTerlihat)
+        {
+            string kunci = KunciBaru(jenis, item.namaAlat);
+            if (PlayerPrefs.GetInt(kunci, 0) == 1)
+            {
+                PlayerPrefs.DeleteKey(kunci);
+                adaYangDihapus = true;
+            }
+        }
+
+        if (adaYangDihapus)
+        {
+            PlayerPrefs.Save();
+            if (OnInfoBaruBerubah != null) OnInfoBaruBerubah.Invoke();
+        }
+    }
+
+    void PerbaruiTitikNavigasi()
+    {
+        if (titikPrev != null) titikPrev.SetActive(AdaBaruDiRentang(0, indexSekarang - 1));
+        if (titikNext != null) titikNext.SetActive(AdaBaruDiRentang(indexSekarang + 1, daftarBudaya.Count - 1));
     }
 
     // Dipanggil dari skrip Quest / NPC / Crafting. jenisProgres: "Warlok", "Bahan", atau "Craft"
     public static void BukaProgresBuku(string namaAlat, string jenisProgres)
     {
-        PlayerPrefs.SetInt("Quest_" + jenisProgres + "_" + namaAlat, 1);
+        string kunci = "Quest_" + jenisProgres + "_" + namaAlat;
+        bool sudahTerbukaSebelumnya = PlayerPrefs.GetInt(kunci, 0) == 1;
+
+        PlayerPrefs.SetInt(kunci, 1);
+
+        // Titik merah hanya untuk info yang BARU terbuka, bukan yang diulang
+        if (!sudahTerbukaSebelumnya)
+            PlayerPrefs.SetInt(KunciBaru(jenisProgres, namaAlat), 1);
+
         PlayerPrefs.Save();
+
+        if (!sudahTerbukaSebelumnya && OnInfoBaruBerubah != null)
+            OnInfoBaruBerubah.Invoke();
     }
 
     public void TogglePanelBuku()

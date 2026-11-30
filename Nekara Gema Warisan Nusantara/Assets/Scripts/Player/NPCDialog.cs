@@ -58,6 +58,10 @@ public class NPCDialog : MonoBehaviour
     [Tooltip("Nama alat musik yang terkait dengan NPC ini, contoh: Angklung")]
     public string namaAlatMusikTerkait = "Angklung";
 
+    [Header("Marker Minimap")]
+    [Tooltip("Marker biru (TitikMiniMap) yang baru muncul setelah ngobrol dengan Warlok")]
+    public GameObject titikMiniMap;
+
     // ---------- state ----------
     private DialogData[] dataAktif;
     private System.Action aksiSelesai;
@@ -82,10 +86,23 @@ public class NPCDialog : MonoBehaviour
         return "SudahBicaraWarga_" + namaScene;
     }
 
+    // Penanda marker minimap sudah dibuka
+    public static string KunciMarker(string namaScene)
+    {
+        return "MarkerWarlok_" + namaScene;
+    }
+
     void Start()
     {
         TutupSemuaBubble();
         if (panelCraftingAtauBadge != null) panelCraftingAtauBadge.SetActive(false);
+
+        // Marker minimap: sembunyi kalau belum pernah ngobrol, tampil kalau sudah
+        if (titikMiniMap != null)
+        {
+            string kunci = KunciMarker(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            titikMiniMap.SetActive(PlayerPrefs.GetInt(kunci, 0) == 1);
+        }
     }
 
     void Update()
@@ -382,7 +399,14 @@ public class NPCDialog : MonoBehaviour
         // Dialog bawaan = Warga Lokal. Catat untuk scene ini.
         if (!dikendalikanScriptLain)
         {
-            PlayerPrefs.SetInt(KunciSudahBicara(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name), 1);
+            string namaScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+            PlayerPrefs.SetInt(KunciSudahBicara(namaScene), 1);
+
+            // Munculkan marker minimap & simpan statusnya
+            if (titikMiniMap != null) titikMiniMap.SetActive(true);
+            PlayerPrefs.SetInt(KunciMarker(namaScene), 1);
+
             PlayerPrefs.Save();
         }
 

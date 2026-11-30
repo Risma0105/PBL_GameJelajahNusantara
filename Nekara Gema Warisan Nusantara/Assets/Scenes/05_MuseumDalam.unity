@@ -951,8 +951,8 @@ Transform:
   m_GameObject: {fileID: 204294024}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.6643, y: -0.6895, z: 0}
-  m_LocalScale: {x: 0.22035038, y: 0.22035038, z: 0.22035038}
+  m_LocalPosition: {x: -2.6820462, y: -0.85513127, z: 0}
+  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1556738632}
@@ -3425,6 +3425,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PintuPindahScene
   namaSceneTujuan: 04_MuseumLuar
   namaSFXPintu: DoorOpen
+  pakaiProgress: 0
+  urutanPintu: 0
+  warnaTerkunci: {r: 0.4, g: 0.4, b: 0.4, a: 1}
+  namaSFXTerkunci: 
 --- !u!1001 &489250069
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4391,7 +4395,7 @@ Transform:
   m_GameObject: {fileID: 641147767}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.637, y: -0.677, z: 0}
+  m_LocalPosition: {x: -9.659431, y: -0.84523815, z: 0}
   m_LocalScale: {x: 0.20991601, y: 0.20991601, z: 0.20991601}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -4544,7 +4548,7 @@ PrefabInstance:
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: 'slotIcons.Array.data[0]'
       value: 
-      objectReference: {fileID: 1034712957}
+      objectReference: {fileID: 0}
     - target: {fileID: 4598596859884147898, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: 'slotIcons.Array.data[1]'
       value: 
@@ -5398,8 +5402,8 @@ Transform:
   m_GameObject: {fileID: 768577430}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.2, y: 5.835, z: 0}
-  m_LocalScale: {x: 0.23978402, y: 0.23978402, z: 0.23978402}
+  m_LocalPosition: {x: -6.219541, y: 5.6395884, z: 0}
+  m_LocalScale: {x: 0.16, y: 0.16, z: 0.16}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1556738632}
@@ -7183,6 +7187,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 381
       objectReference: {fileID: 0}
+    - target: {fileID: 3833873972427544374, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8895317783334138027, guid: 88d7091d408047d4cb0451f2dd9a2980, type: 3}
+    - target: {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4378472694112663506, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -2.999939
@@ -7286,6 +7298,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8381522783548069470, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+    - {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: 0
@@ -7306,17 +7319,6 @@ MonoBehaviour:
 --- !u!114 &1034712956 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4858522356804673501, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-  m_PrefabInstance: {fileID: 1034712954}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &1034712957 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5608469429227805354, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
   m_PrefabInstance: {fileID: 1034712954}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
