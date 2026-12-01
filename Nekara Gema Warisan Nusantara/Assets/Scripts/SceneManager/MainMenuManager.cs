@@ -99,13 +99,13 @@ public class MainMenuManager : MonoBehaviour
         }
         else
         {
-            // --- JIKA START BARU ---
+            // --- JIKA START BARU: putar video intro dulu, baru prolog ---
             PlayerPrefs.DeleteAll();   // hapus data lama (bahan terambil, dll)
             PlayerPrefs.SetInt("GameSudahDimulai", 1);
             PlayerPrefs.SetString("SceneTerakhir", "08_Prolog");
             PlayerPrefs.Save();
 
-            SceneManager.LoadScene("08_Prolog");
+            SceneManager.LoadScene("09_VideoIntro");
         }
     }
 }
