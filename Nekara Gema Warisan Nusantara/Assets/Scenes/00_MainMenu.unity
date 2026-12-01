@@ -1071,7 +1071,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -59.600098, y: 26.699951}
+  m_AnchoredPosition: {x: -59.600082, y: 26.699951}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &537498647
@@ -1748,6 +1748,18 @@ PrefabInstance:
     - target: {fileID: 6148980417158325107, guid: b1aed17a7f93748459bad89153b9c07a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7202212828423359315, guid: b1aed17a7f93748459bad89153b9c07a, type: 3}
+      propertyPath: sceneIndoor.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7202212828423359315, guid: b1aed17a7f93748459bad89153b9c07a, type: 3}
+      propertyPath: 'sceneIndoor.Array.data[0]'
+      value: 05_MuseumDalam
+      objectReference: {fileID: 0}
+    - target: {fileID: 7202212828423359315, guid: b1aed17a7f93748459bad89153b9c07a, type: 3}
+      propertyPath: 'sceneIndoor.Array.data[1]'
+      value: 06_PagelaranSeni
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

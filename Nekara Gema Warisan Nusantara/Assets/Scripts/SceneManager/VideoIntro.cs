@@ -13,6 +13,9 @@ public class VideoIntro : MonoBehaviour
     public string namaSceneBerikutnya = "08_Prolog";
     public bool bisaDilewati = true;
 
+    [Header("Font Kustom (Opsional)")]
+    public TMP_FontAsset fontTeksLewati;
+
     private VideoPlayer pemutar;
     private RenderTexture layarVideo;
     private RawImage gambar;
@@ -62,12 +65,21 @@ public class VideoIntro : MonoBehaviour
 
     void SiapDiputar(VideoPlayer p)
     {
-        layarVideo = new RenderTexture((int)p.width, (int)p.height, 0);
+        int lebar = Mathf.Max(1, (int)p.width);
+        int tinggi = Mathf.Max(1, (int)p.height);
+
+        if (layarVideo != null)
+        {
+            layarVideo.Release();
+            Destroy(layarVideo);
+        }
+
+        layarVideo = new RenderTexture(lebar, tinggi, 0);
         p.targetTexture = layarVideo;
 
         gambar.texture = layarVideo;
         gambar.color = Color.white;
-        rasio.aspectRatio = (float)p.width / p.height;
+        rasio.aspectRatio = (float)lebar / tinggi;
 
         p.Play();
     }
@@ -121,8 +133,12 @@ public class VideoIntro : MonoBehaviour
 
         TextMeshProUGUI teks = new GameObject("TeksLewati", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
         teks.transform.SetParent(kanvasObj.transform, false);
+
+        if (fontTeksLewati != null)
+            teks.font = fontTeksLewati;
+
         teks.text = "Tekan Spasi untuk lewati";
-        teks.fontSize = 28f;
+        teks.fontSize = 50f;
         teks.alignment = TextAlignmentOptions.BottomRight;
         teks.color = new Color(1f, 1f, 1f, 0.7f);
 
@@ -142,6 +158,13 @@ public class VideoIntro : MonoBehaviour
 
     void OnDestroy()
     {
-        if (layarVideo != null) layarVideo.Release();
+        if (pemutar != null)
+            pemutar.targetTexture = null;
+
+        if (layarVideo != null)
+        {
+            layarVideo.Release();
+            Destroy(layarVideo);
+        }
     }
 }
