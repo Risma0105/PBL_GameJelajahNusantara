@@ -21,6 +21,12 @@ public class MuseumDisplaySlot : MonoBehaviour
     [Tooltip("Tarik objek anak yang punya ProximityPrompt. Muncul hanya kalau giliran alat ini dan alatnya ada di inventory.")]
     public ProximityPrompt prompt;
 
+    // ===== BARU (perubahan 1 dari 2): field pemicu intro boss =====
+    [Header("Intro Boss")]
+    [Tooltip("Centang HANYA di GesoGeso (alat terakhir).")]
+    public bool pemicuIntroBoss = false;
+    // ===== AKHIR BARU =====
+
     [Header("Debug")]
     [Tooltip("Cetak ke Console kenapa klik berhasil / ditolak.")]
     public bool debugKlik = true;
@@ -169,6 +175,15 @@ public class MuseumDisplaySlot : MonoBehaviour
             panelBadge.Buka();
         else
             Debug.LogWarning("Panel Badge belum diisi di " + name);
+
+        // ===== BARU (perubahan 2 dari 2): lanjut ke intro boss setelah badge ditutup =====
+        if (pemicuIntroBoss)
+        {
+            BossIntroSequence intro = FindFirstObjectByType<BossIntroSequence>();
+            if (intro != null) intro.Mulai(panelBadge);
+            else Debug.LogWarning("BossIntroSequence tidak ada di scene museum.");
+        }
+        // ===== AKHIR BARU =====
     }
 
     // =====================================
