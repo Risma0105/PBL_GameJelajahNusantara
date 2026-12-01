@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -2571107925136339160}
   - component: {fileID: 2515184030512178681}
   - component: {fileID: -8696243866361290642}
+  - component: {fileID: 165228499643751439}
   m_Layer: 0
   m_Name: Hasil_GesoGeso
   m_TagString: Untagged
@@ -20,21 +21,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &631937447019442395
-Transform:
+--- !u!224 &631937447019442395
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5562398673871662023}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.40551, y: -2.41, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.37058175, y: 0.37058175, z: 0.37058175}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -6.1587, y: 6.11703}
+  m_SizeDelta: {x: 3, y: 3}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &5245801432394754326
 SpriteRenderer:
   serializedVersion: 2
@@ -192,3 +197,27 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   tampilkanLog: 1
+--- !u!114 &165228499643751439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5562398673871662023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5730bd3e02420d24b9fe7de07a17bd57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIGlowSparkle
+  warnaGlow: {r: 1, g: 0.82, b: 0.3, a: 1}
+  ukuranGlow: 1.9
+  kecepatanDenyut: 2.5
+  alphaMin: 0.35
+  alphaMax: 0.75
+  skalaDenyut: 0.08
+  warnaKilau: {r: 1, g: 0.97, b: 0.75, a: 1}
+  jumlahKilau: 10
+  rentangUkuran: {x: 10, y: 26}
+  rentangDurasi: {x: 0.8, y: 1.6}
+  sebaranArea: 0.75
+  kecepatanPutar: 40

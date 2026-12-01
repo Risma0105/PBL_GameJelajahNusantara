@@ -2194,6 +2194,11 @@ Canvas:
   m_SortingLayerID: -656438225
   m_SortingOrder: 50
   m_TargetDisplay: 0
+--- !u!1 &187746143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5562398673871662023, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
+  m_PrefabInstance: {fileID: 1441850776}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &199907848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2420,6 +2425,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4113828640030883862, guid: cae70ae55f9a3d74d839c1eeb06a9f37, type: 3}
   m_PrefabInstance: {fileID: 202233053}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &203311453 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5562398673871662023, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
+  m_PrefabInstance: {fileID: 857034952}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &204369532
 PrefabInstance:
@@ -7777,11 +7787,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.6387005
+      value: -9.66
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.4429698
+      value: -0.43
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7826,7 +7836,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5562398673871662023, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1274023083}
   m_SourcePrefab: {fileID: 100100000, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
 --- !u!4 &601116474 stripped
 Transform:
@@ -11476,11 +11489,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.6487002
+      value: -2.64
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.39997005
+      value: -0.33
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11533,13 +11546,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5562398673871662023, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 857034958}
   m_SourcePrefab: {fileID: 100100000, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
 --- !u!4 &857034953 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 631937447019442395, guid: 920a2579214df9a4ca13f7d1653b3e7c, type: 3}
   m_PrefabInstance: {fileID: 857034952}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &857034958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203311453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7983440c3eadcfe41ae2d33ec82ea7ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlowAlatMusik
+  warnaGlow: {r: 1, g: 0.82, b: 0.35, a: 1}
+  terang: 0.5
+  ukuran: 1.8
+  kecepatanDenyut: 2.5
+  jumlahBintang: 5
+  ukuranBintang: 0.2
+  selisihOrder: 1
 --- !u!1001 &864097768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14780,6 +14815,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1393051813265058768, guid: 759203bdb9848f446b896d4d7d9f3361, type: 3}
   m_PrefabInstance: {fileID: 1264120367}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1274023078 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5562398673871662023, guid: c2c8b299b34d6a745b76e7808ce53567, type: 3}
+  m_PrefabInstance: {fileID: 601116473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1274023083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274023078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7983440c3eadcfe41ae2d33ec82ea7ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlowAlatMusik
+  warnaGlow: {r: 1, g: 0.82, b: 0.35, a: 1}
+  terang: 0.5
+  ukuran: 1.8
+  kecepatanDenyut: 2.5
+  jumlahBintang: 5
+  ukuranBintang: 0.2
+  selisihOrder: 1
 --- !u!1 &1275163918
 GameObject:
   m_ObjectHideFlags: 0
@@ -16934,11 +16993,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.1587
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.11703
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 631937447019442395, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16984,16 +17043,39 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hasil_GesoGeso
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 165228499643751439, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5562398673871662023, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1441850782}
   m_SourcePrefab: {fileID: 100100000, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
---- !u!4 &1441850777 stripped
-Transform:
+--- !u!224 &1441850777 stripped
+RectTransform:
   m_CorrespondingSourceObject: {fileID: 631937447019442395, guid: 875ae628ca802844794b8f7a0cca8f20, type: 3}
   m_PrefabInstance: {fileID: 1441850776}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1441850782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187746143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7983440c3eadcfe41ae2d33ec82ea7ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlowAlatMusik
+  warnaGlow: {r: 1, g: 0.82, b: 0.35, a: 1}
+  terang: 0.5
+  ukuran: 1.8
+  kecepatanDenyut: 2.5
+  jumlahBintang: 5
+  ukuranBintang: 0.2
+  selisihOrder: 1
 --- !u!1 &1442259854
 GameObject:
   m_ObjectHideFlags: 0
@@ -21538,6 +21620,67 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.06, y: 0.84}
   m_EdgeRadius: 0
+--- !u!1 &1854952491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1854952493}
+  - component: {fileID: 1854952492}
+  m_Layer: 0
+  m_Name: SuasanaMeriah
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1854952492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854952491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17364aca256c8594ca5bb5120221eaf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuasanaMeriah
+  jumlahJatuh: 60
+  kecepatanJatuh: {x: 100, y: 220}
+  pakaiMeriam: 1
+  jedaMeriam: 6
+  jumlahPerMeriam: 40
+  warna:
+  - {r: 0.95, g: 0.25, b: 0.25, a: 1}
+  - {r: 1, g: 0.8, b: 0.15, a: 1}
+  - {r: 0.25, g: 0.8, b: 0.35, a: 1}
+  - {r: 0.2, g: 0.6, b: 1, a: 1}
+  - {r: 0.9, g: 0.4, b: 0.85, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  yangIkutJoget:
+  - {fileID: 1012168994}
+  - {fileID: 1445353944}
+  tinggiLompat: 0.12
+  kecepatanJoget: 6
+--- !u!4 &1854952493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854952491}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.84544, y: -2.00392, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1856146670
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26947,3 +27090,4 @@ SceneRoots:
   - {fileID: 1431771991}
   - {fileID: 1673929056}
   - {fileID: 2011360182}
+  - {fileID: 1854952493}
