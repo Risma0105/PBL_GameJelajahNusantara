@@ -88,7 +88,13 @@ public class MemoryFogQuiz : MonoBehaviour
 
     [Header("Visual Efek Alat Musik (Otomatis Muncul)")]
     public Image imageIkonAlatMusik;    // Tarik UI Image tempat ikon alat musik muncul di kabut
-    public Sprite[] spriteAlatMusik;    // Masukkan sprite (Angklung, Sarone, Gesok) di sini
+    public Sprite[] spriteAlatMusik;    // URUTAN WAJIB: 0 = Angklung, 1 = Sarone, 2 = Geso-geso
+    public Image imageKarakter;         // Tarik objek "Char" (gambar Ujang) ke sini
+    [Tooltip("Sisa waktu minimal untuk dapat Level 3. 0.66 = dijawab dalam 10 detik pertama (dari 30)")]
+    [Range(0f, 1f)] public float sisaUntukLevel3 = 0.66f;
+    [Tooltip("Sisa waktu minimal untuk dapat Level 2. Di bawah ini dapat Level 1")]
+    [Range(0f, 1f)] public float sisaUntukLevel2 = 0.33f;
+    private SeranganAlatMusik seranganAlatMusik;
 
     [Header("Pengaturan Waktu & HP")]
     public float batasWaktuJawab = 30f;
@@ -265,6 +271,10 @@ public class MemoryFogQuiz : MonoBehaviour
                 return;
             }
         }
+
+        // Komponen animasi serangan (ditambahkan otomatis kalau belum ada)
+        seranganAlatMusik = GetComponent<SeranganAlatMusik>();
+        if (seranganAlatMusik == null) seranganAlatMusik = gameObject.AddComponent<SeranganAlatMusik>();
 
         currentHpBoss = maxHpBoss;
         currentHpPlayer = maxHpPlayer;
@@ -776,15 +786,8 @@ public class MemoryFogQuiz : MonoBehaviour
         {
             jumlahBenar++;
 
-            // Jawaban benar: HANYA HP Boss yang berkurang, HP Player tetap
+            // Jawaban benar: HP Boss berkurang saat serangan alat musik kena (lihat AlurSerangan)
             TerapkanVisualTombol(pilihanPemain, spriteBenar, warnaBenar);
-            UbahHpBoss(DamageBossPerBenar);
-
-            // Munculkan alat musik otomatis saat jawab benar
-            MunculkanEfekAlatMusik();
-
-            // Jawaban benar -> boss MARAH
-            SetEkspresi(EkspresiMusuh.Marah);
 
             Debug.Log($"Benar dalam {waktuPilihan:F1} detik! {namaBoss} kesakitan.");
         }
@@ -804,7 +807,9 @@ public class MemoryFogQuiz : MonoBehaviour
         }
 
         UpdateUIStatus();
-        StartCoroutine(ResetEkspresiDanLanjutSoal());
+
+        if (apakahBenar) StartCoroutine(AlurSerangan(waktuPilihan));
+        else StartCoroutine(ResetEkspresiDanLanjutSoal());
     }
 
     // Ubah HP player dan jaga tetap di rentang 0..max (efek damage muncul kalau HP berkurang)
@@ -827,19 +832,42 @@ public class MemoryFogQuiz : MonoBehaviour
         if (hilang > 0) EfekKenaDamage(true, hilang);
     }
 
-    void MunculkanEfekAlatMusik()
+    // Makin cepat menjawab, makin tinggi level alat musiknya
+    int TentukanLevelAlatMusik(float waktuPilihan)
     {
-        if (imageIkonAlatMusik == null || spriteAlatMusik.Length == 0) return;
+        float sisa = 1f - Mathf.Clamp01(waktuPilihan / batasWaktuJawab);
 
-        // Urutan ikon mengikuti jumlah jawaban benar (benar ke-1 = sprite pertama, dst)
-        int indexSprite = jumlahBenar - 1;
-        indexSprite = Mathf.Clamp(indexSprite, 0, spriteAlatMusik.Length - 1);
+        if (sisa >= sisaUntukLevel3) return 3;  // Geso-geso
+        if (sisa >= sisaUntukLevel2) return 2;  // Sarone
+        return 1;                               // Angklung
+    }
 
-        if (spriteAlatMusik[indexSprite] != null)
+    // Animasi serangan dulu, baru HP boss berkurang & boss marah, lalu lanjut soal
+    IEnumerator AlurSerangan(float waktuPilihan)
+    {
+        int level = TentukanLevelAlatMusik(waktuPilihan);
+
+        System.Action saatKena = () =>
         {
-            imageIkonAlatMusik.sprite = spriteAlatMusik[indexSprite];
-            imageIkonAlatMusik.gameObject.SetActive(true);
+            UbahHpBoss(DamageBossPerBenar);
+            SetEkspresi(EkspresiMusuh.Marah);
+        };
+
+        Sprite sprite = (spriteAlatMusik != null && spriteAlatMusik.Length >= level) ? spriteAlatMusik[level - 1] : null;
+
+        if (sprite != null && imageIkonAlatMusik != null && imageKarakter != null && imageMusuh != null)
+        {
+            TextMeshProUGUI contohTeks = teksNamaBoss != null ? teksNamaBoss : teksSoal;
+            yield return seranganAlatMusik.Mainkan(level, imageIkonAlatMusik, sprite, imageKarakter,
+                                                   imageMusuh, contohTeks, saatKena);
         }
+        else
+        {
+            Debug.LogWarning("Animasi serangan dilewati: cek Image Ikon Alat Musik, Image Karakter, Image Musuh, dan 3 Sprite Alat Musik di Inspector.");
+            saatKena();
+        }
+
+        yield return ResetEkspresiDanLanjutSoal();
     }
 
     void ProsesWaktuHabis()
