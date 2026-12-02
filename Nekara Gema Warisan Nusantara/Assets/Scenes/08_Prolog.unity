@@ -459,6 +459,10 @@ MonoBehaviour:
   itemId: 
   silhouetteColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   displayedColor: {r: 1, g: 1, b: 1, a: 1}
+  panelBadge: {fileID: 0}
+  prompt: {fileID: 0}
+  pemicuIntroBoss: 0
+  debugKlik: 1
 --- !u!1001 &97235222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4647,6 +4651,8 @@ MonoBehaviour:
   kecepatanKedip: 3
   alphaMin: 0.3
   alphaMax: 1
+  durasiFadeIn: 0.25
+  durasiFadeOut: 0.15
 --- !u!225 &472152768
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5158,7 +5164,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!156049354 &627961771
 Grid:
   m_ObjectHideFlags: 0
@@ -10051,6 +10057,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
   m_PrefabInstance: {fileID: 1257040962}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1261889818
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1261889819}
+  m_Layer: 0
+  m_Name: BGVideo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1261889819
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261889818}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.36964, y: -3.62592, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1464510424}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1275699902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10415,6 +10453,10 @@ MonoBehaviour:
   itemId: 
   silhouetteColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   displayedColor: {r: 1, g: 1, b: 1, a: 1}
+  panelBadge: {fileID: 0}
+  prompt: {fileID: 0}
+  pemicuIntroBoss: 0
+  debugKlik: 1
 --- !u!1001 &1353211311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11391,6 +11433,181 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4910001746266744538, guid: 97a4d901879bc5045b4e519914f96e3a, type: 3}
   m_PrefabInstance: {fileID: 1458261990}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1460945601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1460945602}
+  - component: {fileID: 1460945604}
+  - component: {fileID: 1460945603}
+  m_Layer: 5
+  m_Name: VideoLayerB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1460945602
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460945601}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 19.2816, y: 10.900001, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1464510424}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1460945603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460945601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &1460945604
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460945601}
+  m_CullTransparentMesh: 1
+--- !u!1 &1464510423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1464510424}
+  - component: {fileID: 1464510427}
+  - component: {fileID: 1464510426}
+  - component: {fileID: 1464510425}
+  m_Layer: 5
+  m_Name: Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1464510424
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464510423}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2065385816}
+  - {fileID: 1460945602}
+  m_Father: {fileID: 1261889819}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &1464510425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464510423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1464510426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464510423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1464510427
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464510423}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1001 &1483520252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11720,7 +11937,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1553937320
 Transform:
   m_ObjectHideFlags: 0
@@ -11966,28 +12183,36 @@ MonoBehaviour:
   fxKiri: {fileID: 1897271795}
   fxKanan: {fileID: 758515416}
   fokusUI: {fileID: 621646794}
+  videoLayerA: {fileID: 2065385817}
+  videoLayerB: {fileID: 1460945603}
+  durasiTransisiVideo: 1
+  muteVideo: 1
   daftarPercakapan:
   - siapaYangNgobrol: 1
     namaKarakter: Ujang
     isiDialog: '"Kek, kabut itu muncul lagi?"'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 32900000, guid: ab197adb36b0f8d4bbb4f6182038b5fb, type: 3}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '"Iya, Ujang. kali ini kabut itu semakin sulit dikendalikan. Dia telah
       menjelma jadi entitas"'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   - siapaYangNgobrol: 1
     namaKarakter: 'Ujang '
     isiDialog: "\"Siapa dia? kenapa dia datang, Ki?\u201D"
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '"Dia adalah Kabut Memori dia tidak muncul begitu saja, Jang."'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '"Kabut ini tumbuh dari ingatan yang hilang. Semakin banyak orang
@@ -11997,6 +12222,7 @@ MonoBehaviour:
 '
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 32900000, guid: 741b8fff2876571459382e2a94fcbdb6, type: 3}
   - siapaYangNgobrol: 1
     namaKarakter: Ujang
     isiDialog: '"Lalu bagaimana nasib festival budaya kita kek? sepuluh hari dari
@@ -12004,28 +12230,33 @@ MonoBehaviour:
       akibat kabut memori!"'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 32900000, guid: 70900864df41f534e8f7e8815e263d04, type: 3}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '" Betul Jang, Aki titipkan festival museum kita kepadamu."'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '"Menjelajah lah kamu, pergi ke daerah asal alat-alat musik. Kita
       harus mengembalikan apa yang mulai dilupakan, Jang. '
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 32900000, guid: fe72afecc911b2c44b872ba6338c8def, type: 3}
   - siapaYangNgobrol: 0
     namaKarakter: Aki Rana
     isiDialog: '"Itulah satu-satunya cara untuk melawan kabut ini"'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   - siapaYangNgobrol: 1
     namaKarakter: Ujang
     isiDialog: '"Baik Ki, Akan ku kumpulkan pemahaman yang telah dilupakan dan buat
       kembali alat musiknya agar kebudayaan Nusantara tetap lestari"'
     spriteKiri: {fileID: 1042042900, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
     spriteKanan: {fileID: 659756483, guid: 75df208a9738b074581b5a58187cc78a, type: 3}
+    videoLatar: {fileID: 0}
   kecepatanKetik: 0.03
   onDialogSelesai:
     m_PersistentCalls:
@@ -12103,7 +12334,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!224 &1633867657
 RectTransform:
@@ -14375,7 +14606,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2192, y: 1.2192, z: 1.2192}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -14884,6 +15115,78 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4113828640030883862, guid: cae70ae55f9a3d74d839c1eeb06a9f37, type: 3}
   m_PrefabInstance: {fileID: 2048395281}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2065385815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2065385816}
+  - component: {fileID: 2065385818}
+  - component: {fileID: 2065385817}
+  m_Layer: 5
+  m_Name: VideoLayerA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2065385816
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065385815}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 19.2816, y: 10.845901, z: 1.2051}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1464510424}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2065385817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065385815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &2065385818
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065385815}
+  m_CullTransparentMesh: 1
 --- !u!1001 &2065479139
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15230,3 +15533,4 @@ SceneRoots:
   - {fileID: 763779921}
   - {fileID: 1553937320}
   - {fileID: 627961772}
+  - {fileID: 1261889819}
