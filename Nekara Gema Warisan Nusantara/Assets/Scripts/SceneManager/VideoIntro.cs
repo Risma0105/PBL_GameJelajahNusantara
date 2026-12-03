@@ -24,44 +24,39 @@ public class VideoIntro : MonoBehaviour
     private float waktuMulai;
     private bool sudahPindah;
 
-    void Start()
+   void Start()
+{
+    if (AudioManager.Instance != null)
+        AudioManager.Instance.SetBGMVolume(0.2f);   // kecilkan saat video
+
+    waktuMulai = Time.unscaledTime;
+    Time.timeScale = 1f;
+
+    if (video == null)
     {
-        waktuMulai = Time.unscaledTime;
-        Time.timeScale = 1f;
-
-        if (video == null)
-        {
-            Debug.LogError("VideoIntro: kolom Video masih kosong.", this);
-            Lanjut();
-            return;
-        }
-
-        // Jeda musik / suara lain supaya tidak menabrak suara video
-        foreach (AudioSource s in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
-        {
-            if (!s.isPlaying) continue;
-            s.Pause();
-            suaraDijeda.Add(s);
-        }
-
-        BuatTampilan();
-
-        pemutar = gameObject.AddComponent<VideoPlayer>();
-        pemutar.playOnAwake = false;
-        pemutar.isLooping = false;
-        pemutar.clip = video;
-        pemutar.renderMode = VideoRenderMode.RenderTexture;
-        pemutar.audioOutputMode = VideoAudioOutputMode.Direct;
-
-        pemutar.prepareCompleted += SiapDiputar;
-        pemutar.loopPointReached += _ => Lanjut();
-        pemutar.errorReceived += (_, pesan) =>
-        {
-            Debug.LogError("VideoIntro: " + pesan, this);
-            Lanjut();
-        };
-        pemutar.Prepare();
+        Debug.LogError("VideoIntro: kolom Video masih kosong.", this);
+        Lanjut();
+        return;
     }
+
+    BuatTampilan();
+
+    pemutar = gameObject.AddComponent<VideoPlayer>();
+    pemutar.playOnAwake = false;
+    pemutar.isLooping = false;
+    pemutar.clip = video;
+    pemutar.renderMode = VideoRenderMode.RenderTexture;
+    pemutar.audioOutputMode = VideoAudioOutputMode.None;   // visual saja
+
+    pemutar.prepareCompleted += SiapDiputar;
+    pemutar.loopPointReached += _ => Lanjut();
+    pemutar.errorReceived += (_, pesan) =>
+    {
+        Debug.LogError("VideoIntro: " + pesan, this);
+        Lanjut();
+    };
+    pemutar.Prepare();
+}
 
     void SiapDiputar(VideoPlayer p)
     {
@@ -93,17 +88,17 @@ public class VideoIntro : MonoBehaviour
             Lanjut();
     }
 
-    void Lanjut()
-    {
-        if (sudahPindah) return;
-        sudahPindah = true;
+   void Lanjut()
+{
+    if (sudahPindah) return;
+    sudahPindah = true;
 
-        if (pemutar != null) pemutar.Stop();
-        foreach (AudioSource s in suaraDijeda)
-            if (s != null) s.UnPause();
+    if (pemutar != null) pemutar.Stop();
+    if (AudioManager.Instance != null)
+        AudioManager.Instance.SetBGMVolume(1f);
 
-        SceneManager.LoadScene(namaSceneBerikutnya);
-    }
+    SceneManager.LoadScene(namaSceneBerikutnya);
+}
 
     void BuatTampilan()
     {

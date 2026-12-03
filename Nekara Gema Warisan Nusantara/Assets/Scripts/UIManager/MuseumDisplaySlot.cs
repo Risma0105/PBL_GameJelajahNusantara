@@ -61,6 +61,7 @@ public class MuseumDisplaySlot : MonoBehaviour
 
         jadwalCekPrompt = Time.unscaledTime + 0.2f;
         PerbaruiPrompt();
+        
     }
 
     public void Refresh()
@@ -72,6 +73,7 @@ public class MuseumDisplaySlot : MonoBehaviour
     // KLIK (area klik = collider di objek ini, bukan harus pas di sprite)
     // =====================================
 
+    
     void CekKlik()
     {
         if (!Input.GetMouseButtonDown(0)) return;

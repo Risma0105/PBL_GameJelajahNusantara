@@ -1071,7 +1071,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -59.600082, y: 26.699951}
+  m_AnchoredPosition: {x: -59.600098, y: 26.699951}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &537498647
@@ -4332,11 +4332,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarBGM.Array.size
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.size
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarAliasBGM.Array.size
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarBGM.Array.data[0].clipAudio
@@ -4376,7 +4380,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarBGM.Array.data[4].namaSuara
-      value: 04_MuseumLuar04_MuseumLuar
+      value: 04_MuseumLuar
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarBGM.Array.data[5].clipAudio
@@ -4416,23 +4420,23 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarBGM.Array.data[9].namaSuara
-      value: 08_Prolog
+      value: 09_VideoIntro
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[0].clipAudio
       value: 
-      objectReference: {fileID: 8300000, guid: df1e90b16faeb8243b74a4270382eba3, type: 3}
+      objectReference: {fileID: 8300000, guid: 49ce70ebd5e0c66448dcfa26279833c5, type: 3}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[0].namaSuara
-      value: Footstep
+      value: DoorOpen
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[1].clipAudio
       value: 
-      objectReference: {fileID: 8300000, guid: 49ce70ebd5e0c66448dcfa26279833c5, type: 3}
+      objectReference: {fileID: 8300000, guid: df1e90b16faeb8243b74a4270382eba3, type: 3}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[1].namaSuara
-      value: DoorOpen
+      value: Footstep
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[2].clipAudio
@@ -4489,6 +4493,26 @@ PrefabInstance:
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[8].namaSuara
       value: tutup
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarBGM.Array.data[10].clipAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarBGM.Array.data[10].namaSuara
+      value: 08_Prolog
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarAliasBGM.Array.data[0].namaBGM
+      value: prolog
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarAliasBGM.Array.data[0].namaScene
+      value: 09_VideoIntro
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarAliasBGM.Array.data[1].namaScene
+      value: 08_Prolog
       objectReference: {fileID: 0}
     - target: {fileID: 2107574597663090928, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: m_LocalPosition.x
