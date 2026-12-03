@@ -15298,6 +15298,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 202849558}
     - targetCorrespondingSourceObject: {fileID: 8577364603922460345, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 202849557}
@@ -15325,6 +15328,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
   namaSFX: tutup
+--- !u!114 &202849558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202849555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05949ba97e8b45d43ac28f149fb59c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelSfx
+  namaSFX: win
 --- !u!1001 &215469571
 PrefabInstance:
   m_ObjectHideFlags: 0

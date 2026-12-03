@@ -6785,6 +6785,9 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 729165606}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 761413428}
     - targetCorrespondingSourceObject: {fileID: 148819302641873152, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 761413424}
@@ -6817,12 +6820,30 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 761413422}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 761413427}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
+--- !u!1 &761413427 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 761413422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &761413428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761413427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05949ba97e8b45d43ac28f149fb59c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelSfx
+  namaSFX: win
 --- !u!1001 &761421875
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8662,6 +8683,9 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 1946576877}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 913242127}
     - targetCorrespondingSourceObject: {fileID: 148819302641873152, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 913242123}
@@ -8694,12 +8718,30 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 913242121}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 913242126}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
+--- !u!1 &913242126 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 913242121}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &913242127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913242126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05949ba97e8b45d43ac28f149fb59c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelSfx
+  namaSFX: win
 --- !u!1001 &918830636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14746,6 +14788,9 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 1813698464}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1586558841}
     - targetCorrespondingSourceObject: {fileID: 148819302641873152, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1586558837}
@@ -14778,12 +14823,30 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6101030864670015054, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
   m_PrefabInstance: {fileID: 1586558835}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1586558840}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 257b00574a0f28b4884f936f99a26d7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopUpAnimasi
+--- !u!1 &1586558840 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 867421659015841628, guid: ff8061e6a6a3e5d408defc84090bcdb0, type: 3}
+  m_PrefabInstance: {fileID: 1586558835}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1586558841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586558840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05949ba97e8b45d43ac28f149fb59c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelSfx
+  namaSFX: win
 --- !u!1 &1592338278
 GameObject:
   m_ObjectHideFlags: 0
