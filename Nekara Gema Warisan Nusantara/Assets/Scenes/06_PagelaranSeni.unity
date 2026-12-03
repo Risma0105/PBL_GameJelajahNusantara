@@ -509,7 +509,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1870,7 +1870,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.36
+      value: -4.77
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2987,9 +2987,10 @@ PolygonCollider2D:
     - - {x: -0.016085014, y: 0.27793747}
       - {x: -0.047838844, y: 0.28712997}
       - {x: -0.08635201, y: 0.28344628}
-      - {x: -0.085, y: 0}
-      - {x: 0.05959194, y: 0}
-      - {x: 0.05255162, y: 0.16706476}
+      - {x: -0.0946259, y: -0.033460926}
+      - {x: 0.06040006, y: -0.033941813}
+      - {x: 0.07272845, y: 0.11131008}
+      - {x: 0.06790617, y: 0.1694892}
       - {x: 0.09200737, y: 0.2150568}
       - {x: 0.034975387, y: 0.3034709}
       - {x: 0.014159247, y: 0.3037265}
@@ -3736,7 +3737,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3856,7 +3857,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7186,7 +7187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7608,7 +7609,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.42}
+  m_Offset: {x: 0, y: 0.35681742}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -7618,7 +7619,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 0.98}
+  m_Size: {x: 0.75, y: 1.1063651}
   m_EdgeRadius: 0
 --- !u!1 &581430872
 GameObject:
@@ -8147,6 +8148,22 @@ PrefabInstance:
       propertyPath: 'daftarItem.Array.data[0]'
       value: Angklung
       objectReference: {fileID: 0}
+    - target: {fileID: 7221303894658564077, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: m_Size.x
+      value: 0.4050566
+      objectReference: {fileID: 0}
+    - target: {fileID: 7221303894658564077, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: m_Size.y
+      value: 0.7932863
+      objectReference: {fileID: 0}
+    - target: {fileID: 7221303894658564077, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.0017923713
+      objectReference: {fileID: 0}
+    - target: {fileID: 7221303894658564077, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.4010396
+      objectReference: {fileID: 0}
     - target: {fileID: 7562828456518483419, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.03
@@ -8489,11 +8506,13 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 0.050723866, y: 0.98903465}
       - {x: -0.16028021, y: 1.0916922}
-      - {x: -0.24718, y: 1.0026871}
-      - {x: -0.2876525, y: 0.5907483}
-      - {x: -0.13484345, y: 0.39676583}
-      - {x: -0.203125, y: 0}
-      - {x: 0.3092112, y: 0.025218049}
+      - {x: -0.31017804, y: 0.9993712}
+      - {x: -0.4204664, y: 0.6466862}
+      - {x: -0.3373878, y: 0.56422263}
+      - {x: -0.24008471, y: 0.2835938}
+      - {x: -0.23253587, y: -0.11663077}
+      - {x: 0.32723227, y: -0.13206992}
+      - {x: 0.32781062, y: 0.66204697}
       - {x: 0.2117667, y: 0.96194786}
       - {x: 0.1686074, y: 1.0042115}
   m_UseDelaunayMesh: 1
@@ -9499,7 +9518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.031
+      value: -5.441
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9920,7 +9939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10432,7 +10451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10876,7 +10895,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.42}
+  m_Offset: {x: 0, y: 0.3050467}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -10886,7 +10905,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 0.98}
+  m_Size: {x: 0.75, y: 1.2099066}
   m_EdgeRadius: 0
 --- !u!1 &841743660
 GameObject:
@@ -11277,9 +11296,10 @@ PolygonCollider2D:
     - - {x: -0.035491645, y: 0.31458187}
       - {x: -0.034080446, y: 0.30028597}
       - {x: -0.087520525, y: 0.23256856}
-      - {x: -0.03308665, y: -0.0056769755}
-      - {x: 0.05412586, y: 0.028272761}
-      - {x: 0.07847551, y: 0.026930116}
+      - {x: -0.062277634, y: -0.020547858}
+      - {x: 0.019975128, y: -0.02709202}
+      - {x: 0.0662429, y: -0.026804583}
+      - {x: 0.09224483, y: -0.0121748075}
       - {x: 0.0842414, y: 0.27742487}
       - {x: 0.06335665, y: 0.30191725}
       - {x: 0.059080787, y: 0.30565757}
@@ -11785,7 +11805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12913,7 +12933,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.42}
+  m_Offset: {x: 0, y: 0.35947454}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -12923,7 +12943,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.65625, y: 0.98}
+  m_Size: {x: 0.65625, y: 1.1010509}
   m_EdgeRadius: 0
 --- !u!1 &1014961094
 GameObject:
@@ -14178,7 +14198,7 @@ Transform:
   m_GameObject: {fileID: 1175136734}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.45, y: -3.71, z: 0}
+  m_LocalPosition: {x: 3.31, y: -3.03, z: 0}
   m_LocalScale: {x: 0.99789, y: 0.99789, z: 0.99789}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14218,7 +14238,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.42}
+  m_Offset: {x: -0.022481501, y: 0.36572257}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -14228,7 +14248,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5625, y: 0.98}
+  m_Size: {x: 0.607463, y: 1.0885549}
   m_EdgeRadius: 0
 --- !u!1 &1178443777
 GameObject:
@@ -16125,7 +16145,8 @@ PolygonCollider2D:
       - {x: -0.13744229, y: 0.9047331}
       - {x: -0.27371183, y: 0.9185636}
       - {x: -0.3345047, y: 0.6951356}
-      - {x: -0.33594003, y: -0.019525321}
+      - {x: -0.34681845, y: -0.1428207}
+      - {x: 0.3437503, y: -0.12803632}
       - {x: 0.34375, y: -0.015620338}
       - {x: 0.3408127, y: 0.6502823}
       - {x: 0.2968894, y: 0.8594668}
@@ -16959,11 +16980,13 @@ PolygonCollider2D:
       - {x: -0.060233712, y: 1.1242578}
       - {x: -0.19318542, y: 1.0716045}
       - {x: -0.27537903, y: 0.6300892}
-      - {x: -0.24033876, y: 0.09980645}
-      - {x: -0.042740084, y: 0.118291244}
-      - {x: -0.017984375, y: -0.0058709425}
-      - {x: 0.13845156, y: 0.0625}
-      - {x: 0.12273371, y: 0.3634435}
+      - {x: -0.263286, y: 0.009930141}
+      - {x: -0.09245897, y: -0.103531435}
+      - {x: -0.017984375, y: -0.13590497}
+      - {x: 0.02513437, y: -0.12230136}
+      - {x: 0.20096213, y: -0.055227328}
+      - {x: 0.21302982, y: 0.043377414}
+      - {x: 0.1762771, y: 0.36918032}
       - {x: 0.22479495, y: 0.4562803}
       - {x: 0.19905639, y: 1.061758}
   m_UseDelaunayMesh: 1
@@ -18408,7 +18431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.36
+      value: -4.77
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -18927,7 +18950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -19282,7 +19305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -19964,11 +19987,12 @@ PolygonCollider2D:
       - {x: -0.047184512, y: 1.0915111}
       - {x: -0.18321256, y: 1.1039681}
       - {x: -0.24587436, y: 0.63134193}
-      - {x: -0.21997651, y: 0.117033064}
-      - {x: -0.1303115, y: 0.04901871}
-      - {x: 0.06903822, y: 0}
-      - {x: 0.16421735, y: 0.119688705}
-      - {x: 0.12926786, y: 0.3307335}
+      - {x: -0.33280897, y: 0.021559076}
+      - {x: -0.13899085, y: -0.09853173}
+      - {x: 0.12111468, y: -0.112832665}
+      - {x: 0.22280893, y: -0.047357194}
+      - {x: 0.25535125, y: 0.11534904}
+      - {x: 0.22040175, y: 0.3654513}
       - {x: 0.22406171, y: 0.46507007}
       - {x: 0.18321256, y: 1.0412656}
   m_UseDelaunayMesh: 1
@@ -20055,7 +20079,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -21250,7 +21274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.031
+      value: -5.441
       objectReference: {fileID: 0}
     - target: {fileID: 4198203781549960177, guid: a061937116464894fa67174d83840228, type: 3}
       propertyPath: m_LocalPosition.z
@@ -21761,7 +21785,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.62
+      value: 8.16
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -25417,7 +25441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.64
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1864409377064603923, guid: 3aa6a0cd87c54f444b0a3d31d82fd20c, type: 3}
       propertyPath: m_LocalPosition.y
