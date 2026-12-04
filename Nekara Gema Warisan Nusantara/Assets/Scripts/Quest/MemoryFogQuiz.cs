@@ -985,8 +985,8 @@ public class MemoryFogQuiz : MonoBehaviour
         Color warnaTeks = menang ? warnaTeksMenang : warnaTeksKalah;
 
         string isi = menang ? teksMenang : teksKalah;
-        if (tampilkanSkor)
-            isi += $"\n\n<size=60%>Benar {jumlahBenar} dari {totalSoal}</size>";
+       if (tampilkanSkor)
+    isi += $"\n\nBenar {jumlahBenar} dari {totalSoal}";
 
         // Sembunyikan timer, siapkan layar dan teks
         if (teksTimer != null) teksTimer.text = "";
