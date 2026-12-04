@@ -10680,6 +10680,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 537d48264f8a54845be5cbeb9e21f88a, type: 3}
+--- !u!114 &814925154 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5985455127672120316, guid: 537d48264f8a54845be5cbeb9e21f88a, type: 3}
+  m_PrefabInstance: {fileID: 814925153}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &829320434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14521,7 +14532,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   sceneIndoor:
-  - NAMA_SCENE_MUSEUM_DALAM
+  - 06_PagelaranSeni
   teksHariDanWaktu: {fileID: 0}
 --- !u!4 &1243461938
 Transform:
@@ -21654,6 +21665,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1854952493}
   - component: {fileID: 1854952492}
+  - component: {fileID: 1854952494}
   m_Layer: 0
   m_Name: SuasanaMeriah
   m_TagString: Untagged
@@ -21705,6 +21717,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1854952494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854952491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df40a1b6d13c17c43992e689b719e24e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuasanaHangat
+  lampuGlobal: {fileID: 814925154}
+  warnaCahaya: {r: 1, g: 0.88, b: 0.62, a: 1}
+  kekuatanWarna: 0.5
+  tambahTerang: 0.04
+  napasCahaya: 0.03
+  kecepatanNapas: 0.8
+  durasiMasuk: 2.5
+  warnaHaze: {r: 1, g: 0.82, b: 0.45, a: 0.06}
+  warnaVinyet: {r: 1, g: 0.6, b: 0.2, a: 0.25}
+  vinyetMulai: 0.45
+  vinyetAkhir: 1
+  jumlahKilau: 22
+  warnaKilau: {r: 1, g: 0.86, b: 0.45, a: 0.45}
+  ukuranKilau: {x: 6, y: 18}
+  kecepatanNaik: {x: 0.015, y: 0.05}
+  durasiKilau: 1.2
 --- !u!1001 &1856146670
 PrefabInstance:
   m_ObjectHideFlags: 0
