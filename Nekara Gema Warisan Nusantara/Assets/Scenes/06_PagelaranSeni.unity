@@ -21666,6 +21666,7 @@ GameObject:
   - component: {fileID: 1854952493}
   - component: {fileID: 1854952492}
   - component: {fileID: 1854952494}
+  - component: {fileID: 1854952495}
   m_Layer: 0
   m_Name: SuasanaMeriah
   m_TagString: Untagged
@@ -21745,6 +21746,21 @@ MonoBehaviour:
   ukuranKilau: {x: 6, y: 18}
   kecepatanNaik: {x: 0.015, y: 0.05}
   durasiKilau: 1.2
+--- !u!114 &1854952495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854952491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1836278e718363c42a6e7c76e919381e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTimer
+  durationSeconds: 90
+  nextScene: 10_CreditScene
+  fadeDuration: 2
 --- !u!1001 &1856146670
 PrefabInstance:
   m_ObjectHideFlags: 0

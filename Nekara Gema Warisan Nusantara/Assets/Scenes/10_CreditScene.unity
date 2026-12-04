@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &113106364
 RectTransform:
   m_ObjectHideFlags: 0
@@ -311,11 +311,109 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ffd7a94e8556f499f9198074ca2922, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditsScroller
-  content: {fileID: 290287930}
-  speed: 60
-  startY: -250
-  endY: 400
-  menuScene: 06_PagelaranSeni
+  speed: 90
+  kaliCepat: 3
+  posisiBerhenti: 0.5
+  loop: 0
+  jedaAkhir: 4
+  menuScene: 00_MainMenu
+  font: {fileID: 11400000, guid: 29675b8cc84be5041bf5006ddd121770, type: 2}
+  warnaLatar: {r: 0, g: 0, b: 0, a: 1}
+  warnaJudul: {r: 1, g: 0.85, b: 0.4, a: 1}
+  warnaIsi: {r: 0.94, g: 0.94, b: 0.94, a: 1}
+  warnaRedup: {r: 0.68, g: 0.68, b: 0.68, a: 1}
+  lebarTeks: 1300
+  ukuranJudulGame: 84
+  ukuranJudulBagian: 44
+  ukuranIsi: 34
+  ukuranLabel: 24
+  jarakBaris: 14
+  jarakAnggota: 40
+  jarakBagian: 130
+  paddingBawah: 120
+  lineSpacing: 8
+  logoGame: {fileID: 1477372273851207763, guid: cbf5dd58810399d478254ca3265f66e6, type: 3}
+  tinggiLogoGame: 300
+  tampilkanJudulTeks: 1
+  judulGame: 'Nekara '
+  subJudul: Gema Warisan Nusantara
+  anggota:
+  - nama: Humayra Risma Hajara
+    nim: 2407431059
+    kelas: TMD 5C
+    peran: Game Designer
+  - nama: Kharisma Wulandari
+    nim: 2407431069
+    kelas: TMD 5C
+    peran: Programmer
+  - nama: Zahra Nur Azizah Yusuf
+    nim: 2407431080
+    kelas: TMD 5C
+    peran: Artist & UI/UX
+  namaDosenPIC: Malisa Huzaifa, S.Kom., M.T.
+  prodi: Teknik Multimedia Digital
+  jurusan: Teknik Informatika dan Komputer
+  instansi: Politeknik Negeri Jakarta
+  tahun: 2026
+  logoInstansi: {fileID: -1968192066405878157, guid: 32b43a9034c58aa45a49e45390474b30, type: 3}
+  tinggiLogo: 160
+  bagianTambahan:
+  - judul: Aset Visual
+    isi: 'GUI - Narik
+
+      Font (Mini Pixel-7) - Style-7'
+  - judul: Aset Audio
+    isi: '[Judul musik / SFX] - [Pembuat]
+
+      [Sumber / Lisensi]
+
+
+      [Judul
+      musik / SFX] - [Pembuat]
+
+      [Sumber / Lisensi]'
+  - judul: Referensi Budaya
+    isi: 'Angklung
+
+      Sarone
+
+      Geso-geso
+
+
+      [Tambahkan sumber referensi
+      / narasumber]'
+  - judul: Dibuat Dengan
+    isi: Unity 6.3 LTS
+  - judul: Terima Kasih Kepada
+    isi: 'Dosen-dosen Teknik Multimedia Digital
+
+      atas ilmu dan bimbingannya
+
+      
+
+      Dosen
+      PIC
+
+      atas arahan selama pengerjaan proyek
+
+      
+
+      Para playtester
+
+      atas
+      waktu dan masukannya
+
+      
+
+      Keluarga dan teman-teman
+
+      atas
+      doa dan dukungannya
+
+      
+
+      Dan semua pihak yang terlibat'
+  penutup: Terima kasih telah bermain!
 --- !u!114 &290287932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -552,7 +650,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &644542171
 RectTransform:
   m_ObjectHideFlags: 0
@@ -689,7 +787,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1766397360
 RectTransform:
   m_ObjectHideFlags: 0
@@ -826,7 +924,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1782561567
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1055,7 +1153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2010182054
 RectTransform:
   m_ObjectHideFlags: 0
