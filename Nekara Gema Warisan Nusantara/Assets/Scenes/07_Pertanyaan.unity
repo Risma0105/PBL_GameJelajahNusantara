@@ -9716,6 +9716,12 @@ MonoBehaviour:
   imageKarakter: {fileID: 1795837315}
   sisaUntukLevel3: 0.66
   sisaUntukLevel2: 0.33
+  suaraAlatMusik:
+  - {fileID: 8300000, guid: 4e3b912a876e1174f9a5b5185a7e6689, type: 3}
+  - {fileID: 8300000, guid: 07db908a1268d2e468cb53a5c334feb4, type: 3}
+  - {fileID: 8300000, guid: 2fdf959c28c25ae4eb58d2cf7dc076d3, type: 3}
+  volumeSuaraAlatMusik: 1
+  jedaSuaraAlatMusik: 0
   batasWaktuJawab: 30
   maxHpBoss: 100
   maxHpPlayer: 100

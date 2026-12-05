@@ -21,7 +21,12 @@ using UnityEngine.UI;
 // Semua efek (kabut, vignette, sprite Kabut Memori, layar hitam) dibuat lewat kode,
 // jadi tidak perlu isi Image / Sprite / Particle apa pun di Inspector.
 //
-// PERUBAHAN di versi ini (perbaikan Kabut Memori yang tampil hitam / tanpa sprite):
+// PERUBAHAN di versi ini (musik):
+//  - Field 'namaBGM' + 'mulaiMusikSaatGempa': musik dimulai lewat AudioManager (DontDestroyOnLoad),
+//    dan TIDAK dihentikan saat pindah ke scene pertanyaan, jadi lagunya lanjut.
+//  - Pakai nama yang SAMA dengan BGM scene pertanyaan supaya tidak restart (lihat catatan di AudioManager).
+//
+// Perubahan sebelumnya (perbaikan Kabut Memori yang tampil hitam / tanpa sprite):
 //  - Prefab boss dibuat di bawah induk nonaktif, jadi OnEnable/Start script boss tidak jalan.
 //  - Collider & Rigidbody prefab dimatikan.
 //  - Kalau prefab tidak punya sprite sama sekali, otomatis jatuh ke Sprite, lalu ke gumpalan buatan.
@@ -154,6 +159,12 @@ public class BossIntroSequence : MonoBehaviour
     public float jedaHening = 0.6f;
     public float durasiFadeHitam = 1.2f;
     public float durasiFadeMasuk = 1.0f;
+
+    [Header("Musik")]
+    [Tooltip("Nama BGM di Daftar BGM AudioManager (harus SAMA persis dengan 'Nama Suara'). Pakai nama yang sama dengan BGM scene pertanyaan supaya lagunya lanjut. Kosong = tidak memutar musik.")]
+    public string namaBGM = "07_Pertanyaan";
+    [Tooltip("Centang = musik mulai saat gempa. Tidak dicentang = musik mulai saat Kabut Memori muncul (setelah fade masuk).")]
+    public bool mulaiMusikSaatGempa = false;
 
     // ---------- state ----------
     bool sedangJalan;
@@ -291,6 +302,22 @@ public class BossIntroSequence : MonoBehaviour
     }
 
     // =====================================
+    // MUSIK
+    // =====================================
+
+    // Musik dimainkan lewat AudioManager (objek DontDestroyOnLoad), jadi tetap jalan setelah pindah scene.
+    // Jangan hentikan musik sebelum SceneManager.LoadScene.
+    void MainkanBGM()
+    {
+        if (string.IsNullOrEmpty(namaBGM)) return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayBGM(namaBGM);   // sesuaikan nama method dengan AudioManager-mu
+        else
+            Debug.LogWarning("[BossIntro] AudioManager.Instance tidak ditemukan, musik tidak diputar.");
+    }
+
+    // =====================================
     // URUTAN UTAMA
     // =====================================
 
@@ -342,6 +369,7 @@ public class BossIntroSequence : MonoBehaviour
 
         // 3. Gempa makin kuat, kabut menyusup, makin gelap
         if (sfxGempa != null) sfxGempa.Play();
+        if (mulaiMusikSaatGempa) Coba(MainkanBGM, "MainkanBGM");
 
         bool kabutMulai = false;
         float t = 0f;
@@ -384,13 +412,17 @@ public class BossIntroSequence : MonoBehaviour
         yield return new WaitForSeconds(jedaHening);
 
         yield return StartCoroutine(FadeLayar(1f, 0f, durasiFadeMasuk));
+
+        // Musik mulai saat Kabut Memori muncul (kalau tidak dimulai saat gempa)
+        if (!mulaiMusikSaatGempa) Coba(MainkanBGM, "MainkanBGM");
+
         yield return StartCoroutine(MunculkanKabutMemori(1.2f));
         yield return new WaitForSeconds(0.5f);
 
         // 6. Dialog Kabut Memori
         yield return StartCoroutine(JalankanDialog(dialog, 0f));
 
-        // 7. Layar menggelap, lalu pindah ke scene boss
+        // 7. Layar menggelap, lalu pindah ke scene boss (musik JANGAN dihentikan, lanjut di scene pertanyaan)
         yield return StartCoroutine(FadeLayar(0f, 1f, durasiFadeHitam));
 
         SceneManager.LoadScene(namaSceneBoss);

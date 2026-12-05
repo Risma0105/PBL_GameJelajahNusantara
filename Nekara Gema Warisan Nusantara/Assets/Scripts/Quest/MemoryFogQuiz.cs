@@ -96,6 +96,14 @@ public class MemoryFogQuiz : MonoBehaviour
     [Range(0f, 1f)] public float sisaUntukLevel2 = 0.33f;
     private SeranganAlatMusik seranganAlatMusik;
 
+    [Header("Suara Alat Musik")]
+    [Tooltip("URUTAN sama dengan Sprite Alat Musik: 0 = Angklung, 1 = Sarone, 2 = Geso-geso")]
+    public AudioClip[] suaraAlatMusik;
+    [Range(0f, 1f)] public float volumeSuaraAlatMusik = 1f;
+    [Tooltip("Jeda (detik) antara serangan dimulai dan suara mulai. 0 = langsung.")]
+    public float jedaSuaraAlatMusik = 0f;
+    private AudioSource sumberSuara;
+
     [Header("Pengaturan Waktu & HP")]
     public float batasWaktuJawab = 30f;
     private float timerSoal = 0f;
@@ -275,6 +283,11 @@ public class MemoryFogQuiz : MonoBehaviour
         // Komponen animasi serangan (ditambahkan otomatis kalau belum ada)
         seranganAlatMusik = GetComponent<SeranganAlatMusik>();
         if (seranganAlatMusik == null) seranganAlatMusik = gameObject.AddComponent<SeranganAlatMusik>();
+
+        // AudioSource untuk suara alat musik (dibuat otomatis, 2D supaya terdengar penuh)
+        sumberSuara = gameObject.AddComponent<AudioSource>();
+        sumberSuara.playOnAwake = false;
+        sumberSuara.spatialBlend = 0f;
 
         currentHpBoss = maxHpBoss;
         currentHpPlayer = maxHpPlayer;
@@ -842,6 +855,22 @@ public class MemoryFogQuiz : MonoBehaviour
         return 1;                               // Angklung
     }
 
+    // Mainkan suara alat musik sesuai level (1 = Angklung, 2 = Sarone, 3 = Geso-geso)
+    void MainkanSuaraAlatMusik(int level)
+    {
+        int i = level - 1;
+        if (sumberSuara == null || suaraAlatMusik == null) return;
+        if (i < 0 || i >= suaraAlatMusik.Length || suaraAlatMusik[i] == null) return;
+
+        sumberSuara.PlayOneShot(suaraAlatMusik[i], volumeSuaraAlatMusik);
+    }
+
+    IEnumerator MainkanSuaraDenganJeda(int level)
+    {
+        if (jedaSuaraAlatMusik > 0f) yield return new WaitForSeconds(jedaSuaraAlatMusik);
+        MainkanSuaraAlatMusik(level);
+    }
+
     // Animasi serangan dulu, baru HP boss berkurang & boss marah, lalu lanjut soal
     IEnumerator AlurSerangan(float waktuPilihan)
     {
@@ -858,12 +887,17 @@ public class MemoryFogQuiz : MonoBehaviour
         if (sprite != null && imageIkonAlatMusik != null && imageKarakter != null && imageMusuh != null)
         {
             TextMeshProUGUI contohTeks = teksNamaBoss != null ? teksNamaBoss : teksSoal;
+
+            // Suara alat musik berbunyi bersamaan dengan animasi serangan
+            StartCoroutine(MainkanSuaraDenganJeda(level));
+
             yield return seranganAlatMusik.Mainkan(level, imageIkonAlatMusik, sprite, imageKarakter,
                                                    imageMusuh, contohTeks, saatKena);
         }
         else
         {
             Debug.LogWarning("Animasi serangan dilewati: cek Image Ikon Alat Musik, Image Karakter, Image Musuh, dan 3 Sprite Alat Musik di Inspector.");
+            MainkanSuaraAlatMusik(level);
             saatKena();
         }
 
@@ -985,8 +1019,8 @@ public class MemoryFogQuiz : MonoBehaviour
         Color warnaTeks = menang ? warnaTeksMenang : warnaTeksKalah;
 
         string isi = menang ? teksMenang : teksKalah;
-       if (tampilkanSkor)
-    isi += $"\n\nBenar {jumlahBenar} dari {totalSoal}";
+        if (tampilkanSkor)
+            isi += $"\n\nBenar {jumlahBenar} dari {totalSoal}";
 
         // Sembunyikan timer, siapkan layar dan teks
         if (teksTimer != null) teksTimer.text = "";
