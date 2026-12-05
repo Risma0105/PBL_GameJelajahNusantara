@@ -16871,6 +16871,95 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7762917894855698432, guid: 1ce2ef965f7ff05419ab34ce952eb8ff, type: 3}
   m_PrefabInstance: {fileID: 931167391}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &300404507
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1005074079782458166, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_Name
+      value: Kucing
+      objectReference: {fileID: 0}
+    - target: {fileID: 1245262923200170619, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2337330876979010746, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: teksPlayer
+      value: 
+      objectReference: {fileID: 1898286283}
+    - target: {fileID: 2337330876979010746, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: bubblePlayer
+      value: 
+      objectReference: {fileID: 933319472}
+    - target: {fileID: 2337330876979010746, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: namaTampilan
+      value: Kucing
+      objectReference: {fileID: 0}
+    - target: {fileID: 2337330876979010746, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: daftarPercakapan.Array.data[0].isiPesan
+      value: '"Mrrow? Meow!"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5629098274910552687, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7214205381633282973, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.883
+      objectReference: {fileID: 0}
+    - target: {fileID: 7214205381633282973, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.048
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
 --- !u!1001 &304544285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25936,7 +26025,7 @@ PrefabInstance:
       objectReference: {fileID: 2130305181}
     - target: {fileID: 4908117664151913017, guid: 81a3cd538f87f3c4c9cc68504292b120, type: 3}
       propertyPath: hudGroups.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4908117664151913017, guid: 81a3cd538f87f3c4c9cc68504292b120, type: 3}
       propertyPath: 'hudGroups.Array.data[0]'
@@ -25950,6 +26039,10 @@ PrefabInstance:
       propertyPath: 'hudGroups.Array.data[2]'
       value: 
       objectReference: {fileID: 1406197406}
+    - target: {fileID: 4908117664151913017, guid: 81a3cd538f87f3c4c9cc68504292b120, type: 3}
+      propertyPath: 'hudGroups.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1525268634}
     - target: {fileID: 5268797226840231887, guid: 81a3cd538f87f3c4c9cc68504292b120, type: 3}
       propertyPath: m_Name
       value: DialogueFocus
@@ -49037,6 +49130,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9181557cc9936f94f8956caababcb743, type: 3}
+--- !u!225 &1525268634 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 8961565764752322504, guid: 757d8d0aba95ce643bc32ce35060fc81, type: 3}
+  m_PrefabInstance: {fileID: 300404507}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1528109117
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62884,6 +62982,7 @@ SceneRoots:
   - {fileID: 2014793161}
   - {fileID: 833026786}
   - {fileID: 1238572474}
+  - {fileID: 300404507}
   - {fileID: 269877466}
   - {fileID: 41751769}
   - {fileID: 947215067}
