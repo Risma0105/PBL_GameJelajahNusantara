@@ -124,6 +124,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 617263056520543143, guid: 843637c47c857a747bd2cd85f745c98e, type: 3}
   m_PrefabInstance: {fileID: 769660224432203752}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &31971404 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6056288141779004360, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &31971405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31971404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: Start
 --- !u!1 &38975662 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4582759607192346565, guid: cae70ae55f9a3d74d839c1eeb06a9f37, type: 3}
@@ -1499,6 +1517,42 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3180648176257999446, guid: 121a99730dc87384ea5df8dc0c71f63d, type: 3}
   m_PrefabInstance: {fileID: 2112744380616375084}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &226592584 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8911757553398480157, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &226592585 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1494016205312758086, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &226592586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226592584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: Kertas
+--- !u!114 &226592587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226592585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: Kertas
 --- !u!1 &246968982
 GameObject:
   m_ObjectHideFlags: 0
@@ -9704,7 +9758,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: 1
       addedObject: {fileID: 1338457025}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7176592189502711848, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1282016480}
+    - targetCorrespondingSourceObject: {fileID: 1898066794223732667, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1282016478}
+    - targetCorrespondingSourceObject: {fileID: 6056288141779004360, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 31971405}
+    - targetCorrespondingSourceObject: {fileID: 2230999377312510104, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1282016479}
+    - targetCorrespondingSourceObject: {fileID: 1494016205312758086, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 226592587}
+    - targetCorrespondingSourceObject: {fileID: 8911757553398480157, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 226592586}
+    - targetCorrespondingSourceObject: {fileID: 6853102763163292770, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1733842460}
   m_SourcePrefab: {fileID: 100100000, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
 --- !u!114 &1034712955 stripped
 MonoBehaviour:
@@ -11832,6 +11907,60 @@ Transform:
   - {fileID: 1288645356}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1282016475 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1898066794223732667, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1282016476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2230999377312510104, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1282016477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7176592189502711848, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1282016478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282016475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: Start
+--- !u!114 &1282016479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282016476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: tutup
+--- !u!114 &1282016480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282016477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: Start
 --- !u!1 &1288645354
 GameObject:
   m_ObjectHideFlags: 0
@@ -15660,6 +15789,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1733842459 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6853102763163292770, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1733842460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733842459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
+  namaSFX: tutup
 --- !u!1 &1742756849
 GameObject:
   m_ObjectHideFlags: 0
