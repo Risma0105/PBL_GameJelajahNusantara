@@ -4331,96 +4331,12 @@ PrefabInstance:
       value: AudioManager
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.size
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.size
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarAliasBGM.Array.size
       value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[0].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: ebe6f6103ea0a6a46a5aff919c194acf, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[0].namaSuara
-      value: 00_MainMenu
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[1].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: db0e7fab29d370f44960b826457e23a4, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[1].namaSuara
-      value: 01_Angklung
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[2].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 867bbea4e99d72c49bbd076aefba4366, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[2].namaSuara
-      value: 02_Sarone
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[3].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 56cd2b4bd6182ef44b83b235aeedaa2e, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[3].namaSuara
-      value: 03_GesoGeso
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[4].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[4].namaSuara
-      value: 04_MuseumLuar
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[5].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[5].namaSuara
-      value: 05_MuseumDalam
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[6].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[6].namaSuara
-      value: 06_PagelaranSeni
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[7].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 158ebed4e426d904f91e76f6226b8323, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[7].namaSuara
-      value: 07_Pertanyaan
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[8].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[8].namaSuara
-      value: 08_Prolog
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[9].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[9].namaSuara
-      value: 09_VideoIntro
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[0].clipAudio
@@ -4501,14 +4417,6 @@ PrefabInstance:
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[9].namaSuara
       value: win
-      objectReference: {fileID: 0}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[10].clipAudio
-      value: 
-      objectReference: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
-    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
-      propertyPath: daftarBGM.Array.data[10].namaSuara
-      value: 10_CreditScene
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarSFX.Array.data[10].clipAudio

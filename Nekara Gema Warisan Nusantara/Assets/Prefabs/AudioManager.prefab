@@ -47,4 +47,27 @@ MonoBehaviour:
   daftarSFX:
   - namaSuara: 
     clipAudio: {fileID: 0}
-  daftarBGM: []
+  daftarBGM:
+  - namaSuara: 00_MainMenu
+    clipAudio: {fileID: 8300000, guid: ebe6f6103ea0a6a46a5aff919c194acf, type: 3}
+  - namaSuara: 01_Angklung
+    clipAudio: {fileID: 8300000, guid: db0e7fab29d370f44960b826457e23a4, type: 3}
+  - namaSuara: 02_Sarone
+    clipAudio: {fileID: 8300000, guid: 867bbea4e99d72c49bbd076aefba4366, type: 3}
+  - namaSuara: 03_GesoGeso
+    clipAudio: {fileID: 8300000, guid: 56cd2b4bd6182ef44b83b235aeedaa2e, type: 3}
+  - namaSuara: 04_MuseumLuar
+    clipAudio: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
+  - namaSuara: 05_MuseumDalam
+    clipAudio: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
+  - namaSuara: 06_PagelaranSeni
+    clipAudio: {fileID: 8300000, guid: 1e7edbfb16df8b642ab0aa4ea63a8634, type: 3}
+  - namaSuara: 07_Pertanyaan
+    clipAudio: {fileID: 8300000, guid: 3a1990e71f1c743459fb80334082b889, type: 3}
+  - namaSuara: 08_Prolog
+    clipAudio: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
+  - namaSuara: 09_VideoIntro
+    clipAudio: {fileID: 8300000, guid: 90f798e018615ae43818d9b6524db3c5, type: 3}
+  - namaSuara: 10_CreditScene
+    clipAudio: {fileID: 8300000, guid: f56be51198ed70e4b805b9b7770309f6, type: 3}
+  fadeDuration: 2
