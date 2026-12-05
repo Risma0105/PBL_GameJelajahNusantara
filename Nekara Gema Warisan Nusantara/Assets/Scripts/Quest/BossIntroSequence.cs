@@ -20,6 +20,16 @@ using UnityEngine.UI;
 //
 // Semua efek (kabut, vignette, sprite Kabut Memori, layar hitam) dibuat lewat kode,
 // jadi tidak perlu isi Image / Sprite / Particle apa pun di Inspector.
+//
+// PERUBAHAN di versi ini (perbaikan Kabut Memori yang tampil hitam / tanpa sprite):
+//  - Prefab boss dibuat di bawah induk nonaktif, jadi OnEnable/Start script boss tidak jalan.
+//  - Collider & Rigidbody prefab dimatikan.
+//  - Kalau prefab tidak punya sprite sama sekali, otomatis jatuh ke Sprite, lalu ke gumpalan buatan.
+//  - Warna prefab yang terlalu gelap direset ke putih (opsi 'perbaikiWarnaGelap').
+//  - Warna & alpha diterapkan di LateUpdate, jadi tidak ditimpa Animator.
+//  - Material efek dicari dari beberapa shader (URP Unlit dulu).
+//  - Timescale dipastikan 1 saat cutscene.
+//  - Log diagnostik per renderer + peringatan kalau komponen ini dobel di scene.
 [DefaultExecutionOrder(1000)]
 public class BossIntroSequence : MonoBehaviour
 {
@@ -126,6 +136,10 @@ public class BossIntroSequence : MonoBehaviour
     public GameObject prefabKabutMemori;
     [Tooltip("Pengali ukuran tambahan. Ukuran utama diatur 'Lebar Kabut Di Layar'.")]
     public float skalaKabutMemori = 1f;
+    [Tooltip("Kalau warna renderer di prefab hampir hitam (RGB < 0.2), paksa jadi putih supaya sprite tidak tampil siluet hitam.")]
+    public bool perbaikiWarnaGelap = true;
+    [Tooltip("Tulis info tiap renderer Kabut Memori ke Console (untuk mencari penyebab kalau masih bermasalah).")]
+    public bool logDiagnostik = true;
 
     [Header("Tanda '?' di atas Ujang (pakai tanda bicara NPCDialog, sama seperti dialog lain)")]
     public bool tampilkanTanya = true;
@@ -190,8 +204,15 @@ public class BossIntroSequence : MonoBehaviour
     readonly List<Color> kmWarna = new List<Color>();
 
     // =====================================
-    // GOYANG KAMERA (dipasang hanya saat render, jadi script kamera tidak terganggu)
+    // AWAL & GOYANG KAMERA (dipasang hanya saat render, jadi script kamera tidak terganggu)
     // =====================================
+
+    void Awake()
+    {
+        BossIntroSequence[] semua = FindObjectsByType<BossIntroSequence>(FindObjectsSortMode.None);
+        if (semua.Length > 1)
+            Debug.LogWarning("[BossIntro] Ada " + semua.Length + " komponen BossIntroSequence di scene. Cukup satu! Hapus yang lain di Edit mode.", this);
+    }
 
     void OnEnable()
     {
@@ -243,11 +264,14 @@ public class BossIntroSequence : MonoBehaviour
         AnimasiKabutMemori();
     }
 
-    // Jalan paling akhir (DefaultExecutionOrder 1000) supaya posisi bubble tidak ditimpa script lain
+    // Jalan paling akhir (DefaultExecutionOrder 1000) supaya posisi bubble tidak ditimpa script lain,
+    // dan warna Kabut Memori tidak ditimpa Animator (Animator jalan sebelum LateUpdate).
     void LateUpdate()
     {
         if (kunciBubbleAktif && bubbleKabut != null)
             bubbleKabut.anchoredPosition = posisiBubbleKabut;
+
+        TerapkanWarnaKabutMemori();
     }
 
     // Dipanggil MuseumDisplaySlot (GesoGeso) setelah progress bar selesai.
@@ -289,6 +313,13 @@ public class BossIntroSequence : MonoBehaviour
                 yield return null;
         }
         Debug.Log("[BossIntro] badge sudah tertutup, intro mulai");
+
+        // Cutscene memakai Time.deltaTime. Kalau ada popup/pause yang lupa mengembalikan timescale, cutscene bakal macet.
+        if (Time.timeScale < 0.01f)
+        {
+            Debug.LogWarning("[BossIntro] Time.timeScale = 0 saat intro mulai, dikembalikan ke 1.");
+            Time.timeScale = 1f;
+        }
 
         Coba(SiapkanEfek, "SiapkanEfek");
         GameObject pemain = GameObject.FindGameObjectWithTag("Player");
@@ -624,11 +655,50 @@ public class BossIntroSequence : MonoBehaviour
     // PERSIAPAN EFEK (semua dibuat lewat kode)
     // =====================================
 
+    // Hapus sisa objek efek yang tertinggal (mis. Fade Hitam dobel). Hanya dijalankan kalau komponen ini cuma satu di scene.
+    void BersihkanSisaEfek()
+    {
+        if (FindObjectsByType<BossIntroSequence>(FindObjectsSortMode.None).Length > 1) return;
+
+        foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (c != null && c.gameObject.name == "BossIntro_FadeHitam")
+                Destroy(c.gameObject);
+        }
+
+        foreach (Transform tr in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (tr != null && tr.gameObject.name == "BossIntro_Kabut")
+                Destroy(tr.gameObject);
+        }
+    }
+
+    // Material tanpa pencahayaan. Coba beberapa shader sampai ada yang ketemu.
+    static Material BuatMaterialEfek()
+    {
+        string[] daftar =
+        {
+            "Universal Render Pipeline/2D/Sprite-Unlit-Default",
+            "Sprites/Default",
+            "UI/Default",
+        };
+
+        foreach (string nama in daftar)
+        {
+            Shader sh = Shader.Find(nama);
+            if (sh != null) return new Material(sh);
+        }
+
+        Debug.LogError("[BossIntro] Tidak ada shader sprite yang ditemukan, efek memakai material bawaan.");
+        return null;
+    }
+
     void SiapkanEfek()
     {
         if (efekSiap) return;
         efekSiap = true;
 
+        BersihkanSisaEfek();
         kamera = Camera.main;
 
         // Layar hitam fullscreen (di atas semua UI)
@@ -647,10 +717,8 @@ public class BossIntroSequence : MonoBehaviour
         rt.offsetMin = Vector2.zero;
         rt.offsetMax = Vector2.zero;
 
-        // Material tanpa pencahayaan (supaya kabut & mata boss tetap terlihat di tempat gelap)
-        Shader sh = Shader.Find("Sprites/Default");
-        if (sh == null) sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
-        materialEfek = new Material(sh);
+        // Material tanpa pencahayaan (supaya kabut & boss tetap terlihat di tempat gelap)
+        materialEfek = BuatMaterialEfek();
 
         // Sprite buatan
         puffLembut = BuatPuff(128, 0f, 0f);
@@ -717,7 +785,7 @@ public class BossIntroSequence : MonoBehaviour
         SpriteRenderer s = go.AddComponent<SpriteRenderer>();
         s.sprite = sp;
         s.color = warna;
-        s.sharedMaterial = materialEfek;
+        if (materialEfek != null) s.sharedMaterial = materialEfek;
         s.sortingLayerName = sortingLayerEfek;
         s.sortingOrder = urutan;
         return s;
@@ -779,93 +847,38 @@ public class BossIntroSequence : MonoBehaviour
     {
         if (kabutMemori != null) return;
 
+        // Pastikan material ada, walau SiapkanEfek gagal di tengah jalan
+        if (materialEfek == null) materialEfek = BuatMaterialEfek();
+        if (puffLembut == null)
+        {
+            puffLembut = BuatPuff(128, 0f, 0f);
+            puffBerawan1 = BuatPuff(128, 3.7f, 0.9f);
+            puffBerawan2 = BuatPuff(128, 11.3f, 0.9f);
+        }
+
         kabutMemori = new GameObject("KabutMemori").transform;
         kabutMemori.position = pos;
         posDasarKabut = pos;
 
+        kmGoyang.Clear(); kmSr.Clear(); kmPos.Clear(); kmSkala.Clear();
+        kmFase.Clear(); kmAlpha.Clear(); kmMata.Clear(); kmWarna.Clear();
+
         float lebarAsli = 5f; // lebar gumpalan buatan (unit dunia); dipakai untuk menyesuaikan ke 'Lebar Kabut Di Layar'
+        bool berhasil = false;
 
+        // Urutan percobaan: prefab -> sprite -> gumpalan buatan.
+        // Kalau yang di atas tidak menghasilkan sprite, otomatis turun ke berikutnya.
         if (prefabKabutMemori != null)
+            berhasil = BuatDariPrefab(pos, ref lebarAsli);
+
+        if (!berhasil && spriteKabutMemori != null)
+            berhasil = BuatDariSprite(ref lebarAsli);
+
+        if (!berhasil)
         {
-            // Boss beranimasi: salin prefab, matikan script bossnya (cuma dipakai untuk tampilan)
-            GameObject inst = Instantiate(prefabKabutMemori, kabutMemori);
-            inst.SetActive(true);
-            inst.transform.localPosition = Vector3.zero;
-
-            foreach (MonoBehaviour mb in inst.GetComponentsInChildren<MonoBehaviour>(true))
-                if (mb != null) mb.enabled = false;
-
-            Renderer[] rs = inst.GetComponentsInChildren<Renderer>();
-            if (rs.Length > 0)
-            {
-                Bounds b = rs[0].bounds;
-                for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
-                lebarAsli = Mathf.Max(0.01f, b.size.x);
-                inst.transform.position += pos - b.center;   // pusat visual tepat di posisi boss
-            }
-
-            foreach (SpriteRenderer sr in inst.GetComponentsInChildren<SpriteRenderer>())
-            {
-                sr.sortingLayerName = sortingLayerEfek;
-                sr.sortingOrder = 550 + sr.sortingOrder;
-                sr.sharedMaterial = materialEfek;           // tanpa pencahayaan, tetap terlihat walau gelap
-                DaftarBagian(sr, sr.transform.localPosition, sr.transform.localScale, 0f, sr.color.a, false, false);
-            }
-        }
-        else if (spriteKabutMemori != null)
-        {
-            Vector3 geser = -spriteKabutMemori.bounds.center;   // pusat visual sprite di titik boss
-            SpriteRenderer s = TambahSprite(kabutMemori, spriteKabutMemori, geser, Vector3.one, Color.white, 550);
-            lebarAsli = Mathf.Max(0.01f, spriteKabutMemori.bounds.size.x);
-            DaftarBagian(s, geser, Vector3.one, 0f, 1f, false, false);
-        }
-        else
-        {
-            Color gelap = new Color(0.22f, 0.14f, 0.34f, 0.95f);
-            Color aura = new Color(warnaKabut.r, warnaKabut.g, warnaKabut.b, 0.45f);
-            Color mataWarna = new Color(1f, 0.85f, 0.45f, 1f);
-            Color glowMata = new Color(1f, 0.7f, 0.3f, 0.35f);
-
-            // aura besar
-            Vector3 skAura = Vector3.one * 6.5f;
-            DaftarBagian(TambahSprite(kabutMemori, puffLembut, Vector3.zero, skAura, aura, 548),
-                         Vector3.zero, skAura, 0f, aura.a, false);
-
-            // badan: gumpalan gelap
-            for (int i = 0; i < 6; i++)
-            {
-                float a = i / 6f * Mathf.PI * 2f;
-                Vector3 p = new Vector3(Mathf.Cos(a) * 0.8f, Mathf.Sin(a) * 0.7f + 0.1f, 0f);
-                float sk = Random.Range(2.2f, 3.2f);
-                Vector3 skala = new Vector3(sk, sk, 1f);
-                Sprite sp = (i % 2 == 0) ? puffBerawan1 : puffBerawan2;
-                SpriteRenderer s = TambahSprite(kabutMemori, sp, p, skala, gelap, 550);
-                s.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
-                DaftarBagian(s, p, skala, Random.Range(0f, 6.28f), gelap.a, false);
-            }
-
-            // ekor kabut di bawah
-            for (int i = 0; i < 3; i++)
-            {
-                Vector3 p = new Vector3(-0.9f + 0.9f * i, -1.3f - 0.15f * (i % 2), 0f);
-                Vector3 skala = new Vector3(1.3f, 2.2f, 1f);
-                SpriteRenderer s = TambahSprite(kabutMemori, puffBerawan1, p, skala, gelap, 549);
-                DaftarBagian(s, p, skala, Random.Range(0f, 6.28f), gelap.a, false);
-            }
-
-            // mata menyala (+ cahaya di sekitarnya)
-            for (int sisi = -1; sisi <= 1; sisi += 2)
-            {
-                Vector3 p = new Vector3(0.5f * sisi, 0.35f, 0f);
-
-                Vector3 skGlow = new Vector3(1.8f, 1.2f, 1f);
-                DaftarBagian(TambahSprite(kabutMemori, puffLembut, p, skGlow, glowMata, 551),
-                             p, skGlow, 0f, glowMata.a, true);
-
-                Vector3 skMata = new Vector3(0.8f, 0.45f, 1f);
-                DaftarBagian(TambahSprite(kabutMemori, puffLembut, p, skMata, mataWarna, 552),
-                             p, skMata, 0f, mataWarna.a, true);
-            }
+            Debug.LogWarning("[BossIntro] Prefab/Sprite Kabut Memori kosong atau tidak punya sprite, memakai gumpalan buatan.");
+            BuatGumpalanBuatan();
+            lebarAsli = 5f;
         }
 
         // Sesuaikan ukuran: lebar boss = 'Lebar Kabut Di Layar' x lebar layar
@@ -874,8 +887,178 @@ public class BossIntroSequence : MonoBehaviour
 
         munculKabutMemori = 0f;
         AnimasiKabutMemori();
+        TerapkanWarnaKabutMemori();
+
         Debug.Log("[BossIntro] Kabut Memori dibuat di " + pos + ", bagian = " + kmSr.Count
                   + ", lebarAsli = " + lebarAsli.ToString("F2") + ", skala = " + skalaDasarKabut.ToString("F2"));
+
+        if (logDiagnostik)
+        {
+            foreach (SpriteRenderer sr in kabutMemori.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                Debug.Log("[BossIntro] SR '" + sr.name + "': sprite=" + (sr.sprite != null ? sr.sprite.name : "NULL")
+                          + ", color=" + sr.color
+                          + ", shader=" + (sr.sharedMaterial != null ? sr.sharedMaterial.shader.name : "NULL")
+                          + ", layer=" + sr.sortingLayerName + "/" + sr.sortingOrder
+                          + ", enabled=" + sr.enabled, sr);
+            }
+
+            foreach (Animator an in kabutMemori.GetComponentsInChildren<Animator>(true))
+                Debug.Log("[BossIntro] Animator di Kabut Memori: " + an.name
+                          + ", controller=" + (an.runtimeAnimatorController != null ? an.runtimeAnimatorController.name : "NULL"), an);
+        }
+    }
+
+    // Boss beranimasi: salin prefab, matikan script bossnya (cuma dipakai untuk tampilan).
+    // Return false kalau prefab tidak punya sprite sama sekali.
+    bool BuatDariPrefab(Vector3 pos, ref float lebarAsli)
+    {
+        // Dibuat di bawah induk nonaktif, jadi OnEnable/Start script boss tidak sempat jalan
+        GameObject holder = new GameObject("KabutMemori_Holder");
+        holder.SetActive(false);
+
+        GameObject inst = Instantiate(prefabKabutMemori, holder.transform);
+
+        foreach (MonoBehaviour mb in inst.GetComponentsInChildren<MonoBehaviour>(true))
+            if (mb != null) mb.enabled = false;
+
+        foreach (Collider2D col in inst.GetComponentsInChildren<Collider2D>(true))
+            if (col != null) col.enabled = false;
+
+        foreach (Rigidbody2D rb in inst.GetComponentsInChildren<Rigidbody2D>(true))
+            if (rb != null) rb.simulated = false;
+
+        // Ada sprite? (langsung di SpriteRenderer, atau akan diisi Animator)
+        bool adaSprite = false;
+        foreach (SpriteRenderer sr in inst.GetComponentsInChildren<SpriteRenderer>(true))
+            if (sr != null && sr.sprite != null) { adaSprite = true; break; }
+
+        if (!adaSprite)
+        {
+            foreach (Animator an in inst.GetComponentsInChildren<Animator>(true))
+                if (an != null && an.runtimeAnimatorController != null) { adaSprite = true; break; }
+        }
+
+        if (!adaSprite)
+        {
+            Debug.LogWarning("[BossIntro] Prefab Kabut Memori tidak punya sprite maupun Animator. Pastikan yang ditarik adalah prefab visual bosnya.");
+            Destroy(inst);
+            Destroy(holder);
+            return false;
+        }
+
+        // Aktifkan dan pindahkan ke objek Kabut Memori
+        inst.SetActive(true);
+        inst.transform.SetParent(kabutMemori, false);
+        inst.transform.localPosition = Vector3.zero;
+        Destroy(holder);
+
+        // Paksa Animator menghitung frame pertama sekarang supaya sprite & ukuran sudah benar
+        foreach (Animator an in inst.GetComponentsInChildren<Animator>(true))
+        {
+            if (an == null) continue;
+            an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            an.Update(0f);
+        }
+
+        SpriteRenderer[] srs = inst.GetComponentsInChildren<SpriteRenderer>(true);
+
+        // Hitung lebar & pusat visual (hanya renderer yang punya sprite)
+        bool adaBounds = false;
+        Bounds b = new Bounds(pos, Vector3.zero);
+        foreach (SpriteRenderer sr in srs)
+        {
+            if (sr == null || sr.sprite == null) continue;
+            if (!adaBounds) { b = sr.bounds; adaBounds = true; }
+            else b.Encapsulate(sr.bounds);
+        }
+
+        if (adaBounds && b.size.x > 0.05f)
+        {
+            lebarAsli = b.size.x;
+            inst.transform.position += pos - b.center;   // pusat visual tepat di posisi boss
+        }
+
+        foreach (SpriteRenderer sr in srs)
+        {
+            if (sr == null) continue;
+
+            Color c = sr.color;
+            if (perbaikiWarnaGelap && Mathf.Max(c.r, Mathf.Max(c.g, c.b)) < 0.2f)
+                c = new Color(1f, 1f, 1f, c.a);
+            if (c.a < 0.01f) c.a = 1f;
+            sr.color = c;
+
+            sr.sortingLayerName = sortingLayerEfek;
+            sr.sortingOrder = 550 + sr.sortingOrder;
+            if (materialEfek != null) sr.sharedMaterial = materialEfek;   // tanpa pencahayaan, tetap terlihat walau gelap
+
+            DaftarBagian(sr, sr.transform.localPosition, sr.transform.localScale, 0f, c.a, false, false);
+        }
+
+        return true;
+    }
+
+    // Boss statis: satu sprite
+    bool BuatDariSprite(ref float lebarAsli)
+    {
+        if (spriteKabutMemori == null) return false;
+
+        Vector3 geser = -spriteKabutMemori.bounds.center;   // pusat visual sprite di titik boss
+        SpriteRenderer s = TambahSprite(kabutMemori, spriteKabutMemori, geser, Vector3.one, Color.white, 550);
+        lebarAsli = Mathf.Max(0.01f, spriteKabutMemori.bounds.size.x);
+        DaftarBagian(s, geser, Vector3.one, 0f, 1f, false, false);
+        return true;
+    }
+
+    // Cadangan kalau tidak ada prefab/sprite: gumpalan gelap + mata menyala
+    void BuatGumpalanBuatan()
+    {
+        Color gelap = new Color(0.22f, 0.14f, 0.34f, 0.95f);
+        Color aura = new Color(warnaKabut.r, warnaKabut.g, warnaKabut.b, 0.45f);
+        Color mataWarna = new Color(1f, 0.85f, 0.45f, 1f);
+        Color glowMata = new Color(1f, 0.7f, 0.3f, 0.35f);
+
+        // aura besar
+        Vector3 skAura = Vector3.one * 6.5f;
+        DaftarBagian(TambahSprite(kabutMemori, puffLembut, Vector3.zero, skAura, aura, 548),
+                     Vector3.zero, skAura, 0f, aura.a, false);
+
+        // badan: gumpalan gelap
+        for (int i = 0; i < 6; i++)
+        {
+            float a = i / 6f * Mathf.PI * 2f;
+            Vector3 p = new Vector3(Mathf.Cos(a) * 0.8f, Mathf.Sin(a) * 0.7f + 0.1f, 0f);
+            float sk = Random.Range(2.2f, 3.2f);
+            Vector3 skala = new Vector3(sk, sk, 1f);
+            Sprite sp = (i % 2 == 0) ? puffBerawan1 : puffBerawan2;
+            SpriteRenderer s = TambahSprite(kabutMemori, sp, p, skala, gelap, 550);
+            s.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            DaftarBagian(s, p, skala, Random.Range(0f, 6.28f), gelap.a, false);
+        }
+
+        // ekor kabut di bawah
+        for (int i = 0; i < 3; i++)
+        {
+            Vector3 p = new Vector3(-0.9f + 0.9f * i, -1.3f - 0.15f * (i % 2), 0f);
+            Vector3 skala = new Vector3(1.3f, 2.2f, 1f);
+            SpriteRenderer s = TambahSprite(kabutMemori, puffBerawan1, p, skala, gelap, 549);
+            DaftarBagian(s, p, skala, Random.Range(0f, 6.28f), gelap.a, false);
+        }
+
+        // mata menyala (+ cahaya di sekitarnya)
+        for (int sisi = -1; sisi <= 1; sisi += 2)
+        {
+            Vector3 p = new Vector3(0.5f * sisi, 0.35f, 0f);
+
+            Vector3 skGlow = new Vector3(1.8f, 1.2f, 1f);
+            DaftarBagian(TambahSprite(kabutMemori, puffLembut, p, skGlow, glowMata, 551),
+                         p, skGlow, 0f, glowMata.a, true);
+
+            Vector3 skMata = new Vector3(0.8f, 0.45f, 1f);
+            DaftarBagian(TambahSprite(kabutMemori, puffLembut, p, skMata, mataWarna, 552),
+                         p, skMata, 0f, mataWarna.a, true);
+        }
     }
 
     void DaftarBagian(SpriteRenderer s, Vector3 pos, Vector3 skala, float fase, float alpha, bool mata, bool goyang = true)
@@ -902,6 +1085,7 @@ public class BossIntroSequence : MonoBehaviour
         munculKabutMemori = 1f;
     }
 
+    // Posisi, ukuran, goyang, kedip (warna diurus TerapkanWarnaKabutMemori di LateUpdate)
     void AnimasiKabutMemori()
     {
         if (kabutMemori == null) return;
@@ -927,16 +1111,30 @@ public class BossIntroSequence : MonoBehaviour
                 s.transform.localPosition = kmPos[i] + goyang;
             }
 
-            Color c = kmWarna[i];
-            c.a = kmAlpha[i] * m;
-            s.color = c;
-
             if (kmMata[i])
             {
                 Vector3 sk = kmSkala[i];
                 sk.y *= kedip;
                 s.transform.localScale = sk;
             }
+        }
+    }
+
+    // Dipanggil di LateUpdate: berjalan setelah Animator, jadi alpha/warna tidak ditimpa
+    void TerapkanWarnaKabutMemori()
+    {
+        if (kabutMemori == null) return;
+
+        float m = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(munculKabutMemori));
+
+        for (int i = 0; i < kmSr.Count; i++)
+        {
+            SpriteRenderer s = kmSr[i];
+            if (s == null) continue;
+
+            Color c = kmWarna[i];
+            c.a = kmAlpha[i] * m;
+            s.color = c;
         }
     }
 
