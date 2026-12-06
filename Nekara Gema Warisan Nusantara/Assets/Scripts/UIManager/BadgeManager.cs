@@ -21,6 +21,9 @@ public class BadgeManager : MonoBehaviour
 
     private int currentIndex = 0;
 
+    // Isi harus sama persis dengan "Nama Alat" di List Badge (Inspector)
+    static readonly string[] semuaNamaAlat = { "Angklung", "Sarone", "GesoGeso" };
+
     void Start()
     {
         PerbaruiStatusBadge();
@@ -41,8 +44,8 @@ public class BadgeManager : MonoBehaviour
             if (badge.iconImage == null) continue;
 
             bool sudahDidapat = PlayerPrefs.GetInt("Badge_" + badge.namaAlat, 0) == 1;
-            
-            // DIPERBAIKI DI SINI: Jika sudah didapat pakai warnaTerbuka, jika belum pakai warnaTerkunci
+
+            // Jika sudah didapat pakai warnaTerbuka, jika belum pakai warnaTerkunci
             badge.iconImage.color = sudahDidapat ? warnaTerbuka : warnaTerkunci;
         }
     }
@@ -86,6 +89,15 @@ public class BadgeManager : MonoBehaviour
         PlayerPrefs.SetInt("Badge_" + namaAlat, 1);
         PlayerPrefs.Save();
         PerbaruiStatusBadge();
+    }
+
+    // Dipanggil CreditsScroller setelah game tamat (tidak perlu ada BadgeManager di scene kredit)
+    public static void ResetSemuaBadge()
+    {
+        foreach (string alat in semuaNamaAlat)
+            PlayerPrefs.DeleteKey("Badge_" + alat);
+
+        PlayerPrefs.Save();
     }
 
     [ContextMenu("Reset Semua Badge")]

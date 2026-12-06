@@ -226,6 +226,15 @@ public class GameManager : MonoBehaviour
         AturSemuaLampuMap(cahayaAktif && !isSiang);
     }
 
+    // Dipanggil CreditsScroller setelah game tamat & kredit selesai.
+    // Mengosongkan daftar alat musik dan mengembalikan jam/hari ke awal.
+    public void ResetSemuaProgress()
+    {
+        alatMusikSelesai.Clear();
+        daftarAlatMusikDebug.Clear();
+        ResetWaktu();
+    }
+
     // Tiang lampu dibiarkan utuh, hanya komponen Light2D yang diaktifkan/dimatikan
     void AturSemuaLampuMap(bool nyala)
     {

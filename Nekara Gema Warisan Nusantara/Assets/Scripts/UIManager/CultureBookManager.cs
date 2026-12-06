@@ -72,6 +72,28 @@ public class CultureBookManager : MonoBehaviour
     // Dipanggil setiap status "info baru" berubah (dibaca CultureBookBadge)
     public static event System.Action OnInfoBaruBerubah;
 
+    // ---------- Reset progres (dipanggil CreditsScroller setelah game tamat) ----------
+
+    // Isi harus sama persis dengan kolom "Nama Alat" di Daftar Budaya (Inspector)
+    static readonly string[] semuaNamaAlat = { "Angklung", "Sarone", "GesoGeso" };
+    static readonly string[] semuaJenisProgres = { "Warlok", "Bahan", "Craft" };
+
+    // Hapus semua progres buku budaya + titik merah info baru
+    public static void ResetSemuaProgresBuku()
+    {
+        foreach (string alat in semuaNamaAlat)
+        {
+            foreach (string jenis in semuaJenisProgres)
+            {
+                PlayerPrefs.DeleteKey("Quest_" + jenis + "_" + alat);
+                PlayerPrefs.DeleteKey(KunciBaru(jenis, alat));
+            }
+        }
+        PlayerPrefs.Save();
+
+        if (OnInfoBaruBerubah != null) OnInfoBaruBerubah.Invoke();
+    }
+
     // OnEnable, bukan Start: panel buku sering dimatikan, jadi harus refresh tiap dibuka
     void OnEnable()
     {

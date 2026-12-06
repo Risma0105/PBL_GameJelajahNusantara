@@ -8,6 +8,9 @@ using UnityEngine.UI;
 // Credits: latar hitam, teks rata tengah, bergulir dari bawah ke atas.
 // Semua UI dibangun otomatis lewat kode, jadi cukup pasang script ini di objek kosong di scene credit
 // lalu isi data (anggota, dosen, aset, dst.) lewat Inspector.
+//
+// Saat kembali ke Main Menu, progres game otomatis DIRESET (kredit hanya bisa
+// dicapai setelah game tamat).
 public class CreditsScroller : MonoBehaviour
 {
     [System.Serializable]
@@ -36,6 +39,10 @@ public class CreditsScroller : MonoBehaviour
     public bool loop = false;
     public float jedaAkhir = 4f;                    // lama teks penutup ditahan sebelum kembali ke menu
     public string menuScene = "00_MainMenu";
+
+    [Header("Reset Progres")]
+    [Tooltip("Reset progres saat kembali ke menu setelah kredit")]
+    public bool resetProgresSetelahTamat = true;
 
     [Header("Tampilan")]
     [Tooltip("Font TMP game (pixel font). Kosong = font bawaan TMP")]
@@ -189,7 +196,39 @@ public class CreditsScroller : MonoBehaviour
             Debug.LogError($"CreditsScroller: scene '{menuScene}' tidak ditemukan. Cek 'Menu Scene' & Build Profiles.");
             return;
         }
+
+        if (resetProgresSetelahTamat)
+            ResetKalauTamat();
+
         SceneManager.LoadScene(menuScene);
+    }
+
+    // Kredit hanya bisa dicapai setelah game tamat, jadi begitu kredit selesai
+    // (atau di-skip dengan Escape) progres langsung direset tanpa syarat tambahan.
+    void ResetKalauTamat()
+    {
+        GameProgress.ResetProgress();
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.ResetSemuaProgress();
+
+        // Inventory disimpan di PlayerPrefs (key SavedInventory), ikut dibersihkan
+        PlayerPrefs.DeleteKey("SavedInventory");
+
+        // Flag yang dibaca MainMenuManager: tanpa ini tombol menu tetap tampil Resume
+        PlayerPrefs.DeleteKey("GameSudahDimulai");
+        PlayerPrefs.Save();
+
+        // Progres buku budaya (Quest_... dan titik merah Baru_...)
+        CultureBookManager.ResetSemuaProgresBuku();
+
+        // Status alat yang sudah dipajang di display museum
+        MuseumData.ResetSemua();
+
+        // Badge/lencana yang sudah didapat (panel Lencana di menu)
+        BadgeManager.ResetSemuaBadge();
+
+        Debug.Log("🎬 Game tamat & kredit selesai: progres direset.");
     }
 
     // ================== PEMBANGUN UI ==================
