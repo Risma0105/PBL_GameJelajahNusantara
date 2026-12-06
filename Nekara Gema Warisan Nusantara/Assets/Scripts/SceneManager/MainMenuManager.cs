@@ -108,4 +108,24 @@ public class MainMenuManager : MonoBehaviour
             SceneManager.LoadScene("09_VideoIntro");
         }
     }
+
+    // Fungsi saat tombol Exit diklik di Main Menu
+    public void TombolExit()
+    {
+        StartCoroutine(KeluarGame());
+    }
+
+    private IEnumerator KeluarGame()
+    {
+        // jeda singkat supaya SFX klik sempat terdengar
+        yield return new WaitForSecondsRealtime(0.3f);
+
+        PlayerPrefs.Save();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
 }
