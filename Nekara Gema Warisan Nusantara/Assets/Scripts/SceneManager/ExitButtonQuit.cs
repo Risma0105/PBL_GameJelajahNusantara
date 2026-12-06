@@ -9,6 +9,10 @@ public class ExitButtonQuit : MonoBehaviour
     [Header("Popup konfirmasi")]
     public GameObject popupExit;
 
+    [Header("Tombol Exit (disembunyikan di build WebGL)")]
+    [Tooltip("Tarik objek tombol Exit di menu utama. Di browser, Application.Quit tidak berfungsi, jadi tombol ini disembunyikan.")]
+    public GameObject tombolExit;
+
     [Header("Objek yang disembunyikan saat popup terbuka")]
     public GameObject[] objekDisembunyikan; // isi: Player, UI_Game 1
 
@@ -20,6 +24,11 @@ public class ExitButtonQuit : MonoBehaviour
     void Start()
     {
         if (popupExit != null) popupExit.SetActive(false);
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Di browser tidak ada "keluar dari game", jadi tombol Exit disembunyikan
+        if (tombolExit != null) tombolExit.SetActive(false);
+#endif
     }
 
     void Update()

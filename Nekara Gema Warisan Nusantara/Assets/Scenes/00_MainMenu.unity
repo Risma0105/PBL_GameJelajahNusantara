@@ -2242,7 +2242,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.4998779, y: -1.0999756}
+  m_AnchoredPosition: {x: 1.5, y: -1.1000977}
   m_SizeDelta: {x: 3, y: 2.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &912734860
@@ -3070,7 +3070,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 3.1342773, y: -0.7996826}
+  m_AnchoredPosition: {x: 3.1342773, y: -0.7998047}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1107310299
@@ -4460,6 +4460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   popupExit: {fileID: 874712755}
+  tombolExit: {fileID: 1513733254}
   objekDisembunyikan:
   - {fileID: 791869659}
   - {fileID: 1744362220}
