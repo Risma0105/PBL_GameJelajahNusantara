@@ -30,6 +30,9 @@ public class BahanUtama : MonoBehaviour
 
         prompt.SetActionText("Tebang (" + tebasanSaatIni + "/" + jumlahTebasanDibutuhkan + ")");
 
+        // UI progres "Mengambil 1/3" naik dari bawah layar, turun sendiri kalau pemain berhenti
+        ProgresAmbilUI.Instance.Tampilkan(tebasanSaatIni, jumlahTebasanDibutuhkan);
+
         if (tebasanSaatIni >= jumlahTebasanDibutuhkan)
             SelesaikanPenebangan();
     }
@@ -37,6 +40,9 @@ public class BahanUtama : MonoBehaviour
     void SelesaikanPenebangan()
     {
         sudahDitebang = true;
+
+        // Tulisan berubah jadi "Berhasil diambil!" lalu panel turun
+        ProgresAmbilUI.Instance.Selesai();
 
         if (prefabItemBahan != null)
         {

@@ -497,6 +497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossIntroSequence
   namaSceneBoss: 07_Pertanyaan
+  jedaMulaiOtomatis: 0.3
   npcDialog: {fileID: 2038455656}
   dialogAwal:
   - apakahPlayerYangNgomong: 1
@@ -528,6 +529,11 @@ MonoBehaviour:
   pakaiKameraManual: 1
   posisiKameraPanggung: {x: -0.98, y: 1.51}
   ukuranKameraManual: 3.79
+  pakaiShotBergantian: 1
+  offsetShotKabut: {x: 0, y: 0.6}
+  ukuranShotKabut: 2.6
+  offsetShotUjang: {x: 0, y: 0.8}
+  ukuranShotUjang: 2.2
   titikPanggung: {fileID: 1830589037}
   titikUjang: {fileID: 297197770}
   titikKabut: {fileID: 2038455657}
@@ -13984,9 +13990,9 @@ Transform:
   m_GameObject: {fileID: 1475985304}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 1.53, z: 0}
+  m_LocalPosition: {x: 0.05, y: 1.12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1820028754}
   m_Father: {fileID: 2038455657}

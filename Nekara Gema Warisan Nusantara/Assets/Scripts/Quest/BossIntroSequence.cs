@@ -15,13 +15,20 @@ using UnityEngine.UI;
 //  2. Dialog Ujang (di dialog box)
 //  3. Gempa makin kuat, kabut ungu menyusup, layar menggelap
 //  4. Fade hitam -> kamera pindah ke posisi panggung, Ujang + Kabut Memori diposisikan
-//  5. Fade masuk -> Kabut Memori muncul -> dialog Kabut Memori
+//  5. Fade masuk -> Kabut Memori muncul -> dialog Kabut Memori (kamera cut bergantian per pembicara)
 //  6. Fade hitam -> pindah ke scene pertanyaan
 //
 // Semua efek (kabut, vignette, sprite Kabut Memori, layar hitam) dibuat lewat kode,
 // jadi tidak perlu isi Image / Sprite / Particle apa pun di Inspector.
 //
-// PERUBAHAN di versi ini (ulang setelah kalah):
+// PERUBAHAN di versi ini (shot bergantian):
+//  - Grup 'Shot Bergantian': saat dialog Kabut Memori, kamera langsung CUT (tanpa gerak) ke
+//    close-up pembicara. Kabut ngomong -> shot Kabut, Ujang ngomong -> shot Ujang.
+//    Baris berturut-turut dari pembicara yang sama tetap satu shot.
+//  - Karena kamera lebih dekat, bubble dialog otomatis tampil lebih besar di layar.
+//  - Shot lebar (kamera manual) tetap dipakai saat Kabut Memori baru muncul.
+//
+// Perubahan sebelumnya (ulang setelah kalah):
 //  - 'ulangDariKalah' (static): diisi MemoryFogQuiz saat pemain kalah. Begitu scene museum dimuat,
 //    intro boss otomatis diputar ulang dari awal (mulai dari layar hitam lalu fade masuk),
 //    dan di akhir intro langsung lanjut ke scene pertanyaan seperti biasa.
@@ -94,6 +101,18 @@ public class BossIntroSequence : MonoBehaviour
     public Vector2 posisiKameraPanggung = new Vector2(-0.98f, 1.51f);
     [Tooltip("Orthographic Size kamera di adegan boss (dipakai kalau 'Pakai Kamera Manual' dicentang).")]
     public float ukuranKameraManual = 3.79f;
+
+    [Header("Shot Bergantian (cut langsung, tanpa gerak)")]
+    [Tooltip("Centang = saat dialog Kabut Memori, kamera cut langsung ke pembicara. Tidak dicentang = kamera diam di shot lebar.")]
+    public bool pakaiShotBergantian = true;
+    [Tooltip("Geseran kamera dari posisi Kabut Memori saat Kabut bicara (Y positif = kamera naik, biar bubble masuk frame).")]
+    public Vector2 offsetShotKabut = new Vector2(0f, 0.6f);
+    [Tooltip("Orthographic Size saat shot Kabut. Makin kecil = makin dekat (bubble makin besar).")]
+    public float ukuranShotKabut = 2.6f;
+    [Tooltip("Geseran kamera dari posisi Ujang saat Ujang bicara.")]
+    public Vector2 offsetShotUjang = new Vector2(0f, 0.8f);
+    [Tooltip("Orthographic Size saat shot Ujang.")]
+    public float ukuranShotUjang = 2.2f;
 
     [Header("Panggung Boss")]
     [Tooltip("Dipakai kalau 'Pakai Kamera Manual' dimatikan. Pusat kamera adegan dialog.")]
@@ -226,6 +245,10 @@ public class BossIntroSequence : MonoBehaviour
     readonly List<float> kmAlpha = new List<float>();
     readonly List<bool> kmMata = new List<bool>();
     readonly List<Color> kmWarna = new List<Color>();
+
+    // Posisi fokus tiap pembicara di panggung (dipakai shot bergantian)
+    Vector3 posUjangPanggung;
+    Vector3 posKabutPanggung;
 
     // =====================================
     // AWAL & GOYANG KAMERA (dipasang hanya saat render, jadi script kamera tidak terganggu)
@@ -474,8 +497,8 @@ public class BossIntroSequence : MonoBehaviour
         yield return StartCoroutine(MunculkanKabutMemori(1.2f));
         yield return new WaitForSeconds(0.5f);
 
-        // 6. Dialog Kabut Memori
-        yield return StartCoroutine(JalankanDialog(dialog, 0f));
+        // 6. Dialog Kabut Memori (kamera cut bergantian ke pembicara)
+        yield return StartCoroutine(JalankanDialogBergantian(dialog));
 
         // 7. Layar menggelap, lalu pindah ke scene boss (musik JANGAN dihentikan, lanjut di scene pertanyaan)
         yield return StartCoroutine(FadeLayar(0f, 1f, durasiFadeHitam));
@@ -527,6 +550,43 @@ public class BossIntroSequence : MonoBehaviour
         dialogBerjalan = false;
     }
 
+    // Jalankan dialog per giliran bicara; kamera cut langsung tiap pembicaranya ganti.
+    // Baris berturut-turut dari pembicara yang sama dijadikan satu potongan (satu shot).
+    IEnumerator JalankanDialogBergantian(NPCDialog.DialogData[] data)
+    {
+        if (data == null || data.Length == 0) yield break;
+
+        int i = 0;
+        while (i < data.Length)
+        {
+            bool ujang = data[i].apakahPlayerYangNgomong;
+
+            int j = i;
+            while (j < data.Length && data[j].apakahPlayerYangNgomong == ujang) j++;
+
+            NPCDialog.DialogData[] potongan = new NPCDialog.DialogData[j - i];
+            System.Array.Copy(data, i, potongan, 0, j - i);
+
+            PotongShot(ujang);
+            yield return StartCoroutine(JalankanDialog(potongan, 0f));
+
+            i = j;
+        }
+    }
+
+    // Cut langsung ke shot pembicara, tanpa gerakan kamera
+    void PotongShot(bool ujangYangBicara)
+    {
+        if (!pakaiShotBergantian || kamera == null) return;
+
+        Vector3 fokus = ujangYangBicara ? posUjangPanggung : posKabutPanggung;
+        Vector2 off = ujangYangBicara ? offsetShotUjang : offsetShotKabut;
+        float ukuran = ujangYangBicara ? ukuranShotUjang : ukuranShotKabut;
+
+        kamera.transform.position = new Vector3(fokus.x + off.x, fokus.y + off.y, kamera.transform.position.z);
+        kamera.orthographicSize = ukuran;
+    }
+
     // Jalankan langkah yang berisiko error; kalau error, tampilkan lengkap di Console dan intro tetap lanjut
     void Coba(System.Action aksi, string nama)
     {
@@ -567,6 +627,20 @@ public class BossIntroSequence : MonoBehaviour
         Gizmos.DrawWireCube(pk, new Vector3(lebar * lebarKabutDiLayar, tinggi * 0.35f, 0.1f));
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireCube(pusat, new Vector3(lebar, tinggi, 0.1f));
+
+        // Bingkai shot bergantian (hijau = shot Kabut, oranye = shot Ujang)
+        if (pakaiShotBergantian)
+        {
+            Vector3 fk = pk + (Vector3)offsetShotKabut;
+            float tk = ukuranShotKabut * 2f;
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireCube(fk, new Vector3(tk * aspek, tk, 0.1f));
+
+            Vector3 fu = pu + (Vector3)offsetShotUjang;
+            float tu = ukuranShotUjang * 2f;
+            Gizmos.color = new Color(1f, 0.6f, 0.1f, 1f);
+            Gizmos.DrawWireCube(fu, new Vector3(tu * aspek, tu, 0.1f));
+        }
     }
 
     void TampilkanGuide(string pesan)
@@ -666,6 +740,10 @@ public class BossIntroSequence : MonoBehaviour
         Vector3 pusat, posUjang, posKabutMemori;
         HitungPanggung(pemain, ukuran, aspek, out pusat, out posUjang, out posKabutMemori);
         Debug.Log("[BossIntro] panggung: pusat=" + pusat + " ujang=" + posUjang + " kabut=" + posKabutMemori + " ukuranKamera=" + ukuran);
+
+        // Simpan posisi fokus tiap pembicara untuk shot bergantian
+        posUjangPanggung = posUjang;
+        posKabutPanggung = posKabutMemori;
 
         // Pemain pindah ke posisi panggung
         if (pemain != null)
