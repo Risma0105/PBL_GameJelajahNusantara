@@ -8,8 +8,10 @@ using TMPro;
 // TIDAK PERLU setup di scene: ProgresAmbilUI.Instance membuat UI-nya sendiri saat pertama dipakai.
 //
 // Cara pakai dari script lain:
-//   ProgresAmbilUI.Instance.Tampilkan(sekarang, total);
-//   ProgresAmbilUI.Instance.Selesai();
+//   ProgresAmbilUI.Instance.Tampilkan(sekarang, total);                       // teks default: "Mengambil 1/3..."
+//   ProgresAmbilUI.Instance.Tampilkan(sekarang, total, "Mengambil kulit");    // teks beda per objek: "Mengambil kulit 1/3..."
+//   ProgresAmbilUI.Instance.Selesai();                                         // "Berhasil diambil!"
+//   ProgresAmbilUI.Instance.Selesai("Kulit berhasil diambil!");                // pesan sukses beda per objek
 //   ProgresAmbilUI.Instance.Sembunyikan();
 public class ProgresAmbilUI : MonoBehaviour
 {
@@ -30,7 +32,7 @@ public class ProgresAmbilUI : MonoBehaviour
     }
 
     [Header("Teks")]
-    [Tooltip("{0} = hit sekarang, {1} = total hit.")]
+    [Tooltip("Dipakai kalau Tampilkan() dipanggil tanpa nama aksi. {0} = hit sekarang, {1} = total hit.")]
     public string formatTeks = "Mengambil {0}/{1}";
     public string teksSelesai = "Berhasil diambil!";
     [Tooltip("Font TMP pixel game. Kosong = font default TMP.")]
@@ -112,12 +114,18 @@ public class ProgresAmbilUI : MonoBehaviour
     // API
     // =====================================
 
-    public void Tampilkan(int sekarang, int total)
+    // aksi (opsional): nama aksi yang ditampilkan, contoh "Mengambil kulit".
+    // Kosong = pakai formatTeks bawaan ("Mengambil {0}/{1}").
+    public void Tampilkan(int sekarang, int total, string aksi = null)
     {
         total = Mathf.Max(1, total);
         sekarang = Mathf.Clamp(sekarang, 0, total);
 
-        teksDasar = string.Format(formatTeks, sekarang, total);
+        if (string.IsNullOrEmpty(aksi))
+            teksDasar = string.Format(formatTeks, sekarang, total);
+        else
+            teksDasar = aksi + " " + sekarang + "/" + total;
+
         animasiTitik = true;
         titikTerakhir = -1;
         PerbaruiTeks(0);

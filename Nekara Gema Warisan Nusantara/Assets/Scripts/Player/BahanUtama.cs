@@ -3,10 +3,19 @@ using UnityEngine;
 [RequireComponent(typeof(ProximityPrompt))]
 public class BahanUtama : MonoBehaviour
 {
-    [Header("Pengaturan Tebang Pohon")]
+    [Header("Pengaturan Pengambilan")]
+    [Tooltip("Berapa kali pemain harus berinteraksi sampai bahan didapat.")]
     public int jumlahTebasanDibutuhkan = 3;
     private int tebasanSaatIni = 0;
     private bool sudahDitebang = false;
+
+    [Header("Teks Aksi (beda per objek)")]
+    [Tooltip("Teks di atas kepala pemain, jadi \"<namaAksi> (2/3)\". Pohon: Tebang. Sapi: Ambil kulit.")]
+    public string namaAksi = "Tebang";
+    [Tooltip("Teks progres di bawah layar, jadi \"<teksProgres> 2/3...\". Pohon: Menebang. Sapi: Mengambil kulit.")]
+    public string teksProgres = "Mengambil";
+    [Tooltip("Teks di bawah layar saat selesai. Sapi: Kulit berhasil diambil!")]
+    public string pesanSelesai = "Berhasil diambil!";
 
     [Header("Prefab Hasil Panen (Item Bahan Pengganti)")]
     public GameObject prefabItemBahan;
@@ -26,12 +35,12 @@ public class BahanUtama : MonoBehaviour
         if (sudahDitebang) return;
 
         tebasanSaatIni++;
-        Debug.Log("Memotong pohon... Progress: " + tebasanSaatIni + "/" + jumlahTebasanDibutuhkan);
+        Debug.Log(namaAksi + " " + gameObject.name + "... Progress: " + tebasanSaatIni + "/" + jumlahTebasanDibutuhkan);
 
-        prompt.SetActionText("Tebang (" + tebasanSaatIni + "/" + jumlahTebasanDibutuhkan + ")");
+        prompt.SetActionText(namaAksi + " (" + tebasanSaatIni + "/" + jumlahTebasanDibutuhkan + ")");
 
-        // UI progres "Mengambil 1/3" naik dari bawah layar, turun sendiri kalau pemain berhenti
-        ProgresAmbilUI.Instance.Tampilkan(tebasanSaatIni, jumlahTebasanDibutuhkan);
+        // UI progres naik dari bawah layar, turun sendiri kalau pemain berhenti
+        ProgresAmbilUI.Instance.Tampilkan(tebasanSaatIni, jumlahTebasanDibutuhkan, teksProgres);
 
         if (tebasanSaatIni >= jumlahTebasanDibutuhkan)
             SelesaikanPenebangan();
@@ -41,12 +50,11 @@ public class BahanUtama : MonoBehaviour
     {
         sudahDitebang = true;
 
-        // Tulisan berubah jadi "Berhasil diambil!" lalu panel turun
-        ProgresAmbilUI.Instance.Selesai();
+        // Tulisan berubah jadi pesan selesai lalu panel turun
+        ProgresAmbilUI.Instance.Selesai(pesanSelesai);
 
         if (prefabItemBahan != null)
         {
-           
             Vector3 posisiSpawn = prefabItemBahan.transform.position;
             GameObject itemBaru = Instantiate(prefabItemBahan, posisiSpawn, Quaternion.identity);
 
