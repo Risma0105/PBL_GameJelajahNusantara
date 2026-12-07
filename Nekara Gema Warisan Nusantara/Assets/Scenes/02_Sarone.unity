@@ -44302,6 +44302,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91e5935e1e6fb384fb41867f838a6183, type: 3}
+--- !u!1 &1231968597 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 861022416381230249, guid: 9bc53dff0c12aa94c99b5dc998f39641, type: 3}
+  m_PrefabInstance: {fileID: 1838160716}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1238572474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57016,7 +57021,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1908185474197105521, guid: 9bc53dff0c12aa94c99b5dc998f39641, type: 3}
   m_PrefabInstance: {fileID: 1838160716}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1231968597}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -57890,7 +57895,7 @@ PrefabInstance:
     - target: {fileID: 404143499707985870, guid: 6ee8f9c954bbb6c4a9f73e24f13c4cf8, type: 3}
       propertyPath: bannerMap
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1231968597}
     - target: {fileID: 826061981189963200, guid: 6ee8f9c954bbb6c4a9f73e24f13c4cf8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.869
