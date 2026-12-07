@@ -23,6 +23,16 @@ public class AudioManager : MonoBehaviour
     [Header("Pengaturan Fade")]
     public float fadeDuration = 2f;
 
+    [Header("Volume Default (pertama kali main di laptop baru)")]
+    [Range(0f, 1f)] public float defaultBGM = 0.5f;
+    [Range(0f, 1f)] public float defaultSFX = 0.8f;
+
+    [Header("Debug")]
+    public bool logPerubahanVolume = false;
+
+    private const string KEY_BGM = "BGMVolume";
+    private const string KEY_SFX = "SFXVolume";
+
     private AudioSource sfxSource;
     private AudioSource bgmSource;
     private AudioSource loopSource;
@@ -32,9 +42,9 @@ public class AudioManager : MonoBehaviour
     private string sceneSekarang;
     private Coroutine fadeCoroutine;
 
-    private float bgmVolume = 1f;
-    private float sfxVolume = 1f;
-    
+    private float bgmVolume = 0.5f;
+    private float sfxVolume = 0.8f;
+
     // Referensi Rigidbody Player untuk Footstep
     private Rigidbody2D playerRb;
 
@@ -72,6 +82,10 @@ public class AudioManager : MonoBehaviour
         bgmSource.playOnAwake = false;
         loopSource.playOnAwake = false;
 
+        // Muat volume tersimpan (per laptop). Kalau belum ada, pakai default.
+        bgmVolume = PlayerPrefs.GetFloat(KEY_BGM, defaultBGM);
+        sfxVolume = PlayerPrefs.GetFloat(KEY_SFX, defaultSFX);
+
         sfxSource.volume = sfxVolume;
         loopSource.volume = sfxVolume;
         bgmSource.volume = bgmVolume;
@@ -94,7 +108,7 @@ public class AudioManager : MonoBehaviour
         string namaSceneBaru = scene.name;
 
         // Reset pencarian player setiap pindah scene
-        playerRb = null; 
+        playerRb = null;
 
         if (sceneSekarang == namaSceneBaru)
             return;
@@ -149,13 +163,20 @@ public class AudioManager : MonoBehaviour
         else
             bgmSource.time = 0;
 
+        // Hentikan fade lama (kalau ada) supaya tidak bentrok
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+
         bgmSource.volume = 0;
         bgmSource.Play();
 
         fadeCoroutine = StartCoroutine(FadeIn());
     }
 
-    // Efek fade in BGM supaya suaranya masuk dengan halus
+    // Fade in BGM. Target dibaca dari bgmVolume terbaru.
     IEnumerator FadeIn()
     {
         float waktu = 0;
@@ -169,13 +190,9 @@ public class AudioManager : MonoBehaviour
 
         while (waktu < fadeDuration)
         {
-            waktu += Time.deltaTime;
+            waktu += Time.unscaledDeltaTime;
 
-            bgmSource.volume = Mathf.Lerp(
-                0,
-                bgmVolume,
-                waktu / fadeDuration
-            );
+            bgmSource.volume = Mathf.Lerp(0, bgmVolume, waktu / fadeDuration);
 
             yield return null;
         }
@@ -199,7 +216,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // SFX berulang (looping - contoh: suara langkah kaki)
+    // SFX berulang (contoh: suara langkah kaki)
     public void PlayLoopSFX(string nama)
     {
         SoundItem sound = daftarSFX.Find(s => s.namaSuara == nama);
@@ -210,7 +227,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        // Kalau clip yang sama sedang berputar, jangan di-restart supaya tidak patah-patah
+        // Kalau clip yang sama sedang berputar, jangan di-restart
         if (loopSource.isPlaying && loopSource.clip == sound.clipAudio)
             return;
 
@@ -228,21 +245,37 @@ public class AudioManager : MonoBehaviour
             loopSource.Stop();
     }
 
-    // Mengatur volume BGM
+    // ===== PENGATURAN VOLUME =====
+
     public void SetBGMVolume(float volume)
     {
-        bgmVolume = Mathf.Clamp01(volume);
+        if (logPerubahanVolume)
+            Debug.Log("SetBGMVolume: " + volume + "\n" + System.Environment.StackTrace);
 
-        if (bgmSource != null && fadeCoroutine == null)
+        bgmVolume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(KEY_BGM, bgmVolume);
+        PlayerPrefs.Save();
+
+        if (bgmSource == null) return;
+
+        // Kalau sedang fade-in, hentikan supaya tidak menimpa nilai dari slider
+        if (fadeCoroutine != null)
         {
-            bgmSource.volume = bgmVolume;
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
         }
+
+        bgmSource.volume = bgmVolume;
     }
 
-    // Mengatur volume seluruh SFX
     public void SetSFXVolume(float volume)
     {
+        if (logPerubahanVolume)
+            Debug.Log("SetSFXVolume: " + volume + "\n" + System.Environment.StackTrace);
+
         sfxVolume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(KEY_SFX, sfxVolume);
+        PlayerPrefs.Save();
 
         if (sfxSource != null)
             sfxSource.volume = sfxVolume;
@@ -250,6 +283,9 @@ public class AudioManager : MonoBehaviour
         if (loopSource != null)
             loopSource.volume = sfxVolume;
     }
+
+    public float GetBGMVolume() { return bgmVolume; }
+    public float GetSFXVolume() { return sfxVolume; }
 
     // Cek gerakan Player untuk suara langkah kaki otomatis
     void Update()
@@ -262,10 +298,9 @@ public class AudioManager : MonoBehaviour
             {
                 playerRb = player.GetComponent<Rigidbody2D>();
             }
-            return; // Lewati frame ini kalau player belum ketemu
+            return;
         }
 
-        // Cek kecepatan gerak player (pastikan Unity 6 menggunakan linearVelocity, atau velocity jika versi lama)
         if (playerRb.linearVelocity.sqrMagnitude > 0.05f)
         {
             PlayLoopSFX("Footstep");
