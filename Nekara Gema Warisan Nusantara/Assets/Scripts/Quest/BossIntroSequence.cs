@@ -21,7 +21,12 @@ using UnityEngine.UI;
 // Semua efek (kabut, vignette, sprite Kabut Memori, layar hitam) dibuat lewat kode,
 // jadi tidak perlu isi Image / Sprite / Particle apa pun di Inspector.
 //
-// PERUBAHAN di versi ini (shot bergantian):
+// PERUBAHAN di versi ini (zoom halus SEKALI ke Kabut):
+//  - Saat dialog pertama Kabut Memori, kamera bergerak halus (easing) dari shot lebar ke close-up Kabut,
+//    bukan cut. Itu satu-satunya gerakan kamera; shot sesudahnya cut statis seperti biasa.
+//  - Atur lewat grup 'Zoom Halus Ke Kabut (sekali)' di Inspector.
+//
+// Perubahan sebelumnya (shot bergantian):
 //  - Grup 'Shot Bergantian': saat dialog Kabut Memori, kamera langsung CUT (tanpa gerak) ke
 //    close-up pembicara. Kabut ngomong -> shot Kabut, Ujang ngomong -> shot Ujang.
 //    Baris berturut-turut dari pembicara yang sama tetap satu shot.
@@ -113,6 +118,12 @@ public class BossIntroSequence : MonoBehaviour
     public Vector2 offsetShotUjang = new Vector2(0f, 0.8f);
     [Tooltip("Orthographic Size saat shot Ujang.")]
     public float ukuranShotUjang = 2.2f;
+
+    [Header("Zoom Halus Ke Kabut (sekali)")]
+    [Tooltip("Centang = di dialog pertama Kabut, kamera bergerak halus dari shot lebar ke close-up Kabut (bukan cut). Shot sesudahnya tetap cut statis.")]
+    public bool zoomKeKabut = true;
+    [Tooltip("Lama gerakan zoom (detik). Dialog Kabut mulai bersamaan dengan zoom.")]
+    public float durasiZoomKeKabut = 1.5f;
 
     [Header("Panggung Boss")]
     [Tooltip("Dipakai kalau 'Pakai Kamera Manual' dimatikan. Pusat kamera adegan dialog.")]
@@ -249,6 +260,10 @@ public class BossIntroSequence : MonoBehaviour
     // Posisi fokus tiap pembicara di panggung (dipakai shot bergantian)
     Vector3 posUjangPanggung;
     Vector3 posKabutPanggung;
+
+    // Zoom halus ke Kabut (sekali)
+    Coroutine zoomShotCo;
+    bool zoomKabutSudahDipakai;
 
     // =====================================
     // AWAL & GOYANG KAMERA (dipasang hanya saat render, jadi script kamera tidak terganggu)
@@ -556,6 +571,8 @@ public class BossIntroSequence : MonoBehaviour
     {
         if (data == null || data.Length == 0) yield break;
 
+        zoomKabutSudahDipakai = false;
+
         int i = 0;
         while (i < data.Length)
         {
@@ -579,12 +596,54 @@ public class BossIntroSequence : MonoBehaviour
     {
         if (!pakaiShotBergantian || kamera == null) return;
 
+        // Cut langsung memotong zoom shot sebelumnya kalau masih berjalan
+        if (zoomShotCo != null)
+        {
+            StopCoroutine(zoomShotCo);
+            zoomShotCo = null;
+        }
+
         Vector3 fokus = ujangYangBicara ? posUjangPanggung : posKabutPanggung;
         Vector2 off = ujangYangBicara ? offsetShotUjang : offsetShotKabut;
         float ukuran = ujangYangBicara ? ukuranShotUjang : ukuranShotKabut;
 
-        kamera.transform.position = new Vector3(fokus.x + off.x, fokus.y + off.y, kamera.transform.position.z);
+        Vector3 posTarget = new Vector3(fokus.x + off.x, fokus.y + off.y, kamera.transform.position.z);
+
+        // Shot Kabut yang PERTAMA: bergerak halus dari shot lebar ke close-up. Sisanya cut langsung.
+        if (!ujangYangBicara && zoomKeKabut && !zoomKabutSudahDipakai && durasiZoomKeKabut > 0.01f)
+        {
+            zoomKabutSudahDipakai = true;
+            zoomShotCo = StartCoroutine(ZoomKeKabut(kamera.transform.position, kamera.orthographicSize,
+                                                    posTarget, ukuran, durasiZoomKeKabut));
+            return;
+        }
+
+        kamera.transform.position = posTarget;
         kamera.orthographicSize = ukuran;
+    }
+
+    // Gerakan kamera halus (posisi + zoom) dengan easing: pelan di awal & akhir
+    IEnumerator ZoomKeKabut(Vector3 posDari, float ukuranDari, Vector3 posKe, float ukuranKe, float durasi)
+    {
+        float t = 0f;
+        while (t < durasi)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / Mathf.Max(0.01f, durasi)));
+            if (kamera != null)
+            {
+                kamera.transform.position = Vector3.Lerp(posDari, posKe, k);
+                kamera.orthographicSize = Mathf.Lerp(ukuranDari, ukuranKe, k);
+            }
+            yield return null;
+        }
+
+        if (kamera != null)
+        {
+            kamera.transform.position = posKe;
+            kamera.orthographicSize = ukuranKe;
+        }
+        zoomShotCo = null;
     }
 
     // Jalankan langkah yang berisiko error; kalau error, tampilkan lengkap di Console dan intro tetap lanjut

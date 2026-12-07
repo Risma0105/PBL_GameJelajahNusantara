@@ -534,6 +534,8 @@ MonoBehaviour:
   ukuranShotKabut: 2.6
   offsetShotUjang: {x: 0, y: 0.8}
   ukuranShotUjang: 2.2
+  zoomKeKabut: 1
+  durasiZoomKeKabut: 1.5
   titikPanggung: {fileID: 1830589037}
   titikUjang: {fileID: 297197770}
   titikKabut: {fileID: 2038455657}
@@ -559,7 +561,7 @@ MonoBehaviour:
   sortingLayerEfek: Default
   sfxKabut: {fileID: 0}
   spriteKabutMemori: {fileID: -2009591363026339241, guid: f579e5bf88783aa4f82d047957fc425d, type: 3}
-  prefabKabutMemori: {fileID: 5686681304989422946, guid: 61e8d48b78eaf574fab674a4eba69585, type: 3}
+  prefabKabutMemori: {fileID: 0}
   skalaKabutMemori: 1
   perbaikiWarnaGelap: 1
   logDiagnostik: 1
