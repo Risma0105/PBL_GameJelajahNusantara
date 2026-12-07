@@ -21,7 +21,12 @@ using UnityEngine.UI;
 // Semua efek (kabut, vignette, sprite Kabut Memori, layar hitam) dibuat lewat kode,
 // jadi tidak perlu isi Image / Sprite / Particle apa pun di Inspector.
 //
-// PERUBAHAN di versi ini (musik):
+// PERUBAHAN di versi ini (ulang setelah kalah):
+//  - 'ulangDariKalah' (static): diisi MemoryFogQuiz saat pemain kalah. Begitu scene museum dimuat,
+//    intro boss otomatis diputar ulang dari awal (mulai dari layar hitam lalu fade masuk),
+//    dan di akhir intro langsung lanjut ke scene pertanyaan seperti biasa.
+//
+// Perubahan sebelumnya (musik):
 //  - Field 'namaBGM' + 'mulaiMusikSaatGempa': musik dimulai lewat AudioManager (DontDestroyOnLoad),
 //    dan TIDAK dihentikan saat pindah ke scene pertanyaan, jadi lagunya lanjut.
 //  - Pakai nama yang SAMA dengan BGM scene pertanyaan supaya tidak restart (lihat catatan di AudioManager).
@@ -38,8 +43,15 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(1000)]
 public class BossIntroSequence : MonoBehaviour
 {
+    // Diisi MemoryFogQuiz saat pemain kalah: begitu museum dimuat, intro boss langsung diputar ulang
+    public static bool ulangDariKalah;
+
     [Header("Scene Tujuan")]
     public string namaSceneBoss = "07_Pertanyaan";
+
+    [Header("Ulang Setelah Kalah")]
+    [Tooltip("Jeda singkat (layar masih hitam) sebelum intro otomatis jalan, supaya script museum lain selesai inisialisasi dulu")]
+    public float jedaMulaiOtomatis = 0.3f;
 
     [Header("Dialog (NPCDialog dengan 'Dikendalikan Script Lain' dicentang)")]
     public NPCDialog npcDialog;
@@ -170,6 +182,7 @@ public class BossIntroSequence : MonoBehaviour
     bool sedangJalan;
     bool dialogBerjalan;
     bool kunciBubbleAktif;
+    bool mulaiDariHitam;           // true kalau intro dimulai otomatis setelah pemain kalah di kuis boss
     float kekuatanSekarang;
     Vector3 offsetGoyang;
 
@@ -218,11 +231,29 @@ public class BossIntroSequence : MonoBehaviour
     // AWAL & GOYANG KAMERA (dipasang hanya saat render, jadi script kamera tidak terganggu)
     // =====================================
 
+    // Cegah flag nyangkut antar sesi Play kalau Domain Reload dimatikan di Project Settings
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatik()
+    {
+        ulangDariKalah = false;
+    }
+
     void Awake()
     {
         BossIntroSequence[] semua = FindObjectsByType<BossIntroSequence>(FindObjectsSortMode.None);
         if (semua.Length > 1)
             Debug.LogWarning("[BossIntro] Ada " + semua.Length + " komponen BossIntroSequence di scene. Cukup satu! Hapus yang lain di Edit mode.", this);
+    }
+
+    // Kalau pemain baru saja kalah di kuis boss, intro langsung diputar ulang otomatis
+    void Start()
+    {
+        if (!ulangDariKalah) return;
+
+        ulangDariKalah = false;
+        mulaiDariHitam = true;
+        Debug.Log("[BossIntro] Pemain kalah di kuis boss, intro boss diulang otomatis.");
+        Mulai(null);   // tidak ada badge yang perlu ditunggu
     }
 
     void OnEnable()
@@ -301,6 +332,14 @@ public class BossIntroSequence : MonoBehaviour
         Mulai(null);
     }
 
+    // Tes alur setelah kalah (mulai dari layar hitam lalu fade masuk): saat Play, klik titik tiga > "Tes Intro Setelah Kalah"
+    [ContextMenu("Tes Intro Setelah Kalah")]
+    void TesIntroSetelahKalah()
+    {
+        mulaiDariHitam = true;
+        Mulai(null);
+    }
+
     // =====================================
     // MUSIK
     // =====================================
@@ -349,12 +388,28 @@ public class BossIntroSequence : MonoBehaviour
         }
 
         Coba(SiapkanEfek, "SiapkanEfek");
+
+        // Setelah kalah: museum langsung tertutup hitam (belum sempat terlihat), lalu jeda singkat
+        // supaya script museum lain selesai inisialisasi sebelum pemain dibekukan.
+        if (mulaiDariHitam)
+        {
+            SetAlphaHitam(1f);
+            yield return new WaitForSeconds(jedaMulaiOtomatis);
+        }
+
         GameObject pemain = GameObject.FindGameObjectWithTag("Player");
 
         // 1. Pemain berhenti, HUD disembunyikan, guide, lalu tanda "?" (tanda bicara NPCDialog, lanjut otomatis)
         BekukanPemain(pemain);
         SembunyikanHUD();
         TampilkanGuide(pesanGuide);
+
+        // Setelah kalah: layar memudar masuk dari hitam, baru adegan dimulai
+        if (mulaiDariHitam)
+        {
+            yield return StartCoroutine(FadeLayar(1f, 0f, durasiFadeMasuk));
+            mulaiDariHitam = false;
+        }
 
         if (tampilkanTanya)
             yield return StartCoroutine(JalankanDialog(dialogTanya, durasiTanya));

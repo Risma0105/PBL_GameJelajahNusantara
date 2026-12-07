@@ -201,13 +201,35 @@ public class MemoryFogQuiz : MonoBehaviour
     [Header("Hasil Akhir Kuis")]
     [Tooltip("Nama scene PERSIS seperti di Build Profiles, contoh: 06_Pagelaran...")]
     public string namaSceneMenang = "";     // dituju kalau menang
-    [Tooltip("Nama scene PERSIS seperti di Build Profiles, contoh: 05_MuseumDalam")]
+    [Tooltip("Scene MUSEUM DALAM tempat BossIntroSequence berada (nama persis seperti di Build Profiles). " +
+             "Kalau kalah, scene ini dimuat dan boss intro otomatis diputar ulang, lalu lanjut ke level boss lagi.")]
     public string namaSceneKalah = "";      // dituju kalau kalah
     [Tooltip("Hanya dipakai kalau cutscene tidak diisi")]
     public float jedaSebelumPindahScene = 2f;
     [Tooltip("Matikan kalau MuseumManager.MenangKarnaval() sudah memindahkan scene sendiri")]
     public bool pindahSceneMenang = true;
-    public bool resetProgresSaatKalah = true;
+    [Tooltip("Biarkan MATI: kalau kalah, progres crafting/display dipertahankan supaya boss intro dan level boss bisa jalan lagi. " +
+             "Kalau dinyalakan, progres crafting direset dan kuis tidak akan aktif lagi setelah kalah.")]
+    public bool resetProgresSaatKalah = false;
+
+    [Header("Pilihan Ulangi (setelah kalah)")]
+    [Tooltip("Centang = setelah cutscene kalah muncul pertanyaan 'Ulangi?' dengan tombol Ya / Tidak (dibuat lewat kode, tanpa aset). Tidak dicentang = langsung ulang boss intro.")]
+    public bool tampilkanPilihanUlang = true;
+    [Tooltip("Lama teks cutscene kalah ditahan setelah selesai diketik, supaya sempat dibaca (detik)")]
+    public float durasiTahanKalah = 4f;
+    public string teksPertanyaanUlang = "Ulangi?";
+    public string teksTombolYa = "Ya";
+    public string teksTombolTidak = "Tidak";
+    [Tooltip("Lama teks kalah memudar keluar, lalu pertanyaan + tombol memudar masuk (detik)")]
+    public float durasiFadePilihan = 0.5f;
+    [Tooltip("Ukuran tiap tombol (satuan UI canvas)")]
+    public Vector2 ukuranTombolUlang = new Vector2(90f, 28f);
+    [Tooltip("X = setengah jarak antar tombol dari tengah layar, Y = posisi tombol dari tengah (negatif = ke bawah)")]
+    public Vector2 posisiTombolUlang = new Vector2(60f, -40f);
+    [Tooltip("Scene tujuan kalau pemain pilih TIDAK. Isi scene level GesoGeso (mis. 03_GesoGeso) atau scene main menu.")]
+    public string namaSceneTidakUlang = "";
+    [Tooltip("Centang = kalau pilih TIDAK, progres crafting GesoGeso direset supaya pemain mengulang level GesoGeso.")]
+    public bool resetGesoSaatTidak = true;
 
     private int jumlahBenar = 0;
     private int jumlahSalah = 0;
@@ -1007,8 +1029,25 @@ public class MemoryFogQuiz : MonoBehaviour
         }
         else
         {
-            if (resetProgresSaatKalah) ResetProgresMuseum();
-            PindahScene(namaSceneKalah);
+            // Kalah: tanya dulu "Ulangi?" di layar hitam cutscene.
+            //  - YA    : balik ke museum dalam, BossIntroSequence otomatis memutar ulang intro boss
+            //            lalu lanjut ke level boss lagi. Progres crafting/display TIDAK direset.
+            //  - TIDAK : progres GesoGeso direset, lalu ke scene 'namaSceneTidakUlang' (level GesoGeso / main menu).
+            bool ulangi = true;
+            if (tampilkanPilihanUlang && layarCutscene != null && teksCutscene != null)
+                yield return TanyaUlangi(pilihan => ulangi = pilihan);
+
+            if (ulangi)
+            {
+                if (resetProgresSaatKalah) ResetProgresMuseum();
+                BossIntroSequence.ulangDariKalah = true;
+                PindahScene(namaSceneKalah);
+            }
+            else
+            {
+                if (resetGesoSaatTidak) ResetProgresGesoGeso();
+                PindahScene(namaSceneTidakUlang);
+            }
         }
     }
 
@@ -1072,7 +1111,131 @@ public class MemoryFogQuiz : MonoBehaviour
         sedangKetik = false;
 
         // 3. Tahan sebentar sebelum pindah scene
-        yield return new WaitForSeconds(durasiTahanCutscene);
+        yield return new WaitForSeconds(menang ? durasiTahanCutscene : durasiTahanKalah);
+    }
+
+    // Layar hitam yang sama dengan cutscene: teks kalah memudar, lalu muncul "Ulangi?" + tombol Ya / Tidak.
+    // Semua dibuat lewat kode, jadi tidak perlu aset atau objek baru di scene.
+    IEnumerator TanyaUlangi(System.Action<bool> hasil)
+    {
+        // 1. Teks kalah memudar keluar
+        yield return FadeTeksCutscene(1f, 0f, durasiFadePilihan);
+
+        // 2. Ganti jadi pertanyaan (masih transparan)
+        teksCutscene.text = teksPertanyaanUlang;
+        teksCutscene.maxVisibleCharacters = 99999;
+        teksCutscene.alpha = 0f;
+
+        // 3. Wadah + tombol dibuat di bawah layar cutscene
+        GameObject wadah = new GameObject("PilihanUlangi", typeof(RectTransform), typeof(CanvasGroup));
+        wadah.transform.SetParent(layarCutscene.transform, false);
+        RectTransform rtWadah = wadah.GetComponent<RectTransform>();
+        rtWadah.anchorMin = Vector2.zero;
+        rtWadah.anchorMax = Vector2.one;
+        rtWadah.offsetMin = Vector2.zero;
+        rtWadah.offsetMax = Vector2.zero;
+        CanvasGroup grup = wadah.GetComponent<CanvasGroup>();
+        grup.alpha = 0f;
+
+        int pilihan = -1; // 1 = Ya, 0 = Tidak
+        Button tombolYa = BuatTombolUlang(wadah.transform, teksTombolYa,
+                                          new Vector2(-posisiTombolUlang.x, posisiTombolUlang.y));
+        Button tombolTidak = BuatTombolUlang(wadah.transform, teksTombolTidak,
+                                             new Vector2(posisiTombolUlang.x, posisiTombolUlang.y));
+        tombolYa.onClick.AddListener(() => pilihan = 1);
+        tombolTidak.onClick.AddListener(() => pilihan = 0);
+
+        // Pastikan kursor terlihat supaya tombol bisa diklik
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        // 4. Pertanyaan dan tombol memudar masuk
+        float waktu = 0f;
+        while (waktu < durasiFadePilihan)
+        {
+            waktu += Time.deltaTime;
+            float a = Mathf.Clamp01(waktu / Mathf.Max(0.01f, durasiFadePilihan));
+            teksCutscene.alpha = a;
+            grup.alpha = a;
+            yield return null;
+        }
+        teksCutscene.alpha = 1f;
+        grup.alpha = 1f;
+
+        // 5. Tunggu pemain memilih
+        while (pilihan < 0) yield return null;
+
+        // Cegah klik ganda
+        tombolYa.interactable = false;
+        tombolTidak.interactable = false;
+        Destroy(wadah);
+
+        hasil(pilihan == 1);
+    }
+
+    IEnumerator FadeTeksCutscene(float dari, float ke, float durasi)
+    {
+        float waktu = 0f;
+        while (waktu < durasi)
+        {
+            waktu += Time.deltaTime;
+            teksCutscene.alpha = Mathf.Lerp(dari, ke, Mathf.Clamp01(waktu / Mathf.Max(0.01f, durasi)));
+            yield return null;
+        }
+        teksCutscene.alpha = ke;
+    }
+
+    // Tombol polos (kotak putih transparan + teks) tanpa aset; hover/klik lewat ColorBlock bawaan Button
+    Button BuatTombolUlang(Transform induk, string label, Vector2 posisi)
+    {
+        GameObject go = new GameObject("Tombol_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(induk, false);
+
+        RectTransform rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0.5f);
+        rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = ukuranTombolUlang;
+        rt.anchoredPosition = posisi;
+
+        Image img = go.GetComponent<Image>();
+        img.color = Color.white;   // warna sebenarnya diatur ColorBlock di bawah
+
+        Button btn = go.GetComponent<Button>();
+        btn.targetGraphic = img;
+        ColorBlock cb = btn.colors;
+        cb.normalColor = new Color(1f, 1f, 1f, 0.12f);
+        cb.highlightedColor = new Color(1f, 1f, 1f, 0.35f);
+        cb.pressedColor = new Color(1f, 1f, 1f, 0.55f);
+        cb.selectedColor = new Color(1f, 1f, 1f, 0.12f);
+        cb.disabledColor = new Color(1f, 1f, 1f, 0.05f);
+        cb.fadeDuration = 0.1f;
+        btn.colors = cb;
+
+        GameObject lg = new GameObject("Label", typeof(RectTransform));
+        lg.transform.SetParent(go.transform, false);
+        TextMeshProUGUI t = lg.AddComponent<TextMeshProUGUI>();
+        t.font = teksCutscene.font;
+        t.text = label;
+        t.alignment = TextAlignmentOptions.Center;
+        t.color = warnaTeksKalah;
+        t.fontSize = Mathf.Max(8f, teksCutscene.fontSize * 0.8f);
+        t.raycastTarget = false;
+        RectTransform rtl = t.rectTransform;
+        rtl.anchorMin = Vector2.zero;
+        rtl.anchorMax = Vector2.one;
+        rtl.offsetMin = Vector2.zero;
+        rtl.offsetMax = Vector2.zero;
+
+        return btn;
+    }
+
+    // Pilih TIDAK: hanya progres GesoGeso yang direset (Angklung & Sarone tetap), supaya pemain mengulang level GesoGeso
+    void ResetProgresGesoGeso()
+    {
+        if (MuseumManager.Instance == null) return;
+
+        MuseumManager.Instance.sudahCraftingGesoGeso = false;
     }
 
     // Reset progress crafting supaya pemain mengulang dari awal
