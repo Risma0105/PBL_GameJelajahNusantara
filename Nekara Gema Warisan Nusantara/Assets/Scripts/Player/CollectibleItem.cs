@@ -75,6 +75,9 @@ public class CollectibleItem : MonoBehaviour
     {
         if (sudahDiambil || !bisaDiklik) return;
 
+        // Ikon klik (ProximityPrompt) cuma muncul kalau panel badge sudah ditutup
+        if (prompt != null) prompt.SetTerkunci(PanelTerbuka());
+
         bool klik = Input.GetMouseButtonDown(0);
 
         // Selama panel badge terbuka, alat musik belum bisa diambil
