@@ -3812,6 +3812,15 @@ MonoBehaviour:
   - Tana Toraja
   teksFestival: Kamu telah berhasil mengembalikan memori kebudayaan! Festival terwujud!
   durasiPesan: 3
+  kotakGuide: {fileID: 0}
+  labelTujuanBaru: {fileID: 0}
+  durasiLabel: 2.5
+  warnaSorot: {r: 1, g: 0.85, b: 0.2, a: 1}
+  durasiFadeTeks: 0.15
+  skalaDenyutBesar: 1.12
+  skalaDenyutKecil: 1.05
+  sumberSuara: {fileID: 0}
+  suaraTujuanBaru: {fileID: 0}
 --- !u!114 &265570128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15126,6 +15135,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1168215090}
+    - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1168215092}
   m_SourcePrefab: {fileID: 100100000, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
 --- !u!4 &1168215088 stripped
 Transform:
@@ -15201,6 +15213,20 @@ MonoBehaviour:
   urutanPintu: 1
   warnaTerkunci: {r: 0.4, g: 0.4, b: 0.4, a: 1}
   namaSFXTerkunci: 
+--- !u!114 &1168215092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168215089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ee77a39ae59874eb916fa4cccb5af7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPetunjuk
+  kunci: Portal_Sarone
+  offset: {x: 0, y: 0.5, z: 0}
 --- !u!1001 &1174832462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15644,6 +15670,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1201227096}
+    - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1201227098}
   m_SourcePrefab: {fileID: 100100000, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
 --- !u!4 &1201227094 stripped
 Transform:
@@ -15719,6 +15748,20 @@ MonoBehaviour:
   urutanPintu: 2
   warnaTerkunci: {r: 0.4, g: 0.4, b: 0.4, a: 1}
   namaSFXTerkunci: 
+--- !u!114 &1201227098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201227095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ee77a39ae59874eb916fa4cccb5af7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPetunjuk
+  kunci: Portal_GesoGeso
+  offset: {x: 0, y: 0.5, z: 0}
 --- !u!1001 &1206790533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20881,6 +20924,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 8381522783548069470, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     - {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+    - {fileID: 4050370855123353679, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: 0
@@ -31633,6 +31677,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7978728378659827079}
+    - targetCorrespondingSourceObject: {fileID: 6274278068962258236, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7978728378659827080}
   m_SourcePrefab: {fileID: 100100000, guid: bd4bc561d3201714bb126ee612ac0b3d, type: 3}
 --- !u!4 &7978728378659827075 stripped
 Transform:
@@ -31722,6 +31769,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BannerNamaMap
   imageBanner: {fileID: 0}
   layarHitam: {fileID: 0}
+--- !u!114 &7978728378659827080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7978728378659827076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ee77a39ae59874eb916fa4cccb5af7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPetunjuk
+  kunci: Portal_Angklung
+  offset: {x: 0, y: 0.5, z: 0}
 --- !u!1001 &8018308077227317822
 PrefabInstance:
   m_ObjectHideFlags: 0

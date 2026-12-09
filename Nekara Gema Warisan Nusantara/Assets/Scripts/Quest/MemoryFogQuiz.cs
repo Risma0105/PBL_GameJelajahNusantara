@@ -226,10 +226,9 @@ public class MemoryFogQuiz : MonoBehaviour
     public Vector2 ukuranTombolUlang = new Vector2(90f, 28f);
     [Tooltip("X = setengah jarak antar tombol dari tengah layar, Y = posisi tombol dari tengah (negatif = ke bawah)")]
     public Vector2 posisiTombolUlang = new Vector2(60f, -40f);
-    [Tooltip("Scene tujuan kalau pemain pilih TIDAK. Isi scene level GesoGeso (mis. 03_GesoGeso) atau scene main menu.")]
-    public string namaSceneTidakUlang = "";
-    [Tooltip("Centang = kalau pilih TIDAK, progres crafting GesoGeso direset supaya pemain mengulang level GesoGeso.")]
-    public bool resetGesoSaatTidak = true;
+    [Tooltip("Scene MAIN MENU tujuan kalau pemain pilih TIDAK (nama persis seperti di Build Profiles, mis. 00_Main Menu). " +
+             "Progres TIDAK direset. Saat pemain Lanjutkan dari main menu, intro boss langsung diputar.")]
+    public string namaSceneTidakUlang = "00_Main Menu";
 
     private int jumlahBenar = 0;
     private int jumlahSalah = 0;
@@ -289,6 +288,16 @@ public class MemoryFogQuiz : MonoBehaviour
 
     void Start()
     {
+        // Pemain pilih TIDAK, keluar ke main menu, lalu Lanjutkan dan mendarat langsung di scene kuis ini:
+        // arahkan ke museum dulu supaya intro boss diputar (BossIntroSequence di museum membaca penanda yang sama).
+        if (BossIntroSequence.IntroTertunda && !string.IsNullOrEmpty(namaSceneKalah))
+        {
+            Debug.Log("[Kuis] Intro boss tertunda, dialihkan ke museum dulu: " + namaSceneKalah);
+            SceneManager.LoadScene(namaSceneKalah);
+            gameObject.SetActive(false);
+            return;
+        }
+
         if (MuseumManager.Instance != null)
         {
             bool semuaSelesai = MuseumManager.Instance.sudahCraftingAngklung &&
@@ -1016,6 +1025,7 @@ public class MemoryFogQuiz : MonoBehaviour
 
         if (menang)
         {
+            BossIntroSequence.HapusIntroTertunda();
             AturKarakterDanGerakan(true, true);
             if (objekKabut != null) objekKabut.SetActive(false);
 
@@ -1032,20 +1042,23 @@ public class MemoryFogQuiz : MonoBehaviour
             // Kalah: tanya dulu "Ulangi?" di layar hitam cutscene.
             //  - YA    : balik ke museum dalam, BossIntroSequence otomatis memutar ulang intro boss
             //            lalu lanjut ke level boss lagi. Progres crafting/display TIDAK direset.
-            //  - TIDAK : progres GesoGeso direset, lalu ke scene 'namaSceneTidakUlang' (level GesoGeso / main menu).
+            //  - TIDAK : progres TIDAK direset. Intro boss ditandai "tertunda", lalu ke main menu ('namaSceneTidakUlang').
+            //            Saat pemain Lanjutkan, BossIntroSequence di museum langsung memutar intro boss.
             bool ulangi = true;
             if (tampilkanPilihanUlang && layarCutscene != null && teksCutscene != null)
                 yield return TanyaUlangi(pilihan => ulangi = pilihan);
 
             if (ulangi)
             {
+                BossIntroSequence.HapusIntroTertunda();   // intro diputar lewat ulangDariKalah, bukan penanda
                 if (resetProgresSaatKalah) ResetProgresMuseum();
                 BossIntroSequence.ulangDariKalah = true;
                 PindahScene(namaSceneKalah);
             }
             else
             {
-                if (resetGesoSaatTidak) ResetProgresGesoGeso();
+                // Progres tetap penuh. Tandai supaya intro boss langsung main saat pemain Lanjutkan.
+                BossIntroSequence.TandaiIntroTertunda();
                 PindahScene(namaSceneTidakUlang);
             }
         }
@@ -1230,12 +1243,12 @@ public class MemoryFogQuiz : MonoBehaviour
         return btn;
     }
 
-    // Pilih TIDAK: hanya progres GesoGeso yang direset (Angklung & Sarone tetap), supaya pemain mengulang level GesoGeso
-    void ResetProgresGesoGeso()
+    // Buang penanda sisa saat testing di Editor (PlayerPrefs tetap tersimpan antar sesi Play)
+    [ContextMenu("Hapus penanda intro tertunda")]
+    void MenuHapusIntroTertunda()
     {
-        if (MuseumManager.Instance == null) return;
-
-        MuseumManager.Instance.sudahCraftingGesoGeso = false;
+        BossIntroSequence.HapusIntroTertunda();
+        Debug.Log("[Kuis] Penanda intro tertunda dihapus.");
     }
 
     // Reset progress crafting supaya pemain mengulang dari awal

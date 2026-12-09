@@ -68,6 +68,10 @@ public class UIManager : MonoBehaviour
     private float sembunyikanLabelPada;
     // ===== AKHIR BARU =====
 
+    // ===== BARU: kunci tujuan untuk panah petunjuk (lihat TargetPetunjuk.cs) =====
+    // null = tidak ada yang ditunjuk (misal saat mencari bahan: biar tetap eksplorasi)
+    public string KunciTujuan { get; private set; }
+
     void Awake()
     {
         // Singleton pattern sederhana
@@ -138,6 +142,8 @@ public class UIManager : MonoBehaviour
     // Guide ditentukan dari keadaan game saat ini, jadi berganti otomatis
     string AmbilTeksTujuan()
     {
+        KunciTujuan = null;
+
         if (MuseumManager.Instance != null &&
             MuseumManager.Instance.faseAktif == MuseumManager.FaseMuseum.KarnavalRamai)
             return teksFestival;
@@ -158,13 +164,19 @@ public class UIManager : MonoBehaviour
         string alat = urutanAlat[tahap];
         string namaAlat = Rapikan(alat);
 
+        bool diDaerah = SceneManager.GetActiveScene().name == progres.sceneAlatMusik[tahap];
+
         // 4. Alat musik sudah di tangan
         if (inventory != null && inventory.PunyaItem(alat))
+        {
+            KunciTujuan = diDaerah ? "KeMuseum" : "Etalase_" + alat;
             return "Kembali ke museum, lalu kembalikan " + namaAlat + " ke etalase.";
+        }
 
         // 1. Belum berada di daerah alat musik ini
-        if (SceneManager.GetActiveScene().name != progres.sceneAlatMusik[tahap])
+        if (!diDaerah)
         {
+            KunciTujuan = "Portal_" + alat;
             string portal = tahap < portalPerLevel.Length ? portalPerLevel[tahap] : namaAlat;
             return "Keluar dari museum, lalu masuk ke portal " + portal + ".";
         }
@@ -179,6 +191,8 @@ public class UIManager : MonoBehaviour
     // alat musiknya dikenali dari pengrajin di scene ini
     string TeksTanpaProgres()
     {
+        KunciTujuan = null;
+
         if (pengrajin == null)
             pengrajin = FindFirstObjectByType<NPCCrafting>();
 
@@ -187,7 +201,10 @@ public class UIManager : MonoBehaviour
         string alat = pengrajin.namaAlatMusik;
 
         if (inventory != null && inventory.PunyaItem(alat))
+        {
+            KunciTujuan = "KeMuseum";
             return "Kembali ke museum, lalu kembalikan " + Rapikan(alat) + " ke etalase.";
+        }
 
         return TeksDiDaerah(alat);
     }
@@ -200,10 +217,16 @@ public class UIManager : MonoBehaviour
             return "Cari bahan dan pengrajin " + namaAlat + ".";
 
         if (pengrajin.HasilSiapDiambil)
+        {
+            KunciTujuan = "Pengrajin";
             return "Ambil " + namaAlat + " yang sudah jadi!";
+        }
 
         if (pengrajin.SedangMerakit)
+        {
+            KunciTujuan = "Pengrajin";
             return "Tunggu " + namaAlat + " selesai dirakit, lalu bicara dengan pengrajin.";
+        }
 
         // 2. Checklist bahan, diambil dari daftar di NPCCrafting
         bool lengkap = true;
@@ -217,12 +240,19 @@ public class UIManager : MonoBehaviour
 
         // 3. Bahan lengkap
         if (lengkap)
+        {
+            KunciTujuan = "Pengrajin";
             return "Cari pengrajin " + namaAlat + " dan dapatkan " + namaAlat + "-mu!";
+        }
 
         // Daftar bahan baru dibuka setelah ngobrol dengan Warga Lokal
         if (PerluBicaraWarga(alat))
+        {
+            KunciTujuan = "Warga";
             return "Temui Warga Lokal untuk mencari tahu bahan " + namaAlat + ".";
+        }
 
+        // Mencari bahan: sengaja tidak ditunjuk (eksplorasi)
         return daftar;
     }
 

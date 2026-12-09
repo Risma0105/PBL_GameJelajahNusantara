@@ -58,6 +58,52 @@ public class BossIntroSequence : MonoBehaviour
     // Diisi MemoryFogQuiz saat pemain kalah: begitu museum dimuat, intro boss langsung diputar ulang
     public static bool ulangDariKalah;
 
+    // Penanda "intro boss tertunda" (disimpan di PlayerPrefs, jadi tetap ada setelah game ditutup).
+    // Diisi MemoryFogQuiz saat pemain pilih TIDAK lalu keluar ke main menu. Begitu pemain Lanjutkan dan
+    // museum dimuat, intro boss langsung diputar. Penanda dihapus saat intro selesai & pindah ke kuis.
+    public const string KunciIntroTertunda = "BossIntro_Tertunda";
+
+    public static bool IntroTertunda
+    {
+        get { return PlayerPrefs.GetInt(KunciIntroTertunda, 0) == 1; }
+    }
+
+    public static void TandaiIntroTertunda()
+    {
+        PlayerPrefs.SetInt(KunciIntroTertunda, 1);
+        PlayerPrefs.Save();   // penting untuk build WebGL
+    }
+
+    public static void HapusIntroTertunda()
+    {
+        if (!PlayerPrefs.HasKey(KunciIntroTertunda)) return;
+        PlayerPrefs.DeleteKey(KunciIntroTertunda);
+        PlayerPrefs.Save();
+    }
+
+    // Penanda hanya dipercaya kalau progres memang sudah sampai tahap boss.
+    // Mencegah intro boss ikut main saat pemain memulai game BARU dengan penanda sisa.
+    static bool ProgresBossLengkap()
+    {
+        bool adaSumber = false;
+
+        if (MuseumManager.Instance != null)
+        {
+            adaSumber = true;
+            if (MuseumManager.Instance.sudahCraftingAngklung &&
+                MuseumManager.Instance.sudahCraftingGesoGeso &&
+                MuseumManager.Instance.sudahCraftingSarone) return true;
+        }
+
+        if (GameProgress.Instance != null)
+        {
+            adaSumber = true;
+            if (GameProgress.Instance.CheckpointSelesai >= 3) return true;
+        }
+
+        return !adaSumber;   // tidak ada sumber progres sama sekali: percaya penanda
+    }
+
     [Header("Scene Tujuan")]
     public string namaSceneBoss = "07_Pertanyaan";
 
@@ -283,14 +329,33 @@ public class BossIntroSequence : MonoBehaviour
             Debug.LogWarning("[BossIntro] Ada " + semua.Length + " komponen BossIntroSequence di scene. Cukup satu! Hapus yang lain di Edit mode.", this);
     }
 
-    // Kalau pemain baru saja kalah di kuis boss, intro langsung diputar ulang otomatis
+    // Intro langsung diputar otomatis kalau:
+    //  - pemain baru saja kalah di kuis boss lalu pilih YA (ulangDariKalah), atau
+    //  - pemain pilih TIDAK, keluar ke main menu, lalu Lanjutkan (penanda intro tertunda)
     void Start()
     {
-        if (!ulangDariKalah) return;
+        bool dariTertunda = false;
+
+        if (!ulangDariKalah && IntroTertunda)
+        {
+            if (ProgresBossLengkap())
+            {
+                dariTertunda = true;
+            }
+            else
+            {
+                Debug.Log("[BossIntro] Penanda intro tertunda ada, tapi progres belum sampai tahap boss. Penanda dibuang.");
+                HapusIntroTertunda();
+            }
+        }
+
+        if (!ulangDariKalah && !dariTertunda) return;
 
         ulangDariKalah = false;
         mulaiDariHitam = true;
-        Debug.Log("[BossIntro] Pemain kalah di kuis boss, intro boss diulang otomatis.");
+        Debug.Log(dariTertunda
+            ? "[BossIntro] Lanjut dari main menu setelah pilih TIDAK, intro boss diputar otomatis."
+            : "[BossIntro] Pemain kalah di kuis boss, intro boss diulang otomatis.");
         Mulai(null);   // tidak ada badge yang perlu ditunggu
     }
 
@@ -376,6 +441,14 @@ public class BossIntroSequence : MonoBehaviour
     {
         mulaiDariHitam = true;
         Mulai(null);
+    }
+
+    // Buang penanda sisa saat testing di Editor (PlayerPrefs tetap tersimpan antar sesi Play)
+    [ContextMenu("Hapus penanda intro tertunda")]
+    void MenuHapusIntroTertunda()
+    {
+        HapusIntroTertunda();
+        Debug.Log("[BossIntro] Penanda intro tertunda dihapus.");
     }
 
     // =====================================
@@ -517,6 +590,10 @@ public class BossIntroSequence : MonoBehaviour
 
         // 7. Layar menggelap, lalu pindah ke scene boss (musik JANGAN dihentikan, lanjut di scene pertanyaan)
         yield return StartCoroutine(FadeLayar(0f, 1f, durasiFadeHitam));
+
+        // Intro tuntas: penanda dibuang. (Kalau pemain keluar di tengah intro, penanda tetap ada
+        // sehingga intro diputar lagi saat Lanjutkan.)
+        HapusIntroTertunda();
 
         SceneManager.LoadScene(namaSceneBoss);
     }
