@@ -9591,6 +9591,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 17686304144202976, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -48
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142864937938447229, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: ikonE
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142864937938447229, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: ikonKlikKiri
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1727206013743204489, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_lineSpacing
+      value: -38
+      objectReference: {fileID: 0}
     - target: {fileID: 2234004827869769985, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -9763,6 +9779,8 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 8381522783548069470, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     - {fileID: 4109135068109260073, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+    - {fileID: 1019420771798654200, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+    - {fileID: 5842518427706379520, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: 0
@@ -11919,6 +11937,61 @@ Transform:
   - {fileID: 1288645356}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1279638906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1279638908}
+  - component: {fileID: 1279638907}
+  m_Layer: 0
+  m_Name: Tutorial_Gerak
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1279638907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279638906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cddf35e08d763fb45be43692f78a6113, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
+  pemicu: 0
+  tunda: 1.5
+  hints:
+  - id: gerak
+    judul: Cara Bergerak
+    isi: Tekan W A S D atau tombol panah untuk berjalan.
+    ikon: 1
+    syarat: 1
+    tampilMinimal: 7
+    tampilMaksimal: 0
+    sekaliSaja: 1
+--- !u!4 &1279638908
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279638906}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1533.4535, y: 42.701416, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1282016475 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1898066794223732667, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
@@ -12682,6 +12755,15 @@ MonoBehaviour:
   - Tana Toraja
   teksFestival: Kamu telah berhasil mengembalikan memori kebudayaan! Festival terwujud!
   durasiPesan: 3
+  kotakGuide: {fileID: 0}
+  labelTujuanBaru: {fileID: 0}
+  durasiLabel: 2.5
+  warnaSorot: {r: 1, g: 0.85, b: 0.2, a: 1}
+  durasiFadeTeks: 0.15
+  skalaDenyutBesar: 1.12
+  skalaDenyutKecil: 1.05
+  sumberSuara: {fileID: 0}
+  suaraTujuanBaru: {fileID: 0}
 --- !u!114 &1338457027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23770,3 +23852,4 @@ SceneRoots:
   - {fileID: 1830589037}
   - {fileID: 1877842150}
   - {fileID: 297197770}
+  - {fileID: 1279638908}
