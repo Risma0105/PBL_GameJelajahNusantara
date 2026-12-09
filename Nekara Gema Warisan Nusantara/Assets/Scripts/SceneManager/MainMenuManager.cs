@@ -19,7 +19,20 @@ public class MainMenuManager : MonoBehaviour
     public Sprite spriteMulai;
     public Sprite spriteResume;
 
+    [Header("Tutorial Awal (hanya jika belum ada progress)")]
+    [Tooltip("Tarik objek yang berisi komponen SpotlightTutorial (id: menu). Komponen itu harus aktif sejak awal scene dan 'Mulai Otomatis'-nya dimatikan.")]
+    public SpotlightTutorial tutorialMenu;
+    [Tooltip("Jeda setelah menu muncul sebelum tutorial mulai (detik).")]
+    public float jedaTutorial = 0.5f;
+
     private static bool sudahPernahLoadingAwal = false;
+
+    void Awake()
+    {
+        // Awake jalan sebelum semua Start, jadi tutorial dipastikan TIDAK mulai sendiri saat loading.
+        // Kita yang memanggilnya setelah panel menu tampil.
+        if (tutorialMenu != null) tutorialMenu.mulaiOtomatis = false;
+    }
 
     void Start()
     {
@@ -40,6 +53,8 @@ public class MainMenuManager : MonoBehaviour
             if (panelLoading != null) panelLoading.SetActive(false);
             if (panelMainMenu != null) panelMainMenu.SetActive(true);
             if (uiGameObj != null) uiGameObj.SetActive(true);
+
+            StartCoroutine(MulaiTutorialMenu());
         }
     }
 
@@ -60,6 +75,30 @@ public class MainMenuManager : MonoBehaviour
         if (panelLoading != null) panelLoading.SetActive(false);
         if (panelMainMenu != null) panelMainMenu.SetActive(true);
         if (uiGameObj != null) uiGameObj.SetActive(true);
+
+        // Menu sudah tampil -> baru mulai tutorial
+        StartCoroutine(MulaiTutorialMenu());
+    }
+
+    // Tutorial hanya untuk pemain yang belum punya progress
+    IEnumerator MulaiTutorialMenu()
+    {
+        if (tutorialMenu == null)
+        {
+            Debug.LogWarning("[MainMenu] Kolom 'Tutorial Menu' belum diisi, tutorial tidak jalan.");
+            yield break;
+        }
+
+        // Centang 'Abaikan Riwayat' di komponen tutorial = paksa tampil (untuk testing)
+        bool sudahAdaProgress = PlayerPrefs.GetInt("GameSudahDimulai", 0) == 1;
+        if (sudahAdaProgress && !tutorialMenu.abaikanRiwayat)
+        {
+            Debug.Log("[MainMenu] Tutorial dilewati: sudah ada progress (GameSudahDimulai = 1). Untuk testing: centang 'Abaikan Riwayat' atau Edit > Clear All PlayerPrefs.");
+            yield break;
+        }
+
+        yield return new WaitForSecondsRealtime(jedaTutorial);
+        tutorialMenu.Mulai();
     }
 
     void PerbaruiSpriteTombol()

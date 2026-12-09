@@ -12112,14 +12112,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
   pemicu: 0
-  tunda: 1.5
+  tunda: 16
   hints:
   - id: gerak
     judul: Cara Bergerak
     isi: Tekan W A S D atau tombol panah untuk berjalan.
     ikon: 1
     syarat: 1
-    tampilMinimal: 7
+    tampilMinimal: 12
     tampilMaksimal: 0
     sekaliSaja: 1
 --- !u!4 &1279638908
@@ -14450,6 +14450,109 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8295494714708641206, guid: 6d9889a8646b243479586cd1fd11fb27, type: 3}
   m_PrefabInstance: {fileID: 1520005126}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1524953908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1524953910}
+  - component: {fileID: 1524953909}
+  m_Layer: 0
+  m_Name: SpotlightTutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1524953909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524953908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed0ef314c2700224ba62d01974ea707f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpotlightTutorial
+  idTutorial: museum
+  mulaiOtomatis: 1
+  tundaMulai: 1.5
+  bekukanGame: 1
+  abaikanRiwayat: 1
+  saatSelesai:
+    m_PersistentCalls:
+      m_Calls: []
+  langkah:
+  - judul: Siap?
+    isi: Mari Mulai Petualangan!
+    sasaran: {fileID: 0}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Mini Map
+    isi: Lihat letak peta keseluruhan area.
+    sasaran: {fileID: 1623041001}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Jam
+    isi: Penanda waktu berjalan selama misi.
+    sasaran: {fileID: 1623041000}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Hitungan Hari
+    isi: Penanda batas waktu setiap map 3 hari. Selesaikan sebelum waktunya habis.
+    sasaran: {fileID: 1623040999}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Pause
+    isi: Jeda permainan kapan saja.
+    sasaran: {fileID: 1623040998}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Inventory
+    isi: Simpan dan lihat semua item yang kamu kumpulkan selama menjelajah.
+    sasaran: {fileID: 1623040997}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  teksLanjut: Klik untuk lanjut >>
+  teksMulai: Klik untuk mulai >>
+  teksLewati: Lewati
+  font: {fileID: 11400000, guid: 6b3db0e719b944e469206631f5e246f9, type: 2}
+  warnaGelap: {r: 0, g: 0, b: 0, a: 0.78}
+  warnaSorot: {r: 1, g: 0.8039216, b: 0.23529412, a: 1}
+  paddingSorot: 14
+  lebarKartu: 640
+  ukuranJudul: 40
+  ukuranIsi: 30
+  ukuranKecil: 26
+  skalaBingkai: 3
+  durasiFade: 0.3
+  urutanCanvas: 31000
+--- !u!4 &1524953910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524953908}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1128.151, y: 186.01779, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1527877045
 GameObject:
   m_ObjectHideFlags: 0
@@ -15498,6 +15601,31 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!224 &1623040997 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4391240306843164750, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1623040998 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5263053493760962625, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1623040999 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8049032098777417309, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1623041000 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5547223685165644311, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1623041001 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3661185784842375492, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1034712954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1627594318
 GameObject:
   m_ObjectHideFlags: 0
@@ -24107,3 +24235,4 @@ SceneRoots:
   - {fileID: 1877842150}
   - {fileID: 297197770}
   - {fileID: 1279638908}
+  - {fileID: 1524953910}

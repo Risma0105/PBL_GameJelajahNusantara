@@ -2319,6 +2319,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
   namaSFX: Start
+--- !u!224 &929983789 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2585884511772409733, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1330096255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &941181987
 GameObject:
   m_ObjectHideFlags: 0
@@ -3014,6 +3019,120 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &1077049516
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1077049518}
+  - component: {fileID: 1077049517}
+  m_Layer: 0
+  m_Name: SpotlightTutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1077049517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077049516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed0ef314c2700224ba62d01974ea707f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpotlightTutorial
+  idTutorial: museum
+  mulaiOtomatis: 1
+  tundaMulai: 1.5
+  bekukanGame: 1
+  abaikanRiwayat: 0
+  saatSelesai:
+    m_PersistentCalls:
+      m_Calls: []
+  langkah:
+  - judul: Siap?
+    isi: Mari Mulai Petualangan!
+    sasaran: {fileID: 0}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Lencana
+    isi: Lihat semua pencapaianmu di sini.
+    sasaran: {fileID: 1849311923}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Pengaturan
+    isi: Atur volume suara sesukamu.
+    sasaran: {fileID: 929983789}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Progress Bar
+    isi: Pantau sejauh mana kamu sudah menyelesaikan map ini.
+    sasaran: {fileID: 1861516005}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Buku Kultur
+    isi: Baca kembali informasi budaya yang telah kamu temukan.
+    sasaran: {fileID: 1105530866}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Tombol Exit
+    isi: Tombol keluar permainan.
+    sasaran: {fileID: 1513733255}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  - judul: Tombol Mulai
+    isi: Tombol memulai permainan.
+    sasaran: {fileID: 2010425667}
+    ikon: {fileID: 0}
+    teksTombol: 
+    posisiKartu: 0
+  teksLanjut: Klik untuk lanjut >>
+  teksMulai: Klik untuk mulai >>
+  teksLewati: Lewati
+  font: {fileID: 11400000, guid: 6b3db0e719b944e469206631f5e246f9, type: 2}
+  warnaGelap: {r: 0, g: 0, b: 0, a: 0.78}
+  warnaSorot: {r: 1, g: 0.8039216, b: 0.23529412, a: 1}
+  paddingSorot: 14
+  lebarKartu: 640
+  ukuranJudul: 40
+  ukuranIsi: 30
+  ukuranKecil: 26
+  skalaBingkai: 3
+  durasiFade: 0.3
+  urutanCanvas: 31000
+--- !u!4 &1077049518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077049516}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1128.151, y: 186.01779, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!224 &1105530866 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6728898102062180797, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1330096255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1106223185
 GameObject:
   m_ObjectHideFlags: 0
@@ -3737,7 +3856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6728898102062180797, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 189
+      value: 277
       objectReference: {fileID: 0}
     - target: {fileID: 6846146279248607577, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3911,10 +4030,7 @@ PrefabInstance:
     - {fileID: 6105846847553519635, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     - {fileID: 4050370855123353679, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     - {fileID: 5912959841096545572, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 1549262461}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1898066794223732667, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: -1
@@ -3929,11 +4045,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1454892007}
   m_SourcePrefab: {fileID: 100100000, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
---- !u!224 &1330096256 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5194012606529123646, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-  m_PrefabInstance: {fileID: 1330096255}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1421785255
 GameObject:
   m_ObjectHideFlags: 0
@@ -4519,164 +4630,6 @@ MonoBehaviour:
   - {fileID: 1744362220}
   - {fileID: 899028855}
   jeda: 0.3
---- !u!1 &1549262460
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1549262461}
-  - component: {fileID: 1549262465}
-  - component: {fileID: 1549262464}
-  - component: {fileID: 1549262463}
-  - component: {fileID: 1549262462}
-  m_Layer: 5
-  m_Name: Btn_Panduan
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1549262461
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549262460}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 1330096256}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 847, y: 306}
-  m_SizeDelta: {x: 1080, y: 1350}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1549262462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549262460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
-  namaSFX: Start
---- !u!114 &1549262463
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549262460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1549262464}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameSettingsManager, Assembly-CSharp
-        m_MethodName: TogglePanelSettings
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1847926211}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: PlaySFX
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Start
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1549262464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549262460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 25beae07bbf43f042bcbf33bc5d10c24, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1549262465
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549262460}
-  m_CullTransparentMesh: 1
 --- !u!1 &1557118048
 GameObject:
   m_ObjectHideFlags: 0
@@ -5597,6 +5550,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849311922}
   m_CullTransparentMesh: 1
+--- !u!224 &1861516005 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4030861820265874970, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1330096255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1993685648
 GameObject:
   m_ObjectHideFlags: 0
@@ -6079,6 +6037,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1106223185}
     - target: {fileID: 5895539939839852751, guid: 603aa4dc48a401b4b8554ad5a86318e2, type: 3}
+      propertyPath: tutorialMenu
+      value: 
+      objectReference: {fileID: 1077049517}
+    - target: {fileID: 5895539939839852751, guid: 603aa4dc48a401b4b8554ad5a86318e2, type: 3}
       propertyPath: durasiLoading
       value: 2
       objectReference: {fileID: 0}
@@ -6173,3 +6135,4 @@ SceneRoots:
   - {fileID: 878431805}
   - {fileID: 1185809326012449921}
   - {fileID: 330557799}
+  - {fileID: 1077049518}
