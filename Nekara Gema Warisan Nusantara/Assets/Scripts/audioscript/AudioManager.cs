@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 public class AudioManager : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class AudioManager : MonoBehaviour
     {
         public string namaSuara;
         public AudioClip clipAudio;
+
+        [Tooltip("Penyesuaian kerasnya klip ini (dB) untuk menyamakan kerasnya antar lagu/suara. 0 = tidak diubah, -6 = kira-kira setengah keras, -12 = kira-kira seperempat.")]
+        [Range(-30f, 6f)] public float penyesuaianDb;
     }
 
     [Header("Daftar SFX")]
@@ -27,11 +31,21 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)] public float defaultBGM = 0.5f;
     [Range(0f, 1f)] public float defaultSFX = 0.8f;
 
+    [Header("Kurva Volume")]
+    [Tooltip("Slider Unity itu linear, jadi di angka kecil suara masih terasa keras. Eksponen ini membuat slider lebih halus di volume kecil. 1 = linear (lama), 2 = disarankan, 3 = lebih curam lagi.")]
+    [Range(1f, 4f)] public float eksponenVolume = 2f;
+
     [Header("Debug")]
     public bool logPerubahanVolume = false;
 
     private const string KEY_BGM = "BGMVolume";
     private const string KEY_SFX = "SFXVolume";
+    private const float FALLBACK_BGM = 0.5f;
+    private const float FALLBACK_SFX = 0.8f;
+
+    // Dipanggil setiap volume berubah / scene berpindah, supaya slider dan
+    // AudioSource lain di scene (narasi, video) ikut mengikuti volume yang sama.
+    public static event System.Action SaatVolumeBerubah;
 
     private AudioSource sfxSource;
     private AudioSource bgmSource;
@@ -45,6 +59,29 @@ public class AudioManager : MonoBehaviour
     private float bgmVolume = 0.5f;
     private float sfxVolume = 0.8f;
 
+    // Pengali SEMENTARA untuk BGM (mis. dikecilkan saat video intro).
+    // Tidak mengubah volume pilihan pemain dan tidak disimpan. Kembali ke 1 otomatis saat pindah scene.
+    private float bgmPengali = 1f;
+    // Penyesuaian kerasnya klip yang sedang diputar (dari 'Penyesuaian Db' di daftar BGM / SFX)
+    private float gainKlipBGM = 1f;
+    private float gainLoop = 1f;
+
+    private float BGMEfektif { get { return Kurva(bgmVolume) * bgmPengali * gainKlipBGM; } }
+    private float SFXEfektif { get { return Kurva(sfxVolume); } }
+    private float LoopEfektif { get { return SFXEfektif * gainLoop; } }
+
+    // 0 dB = tidak berubah, -6 dB = kira-kira setengah amplitudo
+    private static float DbKeGain(float db)
+    {
+        return Mathf.Pow(10f, db / 20f);
+    }
+
+    // Nilai slider (0-1) diubah ke volume sebenarnya. Dengan eksponen 2: slider 0.5 -> 0.25, slider 0.2 -> 0.04.
+    private float Kurva(float v)
+    {
+        return Mathf.Pow(Mathf.Clamp01(v), Mathf.Max(1f, eksponenVolume));
+    }
+
     // Referensi Rigidbody Player untuk Footstep
     private Rigidbody2D playerRb;
 
@@ -57,6 +94,9 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
+#if UNITY_EDITOR
+            Debug.Log("[Audio] AudioManager duplikat di scene '" + SceneManager.GetActiveScene().name + "' dihancurkan (pakai yang lama).");
+#endif
             Destroy(gameObject);
             return;
         }
@@ -86,12 +126,31 @@ public class AudioManager : MonoBehaviour
         bgmVolume = PlayerPrefs.GetFloat(KEY_BGM, defaultBGM);
         sfxVolume = PlayerPrefs.GetFloat(KEY_SFX, defaultSFX);
 
-        sfxSource.volume = sfxVolume;
-        loopSource.volume = sfxVolume;
-        bgmSource.volume = bgmVolume;
+        sfxSource.volume = SFXEfektif;
+        loopSource.volume = LoopEfektif;
+        bgmSource.volume = BGMEfektif;
+
+#if UNITY_EDITOR
+        Debug.Log("[Audio] AudioManager DIBUAT di scene '" + SceneManager.GetActiveScene().name + "': BGM=" + bgmVolume.ToString("0.00") +
+                  ", SFX=" + sfxVolume.ToString("0.00") + " (tersimpan di PlayerPrefs: " + PlayerPrefs.HasKey(KEY_BGM) + ")");
+#endif
 
         SceneManager.sceneLoaded += GantiScene;
     }
+
+#if UNITY_EDITOR
+    // Dipanggil saat nilai di Inspector diubah. Saat Play mode, 'Penyesuaian Db' musik yang sedang main langsung terdengar.
+    void OnValidate()
+    {
+        if (!Application.isPlaying || bgmSource == null || string.IsNullOrEmpty(sceneSekarang)) return;
+
+        SoundItem s = daftarBGM.Find(x => x.namaSuara == sceneSekarang);
+        if (s.clipAudio == null) return;
+
+        gainKlipBGM = DbKeGain(s.penyesuaianDb);
+        if (fadeCoroutine == null) bgmSource.volume = BGMEfektif;
+    }
+#endif
 
     void OnDestroy()
     {
@@ -110,6 +169,22 @@ public class AudioManager : MonoBehaviour
         // Reset pencarian player setiap pindah scene
         playerRb = null;
 
+        // Pengecilan sementara tidak ikut ke scene berikutnya (scene yang butuh akan memanggilnya lagi di Start)
+        bgmPengali = 1f;
+
+        // Volume yang diatur pemain harus tetap sama di scene baru
+        // (juga menyimpannya lagi kalau PlayerPrefs sempat dihapus, mis. saat New Game)
+        TerapkanVolumeSekarang();
+
+        // Fade-out akhir game (SceneTimer) menurunkan volume master ke 0. Kalau tidak dikembalikan,
+        // scene tanpa pengaturan suara (mis. Credit) akan senyap. Script scene yang mau mengaturnya
+        // sendiri tetap menang karena Start() berjalan setelah ini.
+        AudioListener.volume = 1f;
+
+#if UNITY_EDITOR
+        StartCoroutine(LaporSuaraAktif(namaSceneBaru, 2f));
+#endif
+
         if (sceneSekarang == namaSceneBaru)
             return;
 
@@ -124,6 +199,8 @@ public class AudioManager : MonoBehaviour
         if (bgmSource.clip == sound.clipAudio && bgmSource.isPlaying)
         {
             sceneSekarang = namaSceneBaru;
+            gainKlipBGM = DbKeGain(sound.penyesuaianDb);
+            if (fadeCoroutine == null) bgmSource.volume = BGMEfektif;
             return;
         }
 
@@ -154,6 +231,7 @@ public class AudioManager : MonoBehaviour
         }
 
         sceneSekarang = nama;
+        gainKlipBGM = DbKeGain(sound.penyesuaianDb);
 
         bgmSource.clip = sound.clipAudio;
         bgmSource.loop = true;
@@ -183,7 +261,7 @@ public class AudioManager : MonoBehaviour
 
         if (fadeDuration <= 0)
         {
-            bgmSource.volume = bgmVolume;
+            bgmSource.volume = BGMEfektif;
             fadeCoroutine = null;
             yield break;
         }
@@ -192,12 +270,12 @@ public class AudioManager : MonoBehaviour
         {
             waktu += Time.unscaledDeltaTime;
 
-            bgmSource.volume = Mathf.Lerp(0, bgmVolume, waktu / fadeDuration);
+            bgmSource.volume = Mathf.Lerp(0, BGMEfektif, waktu / fadeDuration);
 
             yield return null;
         }
 
-        bgmSource.volume = bgmVolume;
+        bgmSource.volume = BGMEfektif;
         fadeCoroutine = null;
     }
 
@@ -208,7 +286,7 @@ public class AudioManager : MonoBehaviour
 
         if (sound.clipAudio != null)
         {
-            sfxSource.PlayOneShot(sound.clipAudio);
+            sfxSource.PlayOneShot(sound.clipAudio, DbKeGain(sound.penyesuaianDb));
         }
         else
         {
@@ -234,7 +312,8 @@ public class AudioManager : MonoBehaviour
         loopSource.Stop();
         loopSource.clip = sound.clipAudio;
         loopSource.loop = true;
-        loopSource.volume = sfxVolume;
+        gainLoop = DbKeGain(sound.penyesuaianDb);
+        loopSource.volume = LoopEfektif;
         loopSource.Play();
     }
 
@@ -256,6 +335,11 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.SetFloat(KEY_BGM, bgmVolume);
         PlayerPrefs.Save();
 
+#if UNITY_EDITOR
+        Debug.Log("[Audio] Slider BGM diubah ke " + bgmVolume.ToString("0.00") + " (scene '" + SceneManager.GetActiveScene().name + "')");
+#endif
+        if (SaatVolumeBerubah != null) SaatVolumeBerubah();
+
         if (bgmSource == null) return;
 
         // Kalau sedang fade-in, hentikan supaya tidak menimpa nilai dari slider
@@ -265,7 +349,7 @@ public class AudioManager : MonoBehaviour
             fadeCoroutine = null;
         }
 
-        bgmSource.volume = bgmVolume;
+        bgmSource.volume = BGMEfektif;
     }
 
     public void SetSFXVolume(float volume)
@@ -277,19 +361,224 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.SetFloat(KEY_SFX, sfxVolume);
         PlayerPrefs.Save();
 
+#if UNITY_EDITOR
+        Debug.Log("[Audio] Slider SFX diubah ke " + sfxVolume.ToString("0.00") + " (scene '" + SceneManager.GetActiveScene().name + "')");
+#endif
+        if (SaatVolumeBerubah != null) SaatVolumeBerubah();
+
         if (sfxSource != null)
-            sfxSource.volume = sfxVolume;
+            sfxSource.volume = SFXEfektif;
 
         if (loopSource != null)
-            loopSource.volume = sfxVolume;
+            loopSource.volume = LoopEfektif;
     }
 
     public float GetBGMVolume() { return bgmVolume; }
     public float GetSFXVolume() { return sfxVolume; }
 
+    // Kecilkan / bisukan BGM SEMENTARA tanpa menimpa volume pilihan pemain.
+    // 1 = normal (sesuai slider), 0.2 = 20% dari volume slider, 0 = hening.
+    // Pakai ini (BUKAN SetBGMVolume) untuk efek sementara seperti video intro.
+    public void SetBGMPengaliSementara(float pengali)
+    {
+        bgmPengali = Mathf.Clamp01(pengali);
+        if (bgmSource != null && fadeCoroutine == null)
+            bgmSource.volume = BGMEfektif;
+    }
+
+    public void ResetBGMPengali()
+    {
+        SetBGMPengaliSementara(1f);
+    }
+
+    // ===== AKSES VOLUME DARI MANA SAJA =====
+    // Tetap jalan walau AudioManager belum ada di scene ini (mis. di Main Menu):
+    // nilainya dibaca/disimpan lewat PlayerPrefs, lalu dipakai AudioManager saat muncul.
+
+    public static float VolumeBGMSekarang
+    {
+        get { return Instance != null ? Instance.bgmVolume : PlayerPrefs.GetFloat(KEY_BGM, FALLBACK_BGM); }
+    }
+
+    public static float VolumeSFXSekarang
+    {
+        get { return Instance != null ? Instance.sfxVolume : PlayerPrefs.GetFloat(KEY_SFX, FALLBACK_SFX); }
+    }
+
+    // Volume "sebenarnya" (sudah lewat kurva volume) untuk suara di LUAR AudioManager,
+    // mis. AudioSource milik script lain. Kalikan dengan volume aslinya.
+    public static float VolumeSFXEfektif
+    {
+        get
+        {
+            if (Instance != null) return Instance.SFXEfektif;
+            return Mathf.Pow(Mathf.Clamp01(PlayerPrefs.GetFloat(KEY_SFX, FALLBACK_SFX)), 2f);
+        }
+    }
+
+    public static float VolumeBGMEfektif
+    {
+        get
+        {
+            if (Instance != null) return Instance.Kurva(Instance.bgmVolume);
+            return Mathf.Pow(Mathf.Clamp01(PlayerPrefs.GetFloat(KEY_BGM, FALLBACK_BGM)), 2f);
+        }
+    }
+
+    public static void UbahVolumeBGM(float volume)
+    {
+        if (Instance != null)
+        {
+            Instance.SetBGMVolume(volume);
+            return;
+        }
+
+        PlayerPrefs.SetFloat(KEY_BGM, Mathf.Clamp01(volume));
+        PlayerPrefs.Save();
+        if (SaatVolumeBerubah != null) SaatVolumeBerubah();
+    }
+
+    public static void UbahVolumeSFX(float volume)
+    {
+        if (Instance != null)
+        {
+            Instance.SetSFXVolume(volume);
+            return;
+        }
+
+        PlayerPrefs.SetFloat(KEY_SFX, Mathf.Clamp01(volume));
+        PlayerPrefs.Save();
+        if (SaatVolumeBerubah != null) SaatVolumeBerubah();
+    }
+
+#if UNITY_EDITOR
+    // ---- PANEL DIAGNOSA DI LAYAR (hanya di Editor) ----
+    bool hudTampil = true;
+    float hudWaktu;
+    string hudTeks = "";
+
+    string BuatTeksHud()
+    {
+        string t = "AUDIO  (F8 sembunyikan | F9 laporkan ke Console)" +
+                   "\nScene: " + SceneManager.GetActiveScene().name +
+                   "   AudioListener.volume: " + AudioListener.volume.ToString("0.00") + (AudioListener.pause ? " PAUSE" : "");
+
+        if (bgmSource != null)
+        {
+            t += "\nBGM  slider " + bgmVolume.ToString("0.00") + "  ->  volume sumber " + bgmSource.volume.ToString("0.000") +
+                 "  | klip: " + (bgmSource.clip != null ? bgmSource.clip.name : "-") +
+                 "  | gain klip " + gainKlipBGM.ToString("0.00") + "  | pengali " + bgmPengali.ToString("0.00") +
+                 (fadeCoroutine != null ? "  | FADE-IN" : "");
+        }
+        if (sfxSource != null)
+            t += "\nSFX  slider " + sfxVolume.ToString("0.00") + "  ->  volume sumber " + sfxSource.volume.ToString("0.000");
+
+        foreach (AudioSource a in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (a == null || !a.isPlaying || a == bgmSource || a == sfxSource || a == loopSource) continue;
+            t += "\nLAIN (tidak ikut slider): " + JalurObjek(a.transform) + "  volume " + a.volume.ToString("0.00");
+        }
+        return t;
+    }
+
+    void OnGUI()
+    {
+        if (!hudTampil || string.IsNullOrEmpty(hudTeks)) return;
+
+        float skala = Mathf.Max(1f, Screen.height / 720f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(skala, skala, 1f));
+
+        GUIStyle gaya = new GUIStyle(GUI.skin.box);
+        gaya.alignment = TextAnchor.UpperLeft;
+        gaya.fontSize = 12;
+        gaya.wordWrap = false;
+        gaya.normal.textColor = Color.white;
+
+        Vector2 ukuran = gaya.CalcSize(new GUIContent(hudTeks));
+        GUI.Box(new Rect(8f, 8f, ukuran.x + 16f, ukuran.y + 12f), hudTeks, gaya);
+    }
+
+    // DIAGNOSA (hanya di Editor): daftar semua suara yang sedang main beserta volumenya.
+    // Otomatis 2 detik setelah pindah scene, atau tekan F9 kapan saja.
+    IEnumerator LaporSuaraAktif(string namaScene, float tunda)
+    {
+        if (tunda > 0f) yield return new WaitForSecondsRealtime(tunda);
+
+        string laporan = "[Audio] Suara yang sedang main di '" + namaScene + "' (AudioListener.volume=" + AudioListener.volume.ToString("0.00") +
+                         ", BGM slider=" + bgmVolume.ToString("0.00") + ", SFX slider=" + sfxVolume.ToString("0.00") + "):";
+        int jumlah = 0;
+
+        foreach (AudioSource a in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (a == null || !a.isPlaying) continue;
+            jumlah++;
+
+            string ket;
+            if (a == bgmSource) ket = "  <- BGM AudioManager";
+            else if (a == sfxSource) ket = "  <- SFX AudioManager";
+            else if (a == loopSource) ket = "  <- Loop AudioManager";
+            else ket = "  <- BUKAN dari AudioManager (tidak ikut slider)";
+
+            laporan += "\n   - " + JalurObjek(a.transform) + " | klip: " + (a.clip != null ? a.clip.name : "-") +
+                       " | volume: " + a.volume.ToString("0.00") + (a.mute ? " | MUTE" : "") + ket;
+        }
+
+        foreach (VideoPlayer vp in FindObjectsByType<VideoPlayer>(FindObjectsSortMode.None))
+        {
+            if (vp == null || !vp.isPlaying) continue;
+            jumlah++;
+            laporan += "\n   - VideoPlayer " + JalurObjek(vp.transform) + " | mode audio: " + vp.audioOutputMode;
+        }
+
+        if (jumlah == 0) laporan += "\n   (tidak ada AudioSource atau video yang sedang main)";
+        Debug.Log(laporan);
+    }
+
+    static string JalurObjek(Transform t)
+    {
+        string jalur = t.name;
+        while (t.parent != null)
+        {
+            t = t.parent;
+            jalur = t.name + "/" + jalur;
+        }
+        return jalur;
+    }
+#endif
+
+    void TerapkanVolumeSekarang()
+    {
+#if UNITY_EDITOR
+        Debug.Log("[Audio] Pindah scene ke '" + SceneManager.GetActiveScene().name + "': BGM=" + bgmVolume.ToString("0.00") + ", SFX=" + sfxVolume.ToString("0.00"));
+#endif
+
+        PlayerPrefs.SetFloat(KEY_BGM, bgmVolume);
+        PlayerPrefs.SetFloat(KEY_SFX, sfxVolume);
+        PlayerPrefs.Save();
+
+        if (sfxSource != null) sfxSource.volume = SFXEfektif;
+        if (loopSource != null) loopSource.volume = LoopEfektif;
+        if (bgmSource != null && fadeCoroutine == null) bgmSource.volume = BGMEfektif;
+
+        if (SaatVolumeBerubah != null) SaatVolumeBerubah();
+    }
+
     // Cek gerakan Player untuk suara langkah kaki otomatis
     void Update()
     {
+#if UNITY_EDITOR
+        // DIAGNOSA: tekan F9 kapan saja (mis. saat terdengar terlalu keras) untuk melihat semua suara yang sedang main
+        if (Input.GetKeyDown(KeyCode.F9))
+            StartCoroutine(LaporSuaraAktif(SceneManager.GetActiveScene().name, 0f));
+
+        // Panel diagnosa di layar Game: F8 untuk tampil / sembunyi
+        if (Input.GetKeyDown(KeyCode.F8)) hudTampil = !hudTampil;
+        if (hudTampil && Time.unscaledTime - hudWaktu > 0.25f)
+        {
+            hudWaktu = Time.unscaledTime;
+            hudTeks = BuatTeksHud();
+        }
+#endif
         // Cari referensi player jika belum ada atau hancur karena ganti scene
         if (playerRb == null)
         {

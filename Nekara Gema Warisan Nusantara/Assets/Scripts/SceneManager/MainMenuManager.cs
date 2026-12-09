@@ -139,7 +139,15 @@ public class MainMenuManager : MonoBehaviour
         else
         {
             // --- JIKA START BARU: putar video intro dulu, baru prolog ---
+            // Volume hasil atur pemain jangan ikut terhapus
+            float simpanBGM = PlayerPrefs.GetFloat("BGMVolume", -1f);
+            float simpanSFX = PlayerPrefs.GetFloat("SFXVolume", -1f);
+
             PlayerPrefs.DeleteAll();   // hapus data lama (bahan terambil, dll)
+
+            if (simpanBGM >= 0f) PlayerPrefs.SetFloat("BGMVolume", simpanBGM);
+            if (simpanSFX >= 0f) PlayerPrefs.SetFloat("SFXVolume", simpanSFX);
+
             PlayerPrefs.SetInt("GameSudahDimulai", 1);
             PlayerPrefs.SetString("SceneTerakhir", "08_Prolog");
             PlayerPrefs.Save();

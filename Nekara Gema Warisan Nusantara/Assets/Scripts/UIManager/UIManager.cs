@@ -340,7 +340,7 @@ public class UIManager : MonoBehaviour
                 sembunyikanLabelPada = Time.unscaledTime + durasiLabel;
             }
             if (sumberSuara != null && suaraTujuanBaru != null)
-                sumberSuara.PlayOneShot(suaraTujuanBaru);
+                sumberSuara.PlayOneShot(suaraTujuanBaru, AudioManager.VolumeSFXEfektif);
 
             yield return Denyut(skalaDenyutBesar, 1.2f, true);
         }

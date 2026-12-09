@@ -1754,24 +1754,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8485264047610557783, guid: fb27f5d9b5eb64245a67323a8f996126, type: 3}
   m_PrefabInstance: {fileID: 615867933}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &795639759 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2230999377312510104, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-  m_PrefabInstance: {fileID: 1330096255}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &795639764
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 795639759}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21471dc71bca24049b08e1c43d4c34ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectClickSFX
-  namaSFX: tutup
 --- !u!114 &859571992 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4824579989290751897, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
@@ -4017,7 +3999,8 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6928916595583000308, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     m_RemovedGameObjects:
     - {fileID: 796267825888067149, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
     - {fileID: 8381522783548069470, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
@@ -4035,9 +4018,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1898066794223732667, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 929983782}
-    - targetCorrespondingSourceObject: {fileID: 2230999377312510104, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 795639764}
     - targetCorrespondingSourceObject: {fileID: 1879383812586357635, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 505461284}
@@ -5410,6 +5390,10 @@ PrefabInstance:
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarAliasBGM.Array.data[0].namaBGM
       value: prolog
+      objectReference: {fileID: 0}
+    - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
+      propertyPath: daftarBGM.Array.data[8].penyesuaianDb
+      value: -8.3
       objectReference: {fileID: 0}
     - target: {fileID: 371906915505456152, guid: 86e372fb879397447a82e12d712e2418, type: 3}
       propertyPath: daftarAliasBGM.Array.data[0].namaScene

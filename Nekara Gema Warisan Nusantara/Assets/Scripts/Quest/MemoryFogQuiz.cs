@@ -226,9 +226,11 @@ public class MemoryFogQuiz : MonoBehaviour
     public Vector2 ukuranTombolUlang = new Vector2(90f, 28f);
     [Tooltip("X = setengah jarak antar tombol dari tengah layar, Y = posisi tombol dari tengah (negatif = ke bawah)")]
     public Vector2 posisiTombolUlang = new Vector2(60f, -40f);
-    [Tooltip("Scene MAIN MENU tujuan kalau pemain pilih TIDAK (nama persis seperti di Build Profiles, mis. 00_Main Menu). " +
+    [Tooltip("Scene MAIN MENU tujuan kalau pemain pilih TIDAK (nama persis seperti di Build Profiles, mis. 00_MainMenu). " +
              "Progres TIDAK direset. Saat pemain Lanjutkan dari main menu, intro boss langsung diputar.")]
-    public string namaSceneTidakUlang = "00_Main Menu";
+    public string namaSceneTidakUlang = "00_MainMenu";
+    // Dipakai kalau field di atas kosong / salah diisi scene museum (nilai lama di Inspector tidak ikut berubah)
+    const string sceneMainMenuCadangan = "00_MainMenu";
 
     private int jumlahBenar = 0;
     private int jumlahSalah = 0;
@@ -893,7 +895,8 @@ public class MemoryFogQuiz : MonoBehaviour
         if (sumberSuara == null || suaraAlatMusik == null) return;
         if (i < 0 || i >= suaraAlatMusik.Length || suaraAlatMusik[i] == null) return;
 
-        sumberSuara.PlayOneShot(suaraAlatMusik[i], volumeSuaraAlatMusik);
+        // Ikut slider 'Sound Effects' terakhir yang diatur pemain (scene ini tidak punya slider sendiri)
+        sumberSuara.PlayOneShot(suaraAlatMusik[i], volumeSuaraAlatMusik * AudioManager.VolumeSFXEfektif);
     }
 
     IEnumerator MainkanSuaraDenganJeda(int level)
@@ -1058,8 +1061,29 @@ public class MemoryFogQuiz : MonoBehaviour
             else
             {
                 // Progres tetap penuh. Tandai supaya intro boss langsung main saat pemain Lanjutkan.
+                // Tujuan HARUS main menu. Kalau Inspector masih berisi scene museum / kosong, pakai cadangan,
+                // kalau tidak intro boss langsung main lagi di museum (penanda sudah terpasang).
+                string tujuan = namaSceneTidakUlang;
+                if (string.IsNullOrEmpty(tujuan) || tujuan == namaSceneKalah ||
+                    tujuan.ToLower().Contains("museum"))
+                {
+                    Debug.LogWarning("[Kuis] 'Nama Scene Tidak Ulang' kosong / berisi scene museum ('" + tujuan +
+                                     "'). Mungkin tertukar dengan 'Nama Scene Kalah'. Dipakai cadangan: " + sceneMainMenuCadangan);
+                    tujuan = sceneMainMenuCadangan;
+                }
+
                 BossIntroSequence.TandaiIntroTertunda();
-                PindahScene(namaSceneTidakUlang);
+
+                if (Application.CanStreamedLevelBeLoaded(tujuan))
+                {
+                    Debug.Log("[Kuis] Pilih TIDAK, pindah ke: " + tujuan);
+                    PindahScene(tujuan);
+                }
+                else
+                {
+                    Debug.LogWarning("[Kuis] Scene '" + tujuan + "' tidak ada di Build Profiles. Pindah ke scene index 0.");
+                    SceneManager.LoadScene(0);
+                }
             }
         }
     }

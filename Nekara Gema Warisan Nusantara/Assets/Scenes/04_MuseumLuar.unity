@@ -4489,6 +4489,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 327993982}
   m_CullTransparentMesh: 1
+--- !u!1 &329617576 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4362512243570557509, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1653459680}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &329617577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1879383812586357635, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+  m_PrefabInstance: {fileID: 1653459680}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &329617578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329617576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdeb2a993dc7bbd4ca10c1780fadd8ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
+  tipe: 0
+--- !u!114 &329617579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329617577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdeb2a993dc7bbd4ca10c1780fadd8ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeSlider
+  tipe: 1
 --- !u!1001 &336282551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20916,6 +20952,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -198.5625
       objectReference: {fileID: 0}
+    - target: {fileID: 6303272832896011134, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6982117465300859155, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8492820516696802199, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       propertyPath: m_Name
       value: UI_Game 1
@@ -20942,6 +20986,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2230999377312510104, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1363148326}
+    - targetCorrespondingSourceObject: {fileID: 1879383812586357635, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 329617579}
+    - targetCorrespondingSourceObject: {fileID: 4362512243570557509, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 329617578}
     - targetCorrespondingSourceObject: {fileID: 1494016205312758086, guid: bd966eb2317606e45a271f964d0b5be0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1701168301}

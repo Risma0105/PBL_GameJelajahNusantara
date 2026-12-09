@@ -222,6 +222,15 @@ public class BossIntroSequence : MonoBehaviour
     public string sortingLayerEfek = "Default";
     public AudioSource sfxKabut;           // opsional
 
+    // SFX lokal scene ini ikut slider 'Sound Effects' terakhir yang diatur pemain
+    float volAsliGempa = -1f, volAsliKabut = -1f;
+    void MainkanSFXLokal(AudioSource s, ref float volAsli)
+    {
+        if (volAsli < 0f) volAsli = s.volume;
+        s.volume = volAsli * AudioManager.VolumeSFXEfektif;
+        s.Play();
+    }
+
     [Header("Kabut Memori (boss)")]
     [Tooltip("Sprite boss yang sama dengan di scene pertanyaan (tarik dari Project). Kosong = gumpalan buatan sementara.")]
     public Sprite spriteKabutMemori;
@@ -534,7 +543,7 @@ public class BossIntroSequence : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
 
         // 3. Gempa makin kuat, kabut menyusup, makin gelap
-        if (sfxGempa != null) sfxGempa.Play();
+        if (sfxGempa != null) MainkanSFXLokal(sfxGempa, ref volAsliGempa);
         if (mulaiMusikSaatGempa) Coba(MainkanBGM, "MainkanBGM");
 
         bool kabutMulai = false;
@@ -550,7 +559,7 @@ public class BossIntroSequence : MonoBehaviour
             if (pk > 0f && !kabutMulai)
             {
                 kabutMulai = true;
-                if (sfxKabut != null) sfxKabut.Play();
+                if (sfxKabut != null) MainkanSFXLokal(sfxKabut, ref volAsliKabut);
             }
             TerapkanSuasana(pk);
 

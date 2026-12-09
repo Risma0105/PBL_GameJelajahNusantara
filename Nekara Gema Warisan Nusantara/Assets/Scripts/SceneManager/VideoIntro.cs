@@ -27,7 +27,7 @@ public class VideoIntro : MonoBehaviour
    void Start()
 {
     if (AudioManager.Instance != null)
-        AudioManager.Instance.SetBGMVolume(0.2f);   // kecilkan saat video
+        AudioManager.Instance.SetBGMPengaliSementara(0.2f);   // kecilkan BGM saat video, TANPA menimpa volume pilihan pemain
 
     waktuMulai = Time.unscaledTime;
     Time.timeScale = 1f;
@@ -94,8 +94,9 @@ public class VideoIntro : MonoBehaviour
     sudahPindah = true;
 
     if (pemutar != null) pemutar.Stop();
-    if (AudioManager.Instance != null)
-        AudioManager.Instance.SetBGMVolume(1f);
+    // BGM sengaja TIDAK dikembalikan ke normal di sini. Selama scene berikutnya dimuat, musik
+    // masih memakai 'Penyesuaian Db' scene video, jadi mengembalikannya sekarang membuat suara
+    // melonjak sesaat. AudioManager mengembalikan pengali ke 1 sendiri saat scene baru siap.
 
     SceneManager.LoadScene(namaSceneBerikutnya);
 }
