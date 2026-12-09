@@ -282,6 +282,10 @@ public class AudioManager : MonoBehaviour
     // SFX sekali putar
     public void PlaySFX(string nama)
     {
+#if UNITY_EDITOR
+        // DIAGNOSA: tunjukkan script mana yang memutar SFX ini (klik baris di Console, lihat tumpukan di bawahnya)
+        Debug.Log("[Audio] PlaySFX '" + nama + "' di scene '" + SceneManager.GetActiveScene().name + "'\n" + System.Environment.StackTrace);
+#endif
         SoundItem sound = daftarSFX.Find(s => s.namaSuara == nama);
 
         if (sound.clipAudio != null)
@@ -453,7 +457,7 @@ public class AudioManager : MonoBehaviour
 
 #if UNITY_EDITOR
     // ---- PANEL DIAGNOSA DI LAYAR (hanya di Editor) ----
-    bool hudTampil = true;
+    bool hudTampil = false;
     float hudWaktu;
     string hudTeks = "";
 
