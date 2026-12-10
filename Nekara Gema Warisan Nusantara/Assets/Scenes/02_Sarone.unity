@@ -54266,6 +54266,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1490468001355835756, guid: cd85647de25323b4e8d67a83cb96b828, type: 3}
+      propertyPath: ukuranFont
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1490468001355835756, guid: cd85647de25323b4e8d67a83cb96b828, type: 3}
       propertyPath: tebalOutline
       value: 0
       objectReference: {fileID: 0}
@@ -57483,7 +57487,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 404143499707985870, guid: 6ee8f9c954bbb6c4a9f73e24f13c4cf8, type: 3}
       propertyPath: jedaAwal
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 404143499707985870, guid: 6ee8f9c954bbb6c4a9f73e24f13c4cf8, type: 3}
       propertyPath: bannerMap
