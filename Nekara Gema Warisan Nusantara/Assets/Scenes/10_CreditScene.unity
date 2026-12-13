@@ -317,6 +317,7 @@ MonoBehaviour:
   loop: 0
   jedaAkhir: 4
   menuScene: 00_MainMenu
+  resetProgresSetelahTamat: 1
   font: {fileID: 11400000, guid: 29675b8cc84be5041bf5006ddd121770, type: 2}
   warnaLatar: {r: 0, g: 0, b: 0, a: 1}
   warnaJudul: {r: 1, g: 0.85, b: 0.4, a: 1}
@@ -419,11 +420,40 @@ MonoBehaviour:
       Music provided
       by Redafs Music'
   - judul: Referensi Budaya
-    isi: "Ningsih, A. D. S. A., Alifiya, Putri, M. N. I., & Darussani, Q. D. (2024).
-      Perkembangan alat musik tradisional angklung. Gudang Jurnal Multidisiplin Ilmu,
-      2(5), 208\u2013217.\n\r\nBidang, A., & Lestari, W. (2021). Analisis etnografi
-      alat musik tradisional Geso'-Geso' dari Toraja. Visual Heritage: Jurnal Kreasi
-      Seni dan Budaya, 4(1), 1\u20136. \r\n"
+    isi: "Bidang, A., & Lestari, W. (2021). Analisis etnografi alat musik tradisional
+      Geso'-Geso' dari Toraja. Visual Heritage: Jurnal Kreasi Seni dan Budaya, 4(1),
+      1\u20136.\n\r\nButtu, R. A., Orindevisa, & Rombe, A. P. (2024). POMPANG: Transformasi
+      alat musik tradisional dalam masyarakat Mamasa. Cantata Deo: Jurnal Musik dan
+      Seni, 2(2), 104\u2013113. https://doi.org/10.69748/jmcd.v2i2.204\n\r\nFullerton,
+      T. (2019). Game design workshop: A playcentric approach to creating innovative
+      games (4th ed.). CRC Press.\n\r\nGunawan, H., & Esabella, S. (2018). Rancang
+      bangun aplikasi pengenalan alat musik tradisional Sumbawa berbasis Android.
+      Matrik: Jurnal Manajemen Teknik Informatika dan Rekayasa Komputer, 18(1), 73\u201385.
+      https://doi.org/10.30812/matrik.v18i1.335\n\r\nHusniah, L., Pratama, B. F.,
+      & Wibowo, H. (2018). Gamification and GDLC (Game Development Life Cycle) application
+      for designing the Sumbawa folklore game \"The Legend of Tanjung Menangis (Crying
+      Cape)\". Kinetik, 3(4), 351\u2013358. https://doi.org/10.22219/kinetik.v3i4.721\n\r\nIndrawati,
+      M., & Sari, Y. I. (2024). Memahami warisan budaya dan identitas lokal di Indonesia.
+      Jurnal Penelitian dan Pendidikan IPS, 18(1), 77\u201385.\n\r\nLana, S. B.,
+      Amahdi, I., Izzah, N. N., Nugraha, N. R. J., Bahar, S., & Alfaruq, F. A. (2025).
+      Angklung sebagai warisan budaya Sunda: Kajian fungsi, nilai, dan perkembangannya
+      di Jawa Barat. Imajinasi: Jurnal Ilmu Pengetahuan, Seni, dan Teknologi, 2(4),
+      69\u201387. https://doi.org/10.62383/imajinasi.v2i4.1018\n\r\nNingsih, A. D.
+      S. A., Alifiya, Putri, M. N. I., & Darussani, Q. D. (2024). Perkembangan alat
+      musik tradisional angklung. Gudang Jurnal Multidisiplin Ilmu, 2(5), 208\u2013217.
+      https://doi.org/10.59435/gjmi.v2i5.460\n\r\nNurtikawati, Rustiani, K. W., &
+      Hadi, A. T. (2022). Inventarisasi alat musik tradisional berbahan dasar bambu
+      di Museum Sulawesi Tenggara. Community Development Journal, 3(3), 2165\u20132172.
+      https://doi.org/10.31004/cdj.v3i3.11439\n\r\nRiduwan. (2011). Skala pengukuran
+      variabel-variabel penelitian. Alfabeta.\n\r\nSyaffurqon, B. (2020). Aplikasi
+      pengenalan alat musik tradisional Serunai berbasis Android [Skripsi, Universitas
+      Muhammadiyah Surakarta]. https://eprints.ums.ac.id/87540/\n\r\nTa'dung, Y.
+      L., Kannapadang, D., Pagiu, C., Marewa, J. B., & Pongtuluran, A. K. (2023).
+      Sosialiasi pentingya mempertahankan dan melestarikan alat musik tradisional
+      Geso-geso kepada generasi milenial di Lembang Randan Batu, Tana Toraja. ALKHIDMAH:
+      Jurnal Pengabdian dan Kemitraan Masyarakat, 1(3), 182\u2013186. https://doi.org/10.59246/alkhidmah.v1i3.463\n\r\nWiredarme,
+      W., Marzuki, M., Suhardi, S., & Suwetha, I. (2018). Implementasi pengembangan
+      wisata halal di Provinsi Nusa Tenggara Barat. Media Nusantara, 15(1), 81\u2013102.\r\n"
   - judul: Dibuat Dengan
     isi: Unity 6.3 LTS
   - judul: Terima Kasih Kepada
