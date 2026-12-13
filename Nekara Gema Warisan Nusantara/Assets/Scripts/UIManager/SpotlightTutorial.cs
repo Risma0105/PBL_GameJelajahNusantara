@@ -60,9 +60,11 @@ public class SpotlightTutorial : MonoBehaviour
     public List<LangkahSpotlight> langkah = new List<LangkahSpotlight>();
 
     [Header("Teks tombol")]
-    public string teksLanjut = "Klik untuk lanjut >>";
-    public string teksMulai = "Klik untuk mulai >>";
-    public string teksLewati = "Lewati";
+    public string teksLanjut = "Lanjut >>";
+    public string teksMulai = "Mulai!";
+    public string teksLewati = "Lewati tutorial";
+    [Tooltip("'Lewati' sengaja dibuat kecil dan pucat supaya pemain lebih tertarik menekan 'Lanjut'. 2 = baru muncul mulai langkah ke-2 (kartu pertama selalu terbaca). 1 = selalu ada.")]
+    [Min(1)] public int lewatiMulaiLangkah = 2;
 
     [Header("Tampilan")]
     [Tooltip("Font TMP untuk kartu. Kosong = otomatis memakai font guide / font UI di scene.")]
@@ -75,6 +77,8 @@ public class SpotlightTutorial : MonoBehaviour
     public float ukuranJudul = 40f;
     public float ukuranIsi = 30f;
     public float ukuranKecil = 26f;
+    [Tooltip("Ukuran tulisan 'Lewati tutorial'. Besarkan kalau terlalu kecil, tapi jangan melebihi ukuran tombol Lanjut.")]
+    public float ukuranLewati = 32f;
     [Tooltip("Ketebalan garis bingkai sorot & kartu (pengali pixel art).")]
     public float skalaBingkai = 3f;
     public float durasiFade = 0.3f;
@@ -104,7 +108,7 @@ public class SpotlightTutorial : MonoBehaviour
     bool kartuLangsung;
 
     // UI
-    RectTransform akar, glowRt, kartuRt, barisIkon;
+    RectTransform akar, glowRt, kartuRt, barisIkon, lanjutRt;
     CanvasGroup grupKonten, grupKartu;
     RectTransform dimAtas, dimBawah, dimKiri, dimKanan;
     Image glowImg, imgIkon, keycap;
@@ -276,7 +280,7 @@ public class SpotlightTutorial : MonoBehaviour
         txIsi.text = l.isi;
         txCounter.text = (i + 1) + " / " + daftar.Count;
         txLanjut.text = terakhir ? teksMulai : teksLanjut;
-        btnLewati.gameObject.SetActive(!terakhir);
+        btnLewati.gameObject.SetActive(!terakhir && (i + 1) >= lewatiMulaiLangkah);
 
         bool adaIkon = l.ikon != null;
         bool adaTombol = !adaIkon && !string.IsNullOrEmpty(l.teksTombol);
@@ -350,7 +354,8 @@ public class SpotlightTutorial : MonoBehaviour
         PosisikanKartu(l, ada, sasaranRect, dt);
 
         grupKartu.alpha = Mathf.Clamp01((Time.unscaledTime - waktuStep) / 0.2f);
-        txLanjut.alpha = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 5f);
+        // Tombol Lanjut berdenyut pelan: dialah yang harus paling menarik perhatian
+        lanjutRt.localScale = Vector3.one * (1f + 0.04f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 5f)));
     }
 
     void TerapkanDim()
@@ -489,7 +494,7 @@ public class SpotlightTutorial : MonoBehaviour
         TMP_FontAsset f = CariFont();
 
         Sprite sprKartu = BuatPanel(new Color32(250, 240, 218, 255), new Color32(58, 34, 22, 255), new Color32(196, 148, 98, 255));
-        Sprite sprTombol = BuatPanel(new Color32(150, 96, 62, 255), new Color32(58, 34, 22, 255), new Color32(214, 168, 118, 255));
+        Sprite sprUtama = BuatPanel(new Color32(255, 205, 60, 255), new Color32(58, 34, 22, 255), new Color32(255, 234, 160, 255));
         Sprite sprKeycap = BuatPanel(new Color32(58, 58, 74, 255), new Color32(20, 20, 28, 255), new Color32(160, 160, 184, 255));
         Sprite sprBingkai = BuatBingkai();
 
@@ -548,41 +553,18 @@ public class SpotlightTutorial : MonoBehaviour
         csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
         csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        // 4a. Baris atas: nomor langkah + tombol Lewati
+        // 4a. Baris atas: nomor langkah saja
         RectTransform atas = BuatRect("BarisAtas", kartuRt);
         HorizontalLayoutGroup hlg = atas.gameObject.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing = 10f;
         hlg.childControlWidth = true;
         hlg.childControlHeight = true;
-        hlg.childForceExpandWidth = false;
+        hlg.childForceExpandWidth = true;
         hlg.childForceExpandHeight = true;
         LayoutElement leAtas = atas.gameObject.AddComponent<LayoutElement>();
-        leAtas.preferredHeight = 48f;
-        leAtas.minHeight = 48f;
+        leAtas.preferredHeight = 36f;
+        leAtas.minHeight = 36f;
 
         txCounter = BuatTeks("Nomor", atas, f, ukuranKecil, tinta, TextAlignmentOptions.MidlineLeft);
-        LayoutElement leNomor = txCounter.gameObject.AddComponent<LayoutElement>();
-        leNomor.flexibleWidth = 1f;
-
-        RectTransform lewatiRt = BuatRect("Lewati", atas);
-        Image lewatiImg = lewatiRt.gameObject.AddComponent<Image>();
-        lewatiImg.sprite = sprTombol;
-        lewatiImg.type = Image.Type.Sliced;
-        lewatiImg.pixelsPerUnitMultiplier = 1f / Mathf.Max(0.1f, skalaBingkai);
-        btnLewati = lewatiRt.gameObject.AddComponent<Button>();
-        btnLewati.targetGraphic = lewatiImg;
-        btnLewati.navigation = new Navigation { mode = Navigation.Mode.None };
-        ColorBlock cb = btnLewati.colors;
-        cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
-        cb.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
-        btnLewati.colors = cb;
-        btnLewati.onClick.AddListener(() => { lewati = true; });
-        LayoutElement leLewati = lewatiRt.gameObject.AddComponent<LayoutElement>();
-        leLewati.preferredWidth = 150f;
-        leLewati.preferredHeight = 48f;
-        txLewati = BuatTeks("Teks", lewatiRt, f, ukuranKecil, Color.white, TextAlignmentOptions.Center);
-        Regang(txLewati.rectTransform);
-        txLewati.text = teksLewati;
 
         // 4b. Baris ikon / keycap
         barisIkon = BuatRect("BarisIkon", kartuRt);
@@ -611,7 +593,72 @@ public class SpotlightTutorial : MonoBehaviour
 
         txIsi = BuatTeks("Isi", kartuRt, f, ukuranIsi, tinta, TextAlignmentOptions.TopLeft);
 
-        txLanjut = BuatTeks("Lanjut", kartuRt, f, ukuranKecil, new Color32(150, 96, 62, 255), TextAlignmentOptions.TopRight);
+
+        // 4d. Baris bawah. Hierarki perhatian: 'Lanjut' besar & berwarna emas (kanan),
+        // 'Lewati' hanya teks kecil, pucat, bergaris bawah (kiri).
+        RectTransform bawah = BuatRect("BarisBawah", kartuRt);
+        HorizontalLayoutGroup hb = bawah.gameObject.AddComponent<HorizontalLayoutGroup>();
+        hb.spacing = 16f;
+        hb.childAlignment = TextAnchor.MiddleCenter;
+        hb.childControlWidth = true;
+        hb.childControlHeight = true;
+        hb.childForceExpandWidth = false;
+        hb.childForceExpandHeight = false;
+        LayoutElement leBawah = bawah.gameObject.AddComponent<LayoutElement>();
+        leBawah.preferredHeight = 76f;
+        leBawah.minHeight = 76f;
+
+        // Lewati: teks + tombol di objek yang sama
+        txLewati = BuatTeks("Lewati", bawah, f, ukuranLewati, new Color32(120, 92, 70, 255), TextAlignmentOptions.MidlineLeft);
+        txLewati.textWrappingMode = TextWrappingModes.NoWrap;
+        txLewati.fontStyle = FontStyles.Underline;
+        txLewati.text = teksLewati;
+        txLewati.raycastTarget = true;
+        txLewati.raycastPadding = new Vector4(-14f, -12f, -14f, -12f);   // area klik lebih lega dari tulisannya
+        btnLewati = txLewati.gameObject.AddComponent<Button>();
+        btnLewati.targetGraphic = txLewati;
+        btnLewati.navigation = new Navigation { mode = Navigation.Mode.None };
+        ColorBlock cbl = btnLewati.colors;
+        cbl.normalColor = new Color(1f, 1f, 1f, 0.7f);
+        cbl.highlightedColor = Color.white;
+        cbl.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
+        cbl.fadeDuration = 0.08f;
+        btnLewati.colors = cbl;
+        btnLewati.onClick.AddListener(() => { lewati = true; });
+
+        // Pengisi supaya 'Lanjut' selalu menempel di kanan
+        RectTransform pengisi = BuatRect("Pengisi", bawah);
+        LayoutElement lePengisi = pengisi.gameObject.AddComponent<LayoutElement>();
+        lePengisi.flexibleWidth = 1f;
+
+        // Lanjut: tombol utama
+        lanjutRt = BuatRect("Lanjut", bawah);
+        Image lanjutImg = lanjutRt.gameObject.AddComponent<Image>();
+        lanjutImg.sprite = sprUtama;
+        lanjutImg.type = Image.Type.Sliced;
+        lanjutImg.pixelsPerUnitMultiplier = 1f / Mathf.Max(0.1f, skalaBingkai);
+        Button btnLanjut = lanjutRt.gameObject.AddComponent<Button>();
+        btnLanjut.targetGraphic = lanjutImg;
+        btnLanjut.navigation = new Navigation { mode = Navigation.Mode.None };
+        ColorBlock cbu = btnLanjut.colors;
+        cbu.highlightedColor = new Color(1.1f, 1.1f, 1.1f, 1f);
+        cbu.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
+        btnLanjut.colors = cbu;
+        btnLanjut.onClick.AddListener(SaatKlikLayar);
+
+        HorizontalLayoutGroup hl = lanjutRt.gameObject.AddComponent<HorizontalLayoutGroup>();
+        hl.padding = new RectOffset(30, 30, 12, 12);
+        hl.childAlignment = TextAnchor.MiddleCenter;
+        hl.childControlWidth = true;
+        hl.childControlHeight = true;
+        hl.childForceExpandWidth = false;
+        hl.childForceExpandHeight = false;
+        LayoutElement leLanjut = lanjutRt.gameObject.AddComponent<LayoutElement>();
+        leLanjut.minHeight = 64f;
+
+        txLanjut = BuatTeks("Teks", lanjutRt, f, ukuranIsi, tinta, TextAlignmentOptions.Center);
+        txLanjut.textWrappingMode = TextWrappingModes.NoWrap;
+        txLanjut.fontStyle = FontStyles.Bold;
     }
 
     TMP_FontAsset CariFont()
@@ -747,6 +794,22 @@ public class SpotlightTutorial : MonoBehaviour
     {
         ResetRiwayat(idTutorial);
         Debug.Log("[Spotlight] Riwayat '" + idTutorial + "' dihapus, tutorial akan muncul lagi.");
+    }
+
+    // Komponen lama menyimpan teks tombol lama di Inspector. Menu ini menerapkan teks tombol yang baru.
+    [ContextMenu("Terapkan teks tombol baru (Lanjut / Mulai / Lewati)")]
+    void MenuTeksTombolBaru()
+    {
+#if UNITY_EDITOR
+        Undo.RecordObject(this, "Teks tombol tutorial");
+#endif
+        teksLanjut = "Lanjut >>";
+        teksMulai = "Mulai!";
+        teksLewati = "Lewati tutorial";
+        lewatiMulaiLangkah = 2;
+#if UNITY_EDITOR
+        EditorUtility.SetDirty(this);
+#endif
     }
 
     // Mengisi daftar dengan teks siap pakai. Setelah itu tinggal tarik objek UI ke kolom 'Sasaran'.
