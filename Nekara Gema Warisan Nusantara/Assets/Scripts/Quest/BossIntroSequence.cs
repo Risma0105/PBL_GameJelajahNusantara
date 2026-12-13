@@ -176,6 +176,12 @@ public class BossIntroSequence : MonoBehaviour
     public Transform titikPanggung;
     [Tooltip("Posisi Ujang di adegan boss. Tarik objek TitikUjang ke sini. Kosong = dihitung dari 'Posisi Ujang Di Layar'.")]
     public Transform titikUjang;
+    [Tooltip("Centang = saat adegan boss dibuat TIRUAN sprite Ujang tepat di Titik Ujang, dan Ujang asli disembunyikan. Paling aman: tiruan tidak bisa ditarik script gerak / kamera / fisika mana pun.")]
+    public bool pakaiTiruanUjang = true;
+    [Tooltip("Tambahan urutan render tiruan Ujang (0 = sama seperti sprite aslinya). Naikkan kalau Ujang tertutup efek gelap.")]
+    public int tambahUrutanTiruan = 0;
+    [Tooltip("Opsional: objek tampilan Ujang yang BUKAN anak Player (mis. Visual_Display). Ikut dipindah ke titik panggung bersama Player. Isi kalau sprite Ujang tidak ikut pindah.")]
+    public Transform[] ikutPemain;
     [Tooltip("Posisi Kabut Memori (isi dengan objek TitikKabut, tempat tanda bicara Kabut). Kosong = dihitung dari 'Posisi Kabut Di Layar'.")]
     public Transform titikKabut;
     [Tooltip("Dipakai kalau 'Titik Ujang' kosong. X = bagian dari lebar layar, Y = bagian dari tinggi layar (negatif = ke bawah).")]
@@ -316,6 +322,20 @@ public class BossIntroSequence : MonoBehaviour
     Vector3 posUjangPanggung;
     Vector3 posKabutPanggung;
 
+    // Ujang (pemain) dikunci di titik panggung selama adegan boss, supaya script lain
+    // (gerak, batas area, follow, dll) tidak bisa menariknya kembali ke posisi terakhirnya.
+    Transform pemainPanggung;
+    Rigidbody2D pemainRbPanggung;
+    bool kunciPemainAktif;
+    bool kunciPemainDilaporkan;
+    Vector3[] ikutOffset;
+    readonly List<Transform> semuaPemain = new List<Transform>();
+    readonly List<Rigidbody2D> semuaPemainRb = new List<Rigidbody2D>();
+    GameObject tiruanUjang;
+    readonly List<SpriteRenderer> tiruanSr = new List<SpriteRenderer>();
+    readonly List<SpriteRenderer> sumberSr = new List<SpriteRenderer>();
+    readonly List<SpriteRenderer> srDisembunyikan = new List<SpriteRenderer>();
+
     // Zoom halus ke Kabut (sekali)
     Coroutine zoomShotCo;
     bool zoomKabutSudahDipakai;
@@ -376,6 +396,8 @@ public class BossIntroSequence : MonoBehaviour
 
     void OnDisable()
     {
+        BersihkanTiruanUjang();
+
         RenderPipelineManager.beginCameraRendering -= SebelumRender;
         RenderPipelineManager.endCameraRendering -= SesudahRender;
 
@@ -424,6 +446,48 @@ public class BossIntroSequence : MonoBehaviour
     {
         if (kunciBubbleAktif && bubbleKabut != null)
             bubbleKabut.anchoredPosition = posisiBubbleKabut;
+
+        // Jaga Ujang tetap di titik panggung (kalau ada script lain yang menggesernya, kembalikan)
+        if (kunciPemainAktif && pemainPanggung != null &&
+            (pemainPanggung.position - posUjangPanggung).sqrMagnitude > 0.0001f)
+        {
+            if (!kunciPemainDilaporkan)
+            {
+                kunciPemainDilaporkan = true;
+                Debug.LogWarning("[BossIntro] Ada script lain yang menggeser Ujang saat adegan boss (posisi " + pemainPanggung.position +
+                                 ", seharusnya " + posUjangPanggung + "). Dikembalikan otomatis tiap frame.");
+            }
+            for (int i = 0; i < semuaPemain.Count; i++)
+            {
+                if (semuaPemain[i] == null) continue;
+                semuaPemain[i].position = posUjangPanggung;
+                if (semuaPemainRb[i] != null) semuaPemainRb[i].position = posUjangPanggung;
+            }
+            if (semuaPemain.Count == 0)
+            {
+                pemainPanggung.position = posUjangPanggung;
+                if (pemainRbPanggung != null) pemainRbPanggung.position = posUjangPanggung;
+            }
+        }
+
+        // Tiruan Ujang: posisi dikunci, sprite mengikuti animasi Ujang asli
+        if (tiruanUjang != null)
+        {
+            tiruanUjang.transform.position = posUjangPanggung;
+            for (int i = 0; i < tiruanSr.Count; i++)
+            {
+                if (tiruanSr[i] == null || sumberSr[i] == null) continue;
+                tiruanSr[i].sprite = sumberSr[i].sprite;
+                tiruanSr[i].flipX = sumberSr[i].flipX;
+                tiruanSr[i].flipY = sumberSr[i].flipY;
+                tiruanSr[i].color = sumberSr[i].color;
+            }
+        }
+        if (kunciPemainAktif && ikutPemain != null && ikutOffset != null)
+        {
+            for (int i = 0; i < ikutPemain.Length && i < ikutOffset.Length; i++)
+                if (ikutPemain[i] != null) ikutPemain[i].position = posUjangPanggung + ikutOffset[i];
+        }
 
         TerapkanWarnaKabutMemori();
     }
@@ -518,6 +582,9 @@ public class BossIntroSequence : MonoBehaviour
         }
 
         GameObject pemain = GameObject.FindGameObjectWithTag("Player");
+        if (pemain == null) pemain = GameObject.Find("Player");
+        if (pemain == null)
+            Debug.LogWarning("[BossIntro] Objek Player tidak ditemukan (tag 'Player' / nama 'Player'). Ujang tidak bisa dipindah ke panggung.");
 
         // 1. Pemain berhenti, HUD disembunyikan, guide, lalu tanda "?" (tanda bicara NPCDialog, lanjut otomatis)
         BekukanPemain(pemain);
@@ -675,6 +742,105 @@ public class BossIntroSequence : MonoBehaviour
 
             i = j;
         }
+    }
+
+    // Buat tiruan sprite Ujang di titik panggung, lalu sembunyikan Ujang asli.
+    // Dipakai karena posisi Ujang asli bisa ditarik lagi oleh script gerak / kamera / fisika.
+    void BuatTiruanUjang(GameObject pemain, Vector3 posPanggung)
+    {
+        BersihkanTiruanUjang();
+
+        SpriteRenderer[] asli = pemain.GetComponentsInChildren<SpriteRenderer>(false);
+        int dipakai = 0;
+        foreach (SpriteRenderer sr in asli) if (sr != null && sr.enabled && sr.sprite != null) dipakai++;
+        if (dipakai == 0)
+        {
+            Debug.LogWarning("[BossIntro] Tiruan Ujang tidak dibuat: tidak ada SpriteRenderer aktif di dalam '" + pemain.name + "'.");
+            return;
+        }
+
+        tiruanUjang = new GameObject("UjangPanggung (tiruan BossIntro)");
+        tiruanUjang.transform.position = posPanggung;
+        Vector3 akar = pemain.transform.position;
+
+        foreach (SpriteRenderer sr in asli)
+        {
+            if (sr == null || !sr.enabled || sr.sprite == null) continue;
+
+            GameObject g = new GameObject(sr.gameObject.name);
+            g.transform.SetParent(tiruanUjang.transform, false);
+            g.transform.localPosition = sr.transform.position - akar;
+            g.transform.rotation = sr.transform.rotation;
+            g.transform.localScale = sr.transform.lossyScale;
+
+            SpriteRenderer t = g.AddComponent<SpriteRenderer>();
+            t.sprite = sr.sprite;
+            t.color = sr.color;
+            t.flipX = sr.flipX;
+            t.flipY = sr.flipY;
+            t.sharedMaterial = sr.sharedMaterial;
+            t.sortingLayerID = sr.sortingLayerID;
+            t.sortingOrder = sr.sortingOrder + tambahUrutanTiruan;
+            t.maskInteraction = sr.maskInteraction;
+
+            tiruanSr.Add(t);
+            sumberSr.Add(sr);
+
+            sr.enabled = false; // Ujang asli disembunyikan supaya tidak ada dua Ujang
+            srDisembunyikan.Add(sr);
+        }
+
+        Debug.Log("[BossIntro] Tiruan Ujang dibuat di " + posPanggung + " (" + tiruanSr.Count + " sprite). Ujang asli disembunyikan.");
+    }
+
+    void BersihkanTiruanUjang()
+    {
+        foreach (SpriteRenderer sr in srDisembunyikan)
+            if (sr != null) sr.enabled = true;
+        srDisembunyikan.Clear();
+        tiruanSr.Clear();
+        sumberSr.Clear();
+        if (tiruanUjang != null) Destroy(tiruanUjang);
+        tiruanUjang = null;
+    }
+
+    // Laporan diagnosa: di mana sprite Ujang sebenarnya berada (lihat di Console)
+    IEnumerator LaporPemainNanti(GameObject pemain)
+    {
+        yield return null;
+        yield return null;
+        yield return new WaitForSecondsRealtime(1f);
+        if (pemain != null) LaporPemain(pemain, "1 detik kemudian");
+    }
+
+    void LaporPemain(GameObject pemain, string kapan)
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        sb.AppendLine("[BossIntro] DIAGNOSA Ujang (" + kapan + "). Titik panggung Ujang = " + posUjangPanggung);
+
+        GameObject[] semua = GameObject.FindGameObjectsWithTag("Player");
+        sb.AppendLine("Objek ber-tag Player: " + semua.Length);
+        foreach (GameObject g in semua)
+            sb.AppendLine("  - " + g.name + " pos=" + g.transform.position + " aktif=" + g.activeInHierarchy +
+                          (g == pemain ? "  <== dipakai script" : ""));
+
+        SpriteRenderer[] srs = pemain.GetComponentsInChildren<SpriteRenderer>(true);
+        sb.AppendLine("SpriteRenderer di dalam Player: " + srs.Length);
+        foreach (SpriteRenderer sr in srs)
+            sb.AppendLine("  - " + sr.name + " pusat=" + sr.bounds.center + " aktif=" + sr.enabled + "/" + sr.gameObject.activeInHierarchy +
+                          " alpha=" + sr.color.a.ToString("0.00") + " layer=" + sr.sortingLayerName + "/" + sr.sortingOrder);
+
+        // Objek lain di scene yang namanya mirip tampilan pemain (mis. Visual_Display)
+        foreach (SpriteRenderer sr in UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (sr.transform.IsChildOf(pemain.transform)) continue;
+            string n = sr.transform.root.name.ToLowerInvariant();
+            if (n.Contains("visual") || n.Contains("ujang") || n.Contains("player") || n.Contains("pemain"))
+                sb.AppendLine("  [di luar Player] " + sr.transform.root.name + "/" + sr.name + " pusat=" + sr.bounds.center +
+                              " aktif=" + sr.enabled + "/" + sr.gameObject.activeInHierarchy +
+                              " layer=" + sr.sortingLayerName + "/" + sr.sortingOrder);
+        }
+        Debug.Log(sb.ToString());
     }
 
     // Cut langsung ke shot pembicara, tanpa gerakan kamera
@@ -890,18 +1056,65 @@ public class BossIntroSequence : MonoBehaviour
         posUjangPanggung = posUjang;
         posKabutPanggung = posKabutMemori;
 
-        // Pemain pindah ke posisi panggung
+        // Pemain pindah ke posisi panggung.
+        // SEMUA objek ber-tag Player ikut dipindah, supaya kalau ada lebih dari satu
+        // (mis. pemain bawaan scene + pemain yang terbawa DontDestroyOnLoad) tidak ada yang tertinggal.
         if (pemain != null)
         {
-            Rigidbody2D rb = pemain.GetComponent<Rigidbody2D>();
-            pemain.transform.position = posUjang;
-            if (rb != null)
+            Vector3 posSebelum = pemain.transform.position;
+
+            semuaPemain.Clear();
+            semuaPemainRb.Clear();
+            foreach (GameObject g in GameObject.FindGameObjectsWithTag("Player"))
             {
-                rb.position = posUjang;
-                rb.linearVelocity = Vector2.zero;
-                rb.simulated = false; // jangan terdorong collider selama adegan
+                if (g == null) continue;
+                Rigidbody2D rbx = g.GetComponent<Rigidbody2D>();
+                g.transform.position = posUjang;
+                if (rbx != null)
+                {
+                    rbx.position = posUjang;
+                    rbx.linearVelocity = Vector2.zero;
+                    rbx.simulated = false; // jangan terdorong collider selama adegan
+                }
+                semuaPemain.Add(g.transform);
+                semuaPemainRb.Add(rbx);
+            }
+            if (!semuaPemain.Contains(pemain.transform))
+            {
+                pemain.transform.position = posUjang;
+                semuaPemain.Add(pemain.transform);
+                semuaPemainRb.Add(pemain.GetComponent<Rigidbody2D>());
             }
             Physics2D.SyncTransforms();
+
+            // Kunci di titik panggung (dijaga tiap frame di LateUpdate)
+            pemainPanggung = pemain.transform;
+            pemainRbPanggung = pemain.GetComponent<Rigidbody2D>();
+            kunciPemainAktif = true;
+            kunciPemainDilaporkan = false;
+
+            // Tiruan Ujang: kebal dari script gerak, kamera, fisika, dan parenting apa pun
+            if (pakaiTiruanUjang) BuatTiruanUjang(pemain, posUjang);
+
+            // Objek tampilan yang bukan anak Player ikut dipindah dengan jarak yang sama terhadap Player
+            if (ikutPemain != null)
+            {
+                ikutOffset = new Vector3[ikutPemain.Length];
+                for (int i = 0; i < ikutPemain.Length; i++)
+                {
+                    if (ikutPemain[i] == null) continue;
+                    ikutOffset[i] = ikutPemain[i].position - posSebelum;
+                    ikutPemain[i].position = posUjang + ikutOffset[i];
+                }
+            }
+
+            Debug.Log("[BossIntro] Ujang ('" + pemain.name + "') dipindah ke panggung: " + posSebelum + " -> " + posUjang + ".");
+            LaporPemain(pemain, "sesudah pindah");
+            StartCoroutine(LaporPemainNanti(pemain));
+        }
+        else
+        {
+            Debug.LogWarning("[BossIntro] Ujang tidak dipindah ke panggung karena objek Player tidak ditemukan.");
         }
 
         // Kamera: lepas dari script follow, pindah ke tengah panggung
