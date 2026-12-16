@@ -300,21 +300,15 @@ public class NPCCrafting : MonoBehaviour
         craftingSelesaiMenungguDialog = false;
 
         // NPC "menyerahkan" alat: sprite yang dibawa & kilaunya hilang,
-        // lalu alat musik yang bisa diklik muncul lewat SpawnAlatMusik()
+        // lalu alat musik yang bisa diambil muncul lewat SpawnAlatMusik().
+        // Panel badge baru dimunculkan setelah alat musik diambil di KonfirmasiAlatDiambil().
         HentikanKilau();
         if (spriteAlatDibawa != null)
             spriteAlatDibawa.gameObject.SetActive(false);
 
         SpawnAlatMusik();
 
-        // Tampilkan panel badge setelah NPC memberi alat musik
-        if (panelBadgeUnlock != null)
-        {
-            panelBadgeTerbuka = true;
-            panelBadgeUnlock.SetActive(true);
-        }
-
-        string pesanSelesaiCrafting = "Crafting selesai! " + namaAlatMusik + " muncul. Tutup panel badge untuk mengambil alat musik.";
+        string pesanSelesaiCrafting = "Crafting selesai! " + namaAlatMusik + " muncul. Silakan ambil alat musik terlebih dahulu.";
         Debug.Log(pesanSelesaiCrafting);
 
         if (UIManager.Instance != null)
@@ -781,7 +775,7 @@ public class NPCCrafting : MonoBehaviour
 
         panelBadgeTerbuka = false;
 
-        string pesanTutupBadge = "Panel badge ditutup. Silakan ambil alat musik!";
+        string pesanTutupBadge = "Badge " + namaAlatMusik + " ditutup.";
         Debug.Log(pesanTutupBadge);
 
         if (UIManager.Instance != null)
@@ -829,7 +823,14 @@ public class NPCCrafting : MonoBehaviour
 
         TerapkanPromptSetelahSelesai();
 
-        string pesanAmbil = "Alat musik " + namaAlatMusik + " berhasil diambil! Checkpoint selesai.";
+        // Munculkan panel badge setelah alat musik berhasil diambil
+        if (panelBadgeUnlock != null)
+        {
+            panelBadgeTerbuka = true;
+            panelBadgeUnlock.SetActive(true);
+        }
+
+        string pesanAmbil = "Alat musik " + namaAlatMusik + " berhasil diambil! Badge terbuka.";
         Debug.Log(pesanAmbil);
 
         if (UIManager.Instance != null)
