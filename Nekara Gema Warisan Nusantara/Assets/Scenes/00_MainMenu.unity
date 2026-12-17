@@ -3084,6 +3084,7 @@ MonoBehaviour:
   teksLanjut: Klik untuk lanjut >>
   teksMulai: Klik untuk mulai >>
   teksLewati: Lewati
+  lewatiMulaiLangkah: 2
   font: {fileID: 11400000, guid: 6b3db0e719b944e469206631f5e246f9, type: 2}
   warnaGelap: {r: 0, g: 0, b: 0, a: 0.78}
   warnaSorot: {r: 1, g: 0.8039216, b: 0.23529412, a: 1}
@@ -3092,6 +3093,7 @@ MonoBehaviour:
   ukuranJudul: 40
   ukuranIsi: 30
   ukuranKecil: 26
+  ukuranLewati: 32
   skalaBingkai: 3
   durasiFade: 0.3
   urutanCanvas: 31000
@@ -3475,7 +3477,7 @@ MonoBehaviour:
   - namaAlat: GesoGeso
     badgeObjek: {fileID: 1557118048}
     iconImage: {fileID: 1557118050}
-  warnaTerkunci: {r: 0.65882355, g: 0.65882355, b: 0.65882355, a: 0.7}
+  warnaTerkunci: {r: 0.3584906, g: 0.3584906, b: 0.3584906, a: 0.9529412}
   warnaTerbuka: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1245076109
 GameObject:
