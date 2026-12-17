@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using TMPro;
 
@@ -23,7 +24,11 @@ public class NPCDialog : MonoBehaviour
     public bool dikendalikanScriptLain = false;
 
     [Header("Ukuran Bubble Dinamis")]
-    public Vector2 padding = new Vector2(24f, 20f); // ruang kosong kiri-kanan & atas-bawah
+    public Vector2 padding = new Vector2(0f, 20f); // HANYA y (atas-bawah) yang dipakai. x diabaikan, lihat paddingKiriKanan
+    [Tooltip("Total ruang kosong kiri+kanan (dibagi rata). Makin kecil = makin mepet. 0 = teks menempel ke tepi.")]
+    public float paddingKiriKanan = 30f;
+    [Tooltip("Kelonggaran kecil di lebar teks supaya baris tidak terpotong karena pembulatan. Naikkan kalau ada kata turun.")]
+    public float slackLebar = 2f;
     public float lebarMin = 40f;
     public float lebarMaks = 300f;
     public float tinggiMin = 20f;
@@ -196,6 +201,8 @@ public class NPCDialog : MonoBehaviour
 
         if (bubble == null || teks == null) return;
 
+        CekKomponenPengganggu(bubble, teks);
+
         bubble.SetActive(true);
         teksAktif = teks;
         rtBubbleAktif = bubble.GetComponent<RectTransform>();
@@ -208,7 +215,8 @@ public class NPCDialog : MonoBehaviour
         RectTransform rtTeks = teks.rectTransform;
 
         // 1. Isi teks penuh, tapi sembunyikan dulu
-        teks.text = isi;
+        teks.richText = true; // dibutuhkan untuk tag <nobr>
+        teks.text = LindungiKata(isi);
         teks.maxVisibleCharacters = 0;
 
         // 2. Ukur teks (sementara pakai titik-anchor supaya sizeDelta = ukuran asli)
@@ -300,30 +308,39 @@ public class NPCDialog : MonoBehaviour
         RectTransform rt = teks.rectTransform;
 
         teks.enableAutoSizing = false; // font dialog tidak ikut membesar otomatis
+        Vector4 m = teks.margin;
+        teks.margin = new Vector4(0f, m.y, 0f, m.w); // margin kiri-kanan bawaan TMP dimatikan
         teks.textWrappingMode = TextWrappingModes.Normal;
         teks.overflowMode = TextOverflowModes.Overflow;
         teks.alignment = bubbleIkutNgetik ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Center;
 
+        // Kata terpanjang tidak boleh dipotong. Kalau lebih lebar dari lebarMaks,
+        // batas lebar dinaikkan seperlunya supaya kata itu tetap utuh dalam satu baris.
+        float kataTerlebar = HitungKataTerlebar(teks);
+        float batasLebar = Mathf.Max(lebarMaks, kataTerlebar + slackLebar);
+
         // Pass 1: render selebar maksimal, cari baris terpanjang
-        rt.sizeDelta = new Vector2(lebarMaks, 2000f);
+        rt.sizeDelta = new Vector2(batasLebar, 2000f);
         teks.ForceMeshUpdate();
 
         TMP_TextInfo info = teks.textInfo;
         int barisTarget = info.lineCount;
-        float terlebar = 0f;
-        for (int i = 0; i < info.lineCount; i++)
-            terlebar = Mathf.Max(terlebar, info.lineInfo[i].width);
+        float terlebar = LebarTeksTerlihat(info);
 
-        lebar = Mathf.Clamp(terlebar + 4f, lebarMin, lebarMaks);
+        lebar = Mathf.Clamp(terlebar + slackLebar, lebarMin, batasLebar);
+        lebar = Mathf.Max(lebar, kataTerlebar + slackLebar);
 
-        // Pass 2: pastikan di lebar final tidak ada baris tambahan
-        for (int n = 0; n < 30; n++)
+        // Pass 2: pastikan di lebar final tidak ada baris tambahan DAN tidak ada kata terpotong
+        for (int n = 0; n < 200; n++)
         {
             rt.sizeDelta = new Vector2(lebar, 2000f);
             teks.ForceMeshUpdate();
 
-            if (teks.textInfo.lineCount <= barisTarget || lebar >= lebarMaks) break;
-            lebar = Mathf.Min(lebar + 4f, lebarMaks);
+            bool barisBertambah = teks.textInfo.lineCount > barisTarget;
+            bool kataTerpotong = AdaKataTerpotong(teks.textInfo);
+
+            if ((!barisBertambah && !kataTerpotong) || lebar >= batasLebar) break;
+            lebar = Mathf.Min(lebar + 1f, batasLebar);
         }
 
         info = teks.textInfo;
@@ -331,6 +348,75 @@ public class NPCDialog : MonoBehaviour
         float dariBaris = info.lineCount * tinggiBaris;
         float dariPreferred = teks.GetPreferredValues(teks.text, lebar, 0f).y;
         tinggi = Mathf.Max(Mathf.Max(dariBaris, dariPreferred), tinggiMin);
+    }
+
+    // Kata ber-tanda-hubung (alat-alat, Nusantara-an, dst.) dibungkus <nobr>
+    // supaya TMP tidak memotongnya di tanda hubung.
+    string LindungiKata(string isi)
+    {
+        if (string.IsNullOrEmpty(isi)) return isi;
+        return Regex.Replace(isi, @"[^\s<>]*[-\u2010\u2013\u2014][^\s<>]*", "<nobr>$0</nobr>");
+    }
+
+    // Lebar kata terpanjang dalam satu baris (tanpa wrap)
+    float HitungKataTerlebar(TMP_Text teks)
+    {
+        float maks = 0f;
+        string[] kata = teks.text.Split(new[] { ' ', '\n', '\r', '\t' }, System.StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < kata.Length; i++)
+            maks = Mathf.Max(maks, teks.GetPreferredValues(kata[i], 100000f, 0f).x);
+        return maks;
+    }
+
+    // True kalau ada baris yang putus di tengah kata (tanpa spasi di antara dua baris)
+    bool AdaKataTerpotong(TMP_TextInfo info)
+    {
+        for (int i = 0; i < info.lineCount - 1; i++)
+        {
+            int akhir = info.lineInfo[i].lastCharacterIndex;
+            int awalBerikut = info.lineInfo[i + 1].firstCharacterIndex;
+
+            if (akhir < 0 || awalBerikut >= info.characterCount) continue;
+            if (awalBerikut != akhir + 1) continue; // ada spasi/pemisah di antaranya = aman
+
+            char a = info.characterInfo[akhir].character;
+            char b = info.characterInfo[awalBerikut].character;
+
+            if (!char.IsWhiteSpace(a) && a != '\u200B' && !char.IsWhiteSpace(b))
+                return true;
+        }
+        return false;
+    }
+
+    // Layout Group / Content Size Fitter akan menimpa ukuran dari script ini
+    void CekKomponenPengganggu(GameObject bubble, TMP_Text teks)
+    {
+        if (bubble.GetComponent<UnityEngine.UI.ContentSizeFitter>() != null)
+            Debug.LogWarning("[NPCDialog] " + bubble.name + " punya ContentSizeFitter, ini menimpa lebar bubble. Hapus/matikan.", bubble);
+        if (bubble.GetComponent<UnityEngine.UI.LayoutGroup>() != null)
+            Debug.LogWarning("[NPCDialog] " + bubble.name + " punya Layout Group, ini menimpa ukuran bubble. Hapus/matikan.", bubble);
+        if (bubble.transform.parent != null && bubble.transform.parent.GetComponent<UnityEngine.UI.LayoutGroup>() != null)
+            Debug.LogWarning("[NPCDialog] Parent " + bubble.name + " punya Layout Group, ini bisa menimpa ukuran bubble.", bubble);
+        if (teks.GetComponent<UnityEngine.UI.ContentSizeFitter>() != null)
+            Debug.LogWarning("[NPCDialog] " + teks.name + " punya ContentSizeFitter, ini menimpa ukuran teks. Hapus/matikan.", teks);
+    }
+
+    // Lebar huruf yang benar-benar tampak (tanpa spasi di ujung baris)
+    float LebarTeksTerlihat(TMP_TextInfo info)
+    {
+        float maks = 0f;
+        for (int i = 0; i < info.lineCount; i++)
+        {
+            int a = info.lineInfo[i].firstVisibleCharacterIndex;
+            int b = info.lineInfo[i].lastVisibleCharacterIndex;
+            if (a < 0 || b < a || b >= info.characterCount) continue;
+            float w = info.characterInfo[b].xAdvance - info.characterInfo[a].origin;
+            maks = Mathf.Max(maks, w);
+        }
+        if (maks <= 0f)
+            for (int i = 0; i < info.lineCount; i++)
+                maks = Mathf.Max(maks, info.lineInfo[i].width);
+        return maks;
     }
 
     // Titik-anchor di tengah: dipakai hanya saat mengukur
@@ -348,15 +434,15 @@ public class NPCDialog : MonoBehaviour
         rt.anchorMin = Vector2.zero;
         rt.anchorMax = Vector2.one;
         rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.offsetMin = new Vector2(padding.x * 0.5f, padding.y * 0.5f);
-        rt.offsetMax = new Vector2(-padding.x * 0.5f, -padding.y * 0.5f);
+        rt.offsetMin = new Vector2(paddingKiriKanan * 0.5f, padding.y * 0.5f);
+        rt.offsetMax = new Vector2(-paddingKiriKanan * 0.5f, -padding.y * 0.5f);
     }
 
     // Lebar bubble selalu final; tinggi dan skala dianimasikan
     void AturBubble(float tinggiTeks, float skala)
     {
         if (rtBubbleAktif == null) return;
-        rtBubbleAktif.sizeDelta = new Vector2(lebarAkhirAktif + padding.x, tinggiTeks + padding.y);
+        rtBubbleAktif.sizeDelta = new Vector2(lebarAkhirAktif + paddingKiriKanan, tinggiTeks + padding.y);
         rtBubbleAktif.localScale = new Vector3(skala, skala, 1f);
     }
 
